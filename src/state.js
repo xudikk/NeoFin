@@ -1,0 +1,67 @@
+// O'quvchi progressi: localStorage'da saqlanadi (Tauri WebView2 ham uni diskda saqlaydi).
+const KEY = 'neofin.progress.v1';
+
+const defaults = () => ({
+  xp: 0,
+  done: {},          // lessonId -> { at, score }
+  seenSteps: {},     // lessonId -> max step index ko'rilgan
+  badges: [],        // moduleId ro'yxati
+  settings: { unlockAll: false, autoPlay: true, quality: 'high' },
+  lastLesson: null,
+});
+
+let state = load();
+const listeners = new Set();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return defaults();
+    const d = defaults();
+    const s = JSON.parse(raw);
+    return { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) } };
+  } catch {
+    return defaults();
+  }
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+  listeners.forEach((fn) => fn(state));
+}
+
+export const store = {
+  get: () => state,
+  subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  addXp(n) { state.xp += n; save(); },
+  markStep(lessonId, idx) {
+    if ((state.seenSteps[lessonId] ?? -1) < idx) { state.seenSteps[lessonId] = idx; save(); }
+  },
+  completeLesson(lessonId, score, xp) {
+    const first = !state.done[lessonId];
+    const prev = state.done[lessonId]?.score ?? 0;
+    state.done[lessonId] = { at: Date.now(), score: Math.max(prev, score) };
+    if (first) state.xp += xp;
+    save();
+    return first;
+  },
+  addBadge(moduleId) {
+    if (state.badges.includes(moduleId)) return false;
+    state.badges.push(moduleId); save(); return true;
+  },
+  setLast(id) { state.lastLesson = id; save(); },
+  setSetting(k, v) { state.settings[k] = v; save(); },
+  reset() { state = defaults(); save(); },
+};
+
+// Daraja: har bir keyingi daraja biroz ko'proq XP talab qiladi
+export function levelInfo(xp) {
+  let level = 1, need = 100, acc = 0;
+  while (xp >= acc + need) { acc += need; level++; need = Math.round(need * 1.25); }
+  return { level, cur: xp - acc, need, title: LEVEL_TITLES[Math.min(level - 1, LEVEL_TITLES.length - 1)] };
+}
+
+const LEVEL_TITLES = [
+  'Yangi mijoz', 'Kassir', 'Operatsionist', 'Kredit mutaxassisi', 'To\'lov muhandisi',
+  'Protsessing arxitektori', 'Bank IT rahbari', 'Fintech asoschisi', 'Markaziy bank raisi',
+];

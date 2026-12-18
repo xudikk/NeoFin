@@ -1,0 +1,57 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "NeoFin",
+  "version": "0.1.0",
+  "identifier": "uz.fintechhub.neofin",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "NeoFin — Fintech qanday ishlaydi",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 1080,
+        "minHeight": 680,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://github.com https://objects.githubusercontent.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "category": "Education",
+    "shortDescription": "Fintech qanday ishlaydi — 3D interaktiv darslik",
+    "longDescription": "Bank, karta, kartadan kartaga o'tkazma, protsessing, SWIFT, ledger va xavfsizlik mavzularini 3D vizual va o'yin shaklida o'rgatuvchi o'quv ilova. Fintechhub o'quv markazi uchun.",
+    "publisher": "Fintechhub",
+    "copyright": "© 2026 Fintechhub",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "languages": ["English", "Russian"], "displayLanguageSelector": false, "installMode": "currentUser" }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlFRUQwODJGRTM5NTM5RDIKUldUU09aWGpMd2p0bm0vZ2RxdHVON0RZZUNtYm1DWTFFem84aFRsNU9WekN5aEQ5TkVWcEdWL24K",
+      "endpoints": ["https://github.com/xudikk/NeoFin/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}
