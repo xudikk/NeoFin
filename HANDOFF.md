@@ -45,7 +45,7 @@ valyuta kursi qanday shakllanadi, banklar bankrotligi va omonatlarni kafolatlash
 | Updater imzo kaliti | ✅ yaratilgan (pastga qarang) |
 | Lokal imzolangan release build | ✅ NSIS 2,0 MB + MSI 2,7 MB, ikkalasining `.sig` imzosi bor (o'yindan oldingi versiya bilan) |
 | GitHub repo [xudikk/NeoFin](https://github.com/xudikk/NeoFin) (public), signing secrets | ✅ |
-| Birinchi reliz teg (`v0.1.0`) | ❌ hali qo'yilmagan — foydalanuvchi o'yinni ko'rib chiqqach |
+| Birinchi reliz [v0.1.0](https://github.com/xudikk/NeoFin/releases/tag/v0.1.0) | ✅ chiqdi (2026-12-18): Windows exe/msi, macOS dmg (Apple Silicon + Intel), Linux AppImage/deb/rpm, `.sig` imzolar, `latest.json`, `SHA256SUMS.txt` |
 | Windows Authenticode sertifikati | ❌ yo'q (pullik sertifikat kerak) |
 
 ## 3. Arxitektura
@@ -111,6 +111,10 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 7. Ma'lum muammolar va eslatmalar
 
+- **Commit trailer:** foydalanuvchi talabi — har bir commit oxirida `Co-authored-by: Xudoyberdi Egamberdiyev <xudikk.1@gmail.com>`; Claude co-author **qo'shilmaydi**. (2026-12-18 da avvalgi commitlar shu talab bo'yicha qayta yozilgan va force-push qilingan.)
+- **Reliz CI saboqlari (v0.1.0):** (1) yangi draft API ro'yxatida darhol ko'rinmadi → `release_id` bo'sh, tauri-action "skipping all uploads" deb hech narsa yuklamadi, lekin job yashil bo'ldi. Tuzatildi: ID qayta urinish bilan olinadi, bo'sh bo'lsa build yiqiladi, publish barcha platforma fayllarini tekshiradi. (2) macOS runner ba'zan 15 daqiqa navbatda turib bekor qilinadi — `gh run rerun <id> --failed` yetarli.
+- `latest.json` dagi asosiy `windows-x86_64` yozuvi `.msi` ga ishora qiladi; NSIS (`-setup.exe`) o'rnatganlar `windows-x86_64-nsis` yozuvi orqali yangilanadi.
+
 - Claude desktop ilovasining yashirin Browser panelida `requestAnimationFrame` ishlamaydi → 3D sahna "qotgandek" ko'rinadi. Bu ilova xatosi emas.
   Test uchun konsolda: `window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16); __scenes[0].loop()`
   (`window.__scenes` faqat dev rejimda mavjud).
@@ -120,7 +124,7 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 8. Keyingi qadamlar (taklif)
 
-1. Foydalanuvchi o'yinni sinab ko'rgach, `v0.1.0` teg → birinchi reliz (workflow tayyor).
+1. Keyingi relizlar: versiyani oshirib (`package.json`, `tauri.conf.json`, `Cargo.toml`) yangi teg — o'rnatilgan ilovalar avtomatik yangilanishni taklif qiladi.
 2. O'yinni boyitish: tovush effektlari, kun/tun (kliring — kechqurun), kuryer uchun skuter/transport, yo'llarda svetoforlar,
    bino ichiga "kirish" animatsiyasi, mobil/sensor boshqaruv, o'yinchi ismi va reyting jadvali (sinf ichida musobaqa).
 3. Missiya ichida qadamlar ko'p (P2P — 23 ta); kerak bo'lsa "tez rejim" (javob paketlarini avtomatik uchirish) qo'shish.
