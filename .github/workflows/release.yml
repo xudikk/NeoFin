@@ -1,5 +1,6 @@
 # NeoFin reliz quvuri.
-# Ishga tushirish: `git tag v0.1.0 && git push origin v0.1.0`
+# Ishga tushirish: `git tag v0.2.0 && git push origin v0.2.0`
+#   yoki GitHub → Actions → Release → "Run workflow" (main): teg package.json versiyasidan olinadi.
 # Kerakli GitHub Secrets (Settings → Secrets and variables → Actions):
 #   TAURI_SIGNING_PRIVATE_KEY           — ~/.tauri/neofin.key fayli mazmuni (updater imzo kaliti)
 #   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  — ~/.tauri/neofin.key.password mazmuni
@@ -23,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       release_id: ${{ steps.rel.outputs.id }}
+      tag: ${{ steps.rel.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
       - id: rel
@@ -30,14 +32,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          # Teg push qilinganda teg nomi olinadi; qo'lda (workflow_dispatch) ishga tushirilsa,
+          # teg package.json dagi versiyadan yasaladi (masalan v0.2.0) va reliz shu commitga bog'lanadi.
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="${GITHUB_REF_NAME}"; else TAG="v$(jq -r .version package.json)"; fi
+          echo "Teg: $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           # ID ni ro'yxatdan emas, to'g'ridan-to'g'ri API javobidan olamiz:
           # yangi draft ro'yxatda darhol ko'rinmasligi mumkin (birinchi relizda aynan shu bo'lgan).
           ID=""
           for i in 1 2 3 4 5; do
             ID=$(gh api "repos/$REPO/releases?per_page=100" --jq ".[] | select(.tag_name==\"$TAG\") | .id" | head -1)
             [ -n "$ID" ] && break
-            [ "$i" = 1 ] && ID=$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f name="NeoFin $TAG" \
+            [ "$i" = 1 ] && ID=$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" -f name="NeoFin $TAG" \
                  -F draft=true -F body=@docs/RELEASE_NOTES.md --jq .id) && break
             sleep 5
           done
@@ -98,7 +104,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      TAG: ${{ github.ref_name }}
+      TAG: ${{ needs.create-release.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -158,7 +164,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.create-release.outputs.tag }}
         run: |
           mkdir assets && cd assets
           gh release download "$TAG" -R "$REPO"
