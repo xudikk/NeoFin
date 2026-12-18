@@ -21,11 +21,21 @@ U tanladi: **kuryer o'yini** (uchinchi shaxs, shaharda paket tashish, missiyalar
 Shuning uchun bosh sahifa va yon panel endi o'yinni birinchi o'ringa qo'yadi (`#/game`, `#/play/<id>`).
 Keyingi ishlarda "o'yinga o'xshashlik" asosiy mezon: sxemaga emas, o'yinchi boshqaradigan narsaga e'tibor bering.
 
+## 1.2 Ikkinchi burilish (2026-12-18): "Pulning yo'li" kampaniyasi
+
+Foydalanuvchi: o'yin faqat A dan B ga paket tashish bo'lmasin — o'yinchi **pul qayerdan paydo bo'ladi, kim foyda oladi,
+komissiya qanday ishlaydi, Markaziy bank va emitent nima, bank foydasi qayerdan, aksiyalar (oddiy/imtiyozli)** kabi
+savollarni **ketma-ket** tushunib borishi kerak; **ham o'yin rejimi, ham 3D pul harakati** bo'lsin.
+Natija: missiyalar → 13 boblik kampaniya, har bob beat'lardan iborat (suhbat + bilim kartasi, yetkazish, 3D pul oqimi,
+"kim qancha oldi" diagrammasi, savol). Kontent `src/game/missions.js` da; validator uni ham tekshiradi.
+Keyingi kontent g'oyalari: obligatsiyalar, sug'urta, kredit karta va imtiyozli davr, ipoteka, inflyatsiya o'yini, soliqlar,
+valyuta kursi qanday shakllanadi, banklar bankrotligi va omonatlarni kafolatlash fondi.
+
 ## 2. Hozirgi holat
 
 | Qism | Holat |
 |---|---|
-| **Kuryer o'yini** (`src/game/`): shahar, yo'llar, mashinalar, personaj, kamera, missiyalar, dispetcher savollari, timeout, firibgarlar, HUD, minikarta, natija/yulduzlar | ✅ 9 missiyaning hammasi avtomatik oxirigacha o'tkazildi, xato yo'q |
+| **"Pulning yo'li" kampaniyasi** (`src/game/`): 13 bob, beat turlari (suhbat, yetkazish, 3D pul oqimi `runFlow`, taqsimot `runSplit`, savol `runQuiz`), 34 bilim kartasi + "Bilim kitobi" sahifasi (`#/cards`), shahar, personaj, firibgarlar, HUD, minikarta | ✅ 13 bobning hammasi avtomatik oxirigacha o'tkazildi, 34 karta yig'ildi, xato yo'q |
 | Ilova karkasi (sidebar, router, progress/XP, qulflash, sozlamalar) | ✅ tayyor, brauzerda tekshirilgan |
 | 3D dvigatel `FlowScene` (yo'llar, paketlar, iz, balanslar, kamera auto-fit, to'liq ekran, klaviatura) | ✅ |
 | 9 ta 3D ssenariy (`same-bank`, `p2p`, `p2p-declined`, `pos`, `ecom3ds`, `swift`, `backend`, `backend-retry`, `atm`) | ✅ hammasi oxirigacha o'ynatib tekshirildi; P2P yakuniy balanslari to'g'ri |
@@ -89,13 +99,13 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 6. Tekshiruv natijalari (2026-12-18)
 
-- `npm run check` → 7 modul, 26 dars, 9 ssenariy, 76 savol, xato yo'q.
+- `npm run check` → 13 bob, 34 karta, 7 modul, 27 dars, 9 ssenariy, 80 savol, xato yo'q.
 - `vite build` → o'tdi (bundle ~770 KB, gzip ~210 KB).
 - Brauzer (Vite dev): barcha 26 darsning barcha bosqichlari ochildi, konsolda xato yo'q; 9 ssenariy oxirigacha o'ynaldi;
   qulflash, XP, test majburiyligi, ledger buzilish holati, race condition (oddiy/atomar) to'g'ri ishladi.
 - `cargo build` (debug) → o'tdi.
 - `tauri build` (release, imzolangan) → o'tdi: `NeoFin_0.1.0_x64-setup.exe` (2,0 MB) + `.msi` (2,7 MB) + `.sig`.
-- O'yin: 9 missiya avtomatik o'ynaldi (personaj nishonga ko'chirilib, dialoglar bosildi) — barchasi `done`, progress saqlandi;
+- Kampaniya: 13 bob avtomatik o'ynaldi (pul oqimi, taqsimot va savol ekranlari bilan). Avvalroq: 9 missiya avtomatik o'ynaldi (personaj nishonga ko'chirilib, dialoglar bosildi) — barchasi `done`, progress saqlandi;
   firibgar uchrashuvi, ball, timer va paket kartasi alohida tekshirildi.
 - Avtomatik test usuli (dev konsolda): `window.__game` — joriy o'yin; rAF ni setTimeout bilan almashtirib `__game.loop()`.
 

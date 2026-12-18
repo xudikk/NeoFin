@@ -371,3 +371,32 @@ input[type=range] { padding: 0; accent-color: var(--accent); }
 button.big { font-size: 17px; padding: 12px 24px; }
 .mstars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
 .mstars i { color: #334155; font-style: normal; }
+
+/* ---- kampaniya: bilim kartasi, kino rejimi, taqsimot diagrammasi ---- */
+.g-card { margin-top: 12px; border: 1px solid rgba(251,191,36,.55); background: linear-gradient(135deg, rgba(251,191,36,.12), rgba(251,191,36,.03)); border-radius: 12px; padding: 10px 14px; font-size: 14px; animation: cardIn .5s ease; }
+.g-card-h { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 800; }
+.g-card b { display: block; font-size: 16px; color: #fff; margin: 2px 0; }
+@keyframes cardIn { from { transform: rotateY(80deg) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.g-cine { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(820px, calc(100% - 40px)); background: rgba(8,13,26,.92); border: 2px solid var(--gold); border-radius: 18px; padding: 14px 20px; animation: fadeIn .3s; }
+.g-cine-t { font-size: 18px; font-weight: 800; color: var(--gold); }
+.g-cine-x { font-size: 15px; color: #dbe4f3; margin-top: 4px; }
+.g-cine-b { display: flex; justify-content: flex-end; margin-top: 10px; min-height: 36px; align-items: center; }
+.g-split { width: min(860px, 94vw); text-align: left; max-height: 90vh; overflow: auto; }
+.g-split h2 { margin: 6px 0 2px; }
+.g-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.g-bar-row { display: grid; grid-template-columns: 250px 1fr 150px; gap: 12px; align-items: center; }
+.g-bar-who b { display: block; font-size: 14px; }
+.g-bar-who span { font-size: 11.5px; color: var(--muted); line-height: 1.3; display: block; }
+.g-bar-track { height: 22px; background: #0a1326; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.g-bar-track i { display: block; height: 100%; width: 0; border-radius: 8px; animation: barGrow 1s ease forwards; }
+@keyframes barGrow { to { width: var(--w); } }
+.g-bar-v { font-family: var(--mono); font-weight: 700; text-align: right; }
+.g-bar-v small { display: block; color: var(--muted); font-weight: 400; }
+.g-bar-total { text-align: right; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.g-meta .g-cards { color: var(--gold); }
+.part-h { margin: 22px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); font-weight: 800; }
+.kcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+.kcard b { color: var(--gold); display: block; font-size: 15px; }
+.kcard span { font-size: 13px; color: #c3cee2; }
+.kcard.locked { opacity: .45; }
+.kcard.locked b { color: var(--muted); }

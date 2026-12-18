@@ -1,4 +1,4 @@
-import { p, callout, terms, analogy, widget, quiz, table } from './blocks.js';
+import { p, callout, terms, analogy, widget, quiz, table, flow } from './blocks.js';
 
 export default {
   id: 'm7', icon: '🚀', title: 'Kredit, depozit va zamonaviy fintech',
@@ -83,6 +83,60 @@ export default {
             quiz([
               { q: 'Bank ledgeri va blokcheyn o\'rtasidagi asosiy farq?', opts: ['Biri raqamli, biri yo\'q', 'Kim daftarni yuritishi va unga qanday ishonilishi', 'Blokcheynda pul yo\'q', 'Farqi yo\'q'], a: 1, why: 'Markazlashgan (bitta ishonchli tashkilot) va taqsimlangan (konsensus) model.' },
               { q: 'CBDC nima?', opts: ['Kriptobirja', 'Markaziy bankning raqamli valyutasi', 'Karta turi', 'Bank kartasi standarti'], a: 1, why: 'Central Bank Digital Currency.' },
+            ]),
+          ],
+        },
+      ],
+    },
+    {
+      id: 'm7-l5', title: 'Aksiyalar va fond bozori', icon: '📈', minutes: 15,
+      steps: [
+        {
+          title: 'Aksiya nima?',
+          blocks: [
+            p(`<h2>Kompaniya pulni qayerdan oladi?</h2>
+              <p>Kompaniyaga rivojlanish uchun pul kerak bo'lsa, ikki asosiy yo'l bor:</p>`),
+            table(['', 'Qarz (kredit, obligatsiya)', 'Aksiya chiqarish'], [
+              ['Nima beriladi', 'Qaytarish va\'dasi + foiz', 'Kompaniyaning bir ulushi (egalik)'],
+              ['Qaytarish majburiyatimi?', 'Ha, muddatida', 'Yo\'q'],
+              ['Investor nima oladi', 'Belgilangan foiz', 'Dividend + aksiya narxining o\'sishi'],
+              ['Kompaniya yomon ishlasa', 'Baribir to\'lash shart', 'Dividend bo\'lmasligi, narx tushishi mumkin'],
+            ]),
+            terms([
+              ['Aksiya', 'Kompaniya kapitalidagi ulushga egalik huquqini beruvchi qimmatli qog\'oz.'],
+              ['Oddiy aksiya', 'Aksiyadorlar yig\'ilishida ovoz berish huquqi; dividend foydaga qarab o\'zgaradi; to\'lovda oxirgi navbat.'],
+              ['Imtiyozli aksiya', 'Odatda ovozsiz; dividend oldindan belgilangan va birinchi navbatda to\'lanadi; tugatilganda oddiy aksiyadan oldin to\'lanadi.'],
+              ['Dividend', 'Sof foydaning aksiyadorlarga taqsimlanadigan qismi. Uni aksiyadorlar yig\'ilishi tasdiqlaydi.'],
+              ['IPO', 'Kompaniya aksiyalarining birinchi ommaviy sotuvi. Shu paytda pul kompaniyaning o\'ziga tushadi.'],
+              ['Ikkilamchi bozor', 'IPO dan keyin investorlar aksiyani bir-biriga sotadi; pul kompaniyaga emas, sotuvchiga tushadi.'],
+              ['Kapitalizatsiya', 'Aksiya narxi × aksiyalar soni = bozor kompaniyani qanchaga baholayotgani.'],
+            ]),
+          ],
+        },
+        {
+          title: 'Fond bozori ishtirokchilari',
+          blocks: [
+            flow([['🧑', 'Investor'], ['🏢', 'Broker'], ['🏛', 'Fond birjasi'], ['📜', 'Depozitariy'], ['🏭', 'Kompaniya']]),
+            table(['Ishtirokchi', 'Vazifasi'], [
+              ['<b>Investor</b>', 'Pulini aksiyaga qo\'yadi'],
+              ['<b>Broker</b>', 'Litsenziyali vositachi: investor buyurtmasini birjaga yuboradi, komissiya oladi'],
+              ['<b>Fond birjasi</b>', 'Buyurtmalar kitobi: sotuvchi va xaridor narxlari mos kelganda savdo qiladi'],
+              ['<b>Kliring va hisob-kitob</b>', 'Pul sotuvchiga, aksiya xaridorga o\'tishini kafolatlaydi (odatda T+2)'],
+              ['<b>Depozitariy</b>', 'Kim qancha aksiyaga egaligini elektron reyestrda yuritadi'],
+              ['<b>Regulyator</b>', 'Bozorni nazorat qiladi, kompaniyalardan hisobot talab qiladi'],
+            ]),
+            callout('info', '<p>E\'tibor bering: aksiya ham, bank puli kabi, <b>reyestrdagi yozuv</b>. Fintechning hamma joyida bir xil g\'oya: ishonchli daftar va undagi yozuvlarni o\'zgartirish qoidalari.</p>'),
+            callout('warn', '<p>Bu dars — tushuncha berish uchun, investitsiya maslahati emas. Aksiya narxi tushishi va dividend to\'lanmasligi mumkin. "Kafolatlangan yuqori daromad" va\'da qilinsa — bu firibgarlik belgisi.</p>'),
+          ],
+        },
+        {
+          title: 'Mini-test',
+          blocks: [
+            quiz([
+              { q: 'Aksiya sotib olgan investor nimaga ega bo\'ladi?', opts: ['Kompaniyaga bergan qarzga', 'Kompaniyaning bir ulushiga', 'Bank depozitiga'], a: 1, why: 'Aksiya — egalik; qarz — obligatsiya yoki kredit.' },
+              { q: 'Imtiyozli aksiyaning asosiy afzalligi?', opts: ['Ovoz berish huquqi', 'Belgilangan dividend va to\'lovda birinchi navbat', 'Narxi doim o\'sadi'], a: 1, why: 'Imtiyozli aksiyador kamroq risk oladi, lekin odatda ovozi bo\'lmaydi.' },
+              { q: 'Ikkilamchi bozorda aksiya sotilganda pul kimga tushadi?', opts: ['Kompaniyaga', 'Aksiyani sotgan investorga', 'Birjaga'], a: 1, why: 'Kompaniya pulni faqat aksiya chiqarganda (IPO / qo\'shimcha emissiya) oladi.' },
+              { q: 'Bugun aksiyaga egalik qayerda qayd etiladi?', opts: ['Qog\'oz sertifikatda', 'Depozitariy reyestrida', 'Broker ilovasida'], a: 1, why: 'Depozitariy — aksiyalar "ledger"i.' },
             ]),
           ],
         },

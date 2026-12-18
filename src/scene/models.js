@@ -169,6 +169,18 @@ const BUILDERS = {
     g.userData.spin = [dial];
     return { group: g, height: 2.1 };
   },
+  exchange(color) {
+    // fond birjasi: ustunli bino va old tomonida yonib turgan narxlar tablosi
+    const r = BUILDERS.bank(color);
+    const board = at(box(2.1, 0.55, 0.06, glow(0x111827, 0.2)), 0, 1.25, 0.95);
+    r.group.add(board);
+    const leds = [];
+    for (let i = 0; i < 6; i++) {
+      const led = at(box(0.26, 0.14, 0.02, glow(i % 3 === 1 ? 0xf43f5e : 0x2ee6a6, 1.4)), -0.85 + i * 0.34, 1.25 + (i % 2 ? 0.1 : -0.1), 0.99);
+      r.group.add(led); leds.push(led);
+    }
+    return { ...r, leds };
+  },
   atm(color) {
     const g = new THREE.Group();
     g.add(at(box(1.2, 2.0, 0.9, mat(0x1f2937, { metalness: 0.5 })), 0, 1.1, 0));

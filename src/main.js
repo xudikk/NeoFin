@@ -5,7 +5,7 @@ import { renderBlock, disposeActive } from './lesson.js';
 import { esc, toast, modal } from './util.js';
 import { initUpdater } from './updater.js';
 import { Game } from './game/Game.js';
-import { MISSIONS, missionById } from './game/missions.js';
+import { MISSIONS, allCards } from './game/missions.js';
 
 let game = null; // faol o'yin (sahifa almashganda yo'q qilinadi)
 const missionUnlocked = (i) => store.get().settings.unlockAll || i === 0 || !!store.get().missions[MISSIONS[i - 1].id];
@@ -42,7 +42,8 @@ function renderPlayer() {
 function renderNav(currentId) {
   const s = store.get();
   const stars = Object.values(s.missions).reduce((a, m) => a + m.stars, 0);
-  $nav.innerHTML = `<div class="nav-game ${currentId === 'game' ? 'active' : ''}" data-go="game">🎮 <span><b>Kuryer o'yini</b><br><small>${Object.keys(s.missions).length}/${MISSIONS.length} missiya · ${stars}★</small></span></div>
+  $nav.innerHTML = `<div class="nav-game ${currentId === 'game' ? 'active' : ''}" data-go="game">🎮 <span><b>O'yin: Pulning yo'li</b><br><small>${Object.keys(s.missions).length}/${MISSIONS.length} bob · ${stars}★</small></span></div>
+    <div class="nav-game ${currentId === 'cards' ? 'active' : ''}" data-go="cards" style="background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.4)">📘 <span><b>Bilim kitobi</b><br><small>${s.cards.length}/${allCards().length} karta</small></span></div>
     <div class="nav-sep">📖 Darslik</div>` + MODULES.map((m, mi) => {
     const pr = moduleProgress(m);
     return `<div class="nav-module">
@@ -57,7 +58,7 @@ function renderNav(currentId) {
       }).join('')}
     </div>`;
   }).join('');
-  $nav.querySelector('.nav-game').onclick = () => { location.hash = '#/game'; };
+  $nav.querySelectorAll('.nav-game').forEach((el) => { el.onclick = () => { location.hash = '#/' + el.dataset.go; }; });
   $nav.querySelectorAll('.nav-lesson').forEach((el) => {
     el.onclick = () => { if (!el.classList.contains('locked')) location.hash = `#/lesson/${el.dataset.lesson}/0`; };
   });
@@ -76,9 +77,9 @@ function renderHome() {
       <section class="hero">
         <div class="muted small" style="text-transform:uppercase;letter-spacing:1.5px">Fintechhub · interaktiv darslik</div>
         <h1>Pul kartadan kartaga qanday o'tadi? <span style="color:var(--accent)">O'zingiz olib boring.</span></h1>
-        <p>Siz — 3D shahardagi <b>to'lov kuryeri</b>siz. Telefon, banklar, protsessing markazi va Markaziy bank orasida so'rovlar, javoblar va haqiqiy pulni olib yurasiz, firibgarlardan qochasiz va har bir qadamda nima bo'layotganini ko'rasiz. ${MISSIONS.length} ta missiya + ${MODULES.length} modulli darslik (${LESSONS.length} dars, laboratoriyalar, testlar).</p>
+        <p>Siz — 3D shahardagi <b>to'lov kuryeri</b>siz. Telefon, banklar, protsessing markazi va Markaziy bank orasida so'rovlar, javoblar va haqiqiy pulni olib yurasiz, firibgarlardan qochasiz va har bir qadamda nima bo'layotganini ko'rasiz. ${MISSIONS.length} bobli "Pulning yo'li" kampaniyasi (pul paydo bo'lishidan aksiyalargacha) + ${MODULES.length} modulli darslik (${LESSONS.length} dars, laboratoriyalar, testlar).</p>
         <div class="hero-actions">
-          <button class="primary big" id="go-game">🎮 O'yinni boshlash</button>
+          <button class="primary big" id="go-game">🎮 Kampaniyani boshlash</button>
           <button id="go-resume">📖 ${started ? 'Darslikni davom ettirish: ' + esc(resume.title) : 'Darslikni o\'qish'}</button>
           <button class="ghost" id="go-help">👩‍🏫 O'qituvchi uchun qo'llanma</button>
         </div>
@@ -221,32 +222,51 @@ function renderLesson(id, stepIdx) {
 // ---------------- Kuryer o'yini ----------------
 function renderMissions() {
   const s = store.get();
+  let part = null;
+  const cards = MISSIONS.map((m, i) => {
+    const r = s.missions[m.id];
+    const open = missionUnlocked(i);
+    const head = m.part !== part ? `${part ? '</div>' : ''}<div class="part-h">${esc(m.part)}</div><div class="grid-cards missions">` : '';
+    part = m.part;
+    return head + `<div class="mcard mission ${open ? '' : 'locked'}" data-id="${m.id}" data-open="${open}">
+      <div class="row" style="justify-content:space-between"><span class="icon">${open ? m.icon : '🔒'}</span><span class="mstars">${'★'.repeat(r?.stars || 0)}<i>${'★'.repeat(3 - (r?.stars || 0))}</i></span></div>
+      <div class="muted small">${i + 1}-bob${r ? ` · eng yaxshi: ${r.score} ball` : ''}</div>
+      <div class="t">${esc(m.title)}</div>
+      <div class="d">${m.brief.replace(/<[^>]+>/g, '').slice(0, 130)}…</div>
+    </div>`;
+  }).join('') + '</div>';
   $main.innerHTML = `
     <div class="page">
       <section class="hero game-hero">
-        <div class="muted small" style="text-transform:uppercase;letter-spacing:1.5px">🎮 NeoFin Kuryer</div>
-        <h1>Missiyani tanlang</h1>
-        <p>Har bir missiya — real to'lov jarayoni. Paketni to'g'ri binoga olib boring, dispetcher savollariga javob bering, vaqtga ulguring va firibgarlarga aldanmang. Missiyadan keyin shu mavzudagi dars ochiladi.</p>
+        <div class="muted small" style="text-transform:uppercase;letter-spacing:1.5px">🎮 Kampaniya</div>
+        <h1>Pulning yo'li</h1>
+        <p>Pul Markaziy bankda paydo bo'lishidan boshlab, bank orqali sizning kartangizga, do'konga, chet elga va oxirida aksiyalar bozorigacha boradi. Har bir bobda binolarga borib odamlar bilan suhbatlashasiz, paket tashiysiz, 3D pul oqimini kuzatasiz va <b>kim qancha foyda olishini</b> ko'rasiz. Har bir suhbat — yangi <b>📘 bilim kartasi</b>.</p>
       </section>
-      <div class="grid-cards missions">
-        ${MISSIONS.map((m, i) => {
-          const r = s.missions[m.id];
-          const open = missionUnlocked(i);
-          return `<div class="mcard mission ${open ? '' : 'locked'}" data-id="${m.id}" data-open="${open}">
-            <div class="row" style="justify-content:space-between"><span class="icon">${open ? m.icon : '🔒'}</span><span class="mstars">${'★'.repeat(r?.stars || 0)}<i>${'★'.repeat(3 - (r?.stars || 0))}</i></span></div>
-            <div class="muted small">${i + 1}-missiya${r ? ` · eng yaxshi: ${r.score} ball` : ''}</div>
-            <div class="t">${esc(m.title)}</div>
-            <div class="d">${m.brief.replace(/<[^>]+>/g, '').slice(0, 120)}…</div>
-          </div>`;
-        }).join('')}
-      </div>
+      ${cards}
     </div>`;
   $main.querySelectorAll('.mission').forEach((c) => {
     c.onclick = () => {
-      if (c.dataset.open !== 'true') { toast('🔒 Avval oldingi missiyani bajaring'); return; }
+      if (c.dataset.open !== 'true') { toast('🔒 Avval oldingi bobni bajaring'); return; }
       location.hash = `#/play/${c.dataset.id}`;
     };
   });
+}
+
+function renderCards() {
+  const have = new Set(store.get().cards);
+  const list = allCards();
+  $main.innerHTML = `
+    <div class="page">
+      <h1>📘 Bilim kitobi</h1>
+      <p class="muted">O'yindagi har bir suhbat va pul oqimi sizga yangi tushuncha beradi. To'plangan: <b>${list.filter((c) => have.has(c.term)).length}/${list.length}</b>. Yopiq kartalar o'yinda ochiladi.</p>
+      ${MISSIONS.map((m) => {
+        const cs = list.filter((c) => c.mission === m.id);
+        if (!cs.length) return '';
+        return `<div class="part-h">${m.icon} ${esc(m.title)}</div><div class="terms">${cs.map((c) => have.has(c.term)
+          ? `<div class="kcard"><b>${esc(c.term)}</b><span>${esc(c.def)}</span></div>`
+          : `<div class="kcard locked"><b>🔒 ${esc(c.term)}</b><span>"${esc(m.title)}" bobida ochiladi</span></div>`).join('')}</div>`;
+      }).join('')}
+    </div>`;
 }
 
 function renderPlay(id) {
@@ -256,6 +276,7 @@ function renderPlay(id) {
   $main.innerHTML = '<div class="game-host"></div>';
   game = new Game($main.querySelector('.game-host'), id, {
     quality: store.get().settings.quality,
+    onCard: (term) => { store.addCard(term); },
     onExit: () => { location.hash = '#/game'; },
     onLesson: (lessonId) => { location.hash = `#/lesson/${lessonId}/0`; },
     onRestart: (mid) => { if (location.hash === `#/play/${mid}`) route(); else location.hash = `#/play/${mid}`; },
@@ -276,6 +297,9 @@ function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'play') {
     renderPlay(parts[1]);
+  } else if (parts[0] === 'cards') {
+    renderNav('cards');
+    renderCards();
   } else if (parts[0] === 'game') {
     renderNav('game');
     renderMissions();

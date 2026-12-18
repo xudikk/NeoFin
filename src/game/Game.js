@@ -1,11 +1,10 @@
 // NeoFin Kuryer — uchinchi shaxs 3D o'yini.
 // O'yinchi ssenariy qadamlarini bajaradi: paketni bir binodan olib, keyingisiga yetkazadi.
 import * as THREE from 'three';
-import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildCity, PLAZA_R } from './city.js';
 import { Player, makeHuman, animateWalk } from './player.js';
-import { missionById, PHISHING } from './missions.js';
-import { SCENARIOS } from '../scene/scenarios.js';
+import { missionById, PHISHING, buildMission } from './missions.js';
 import { TYPE_COLORS } from '../scene/FlowScene.js';
 import { esc, fmtMoney, renderPayload } from '../util.js';
 
@@ -18,7 +17,8 @@ export class Game {
     this.host = host;
     this.opts = opts;
     this.mission = missionById(missionId);
-    this.sc = SCENARIOS[this.mission.scenario];
+    this.sc = buildMission(this.mission); // { nodes, steps (beat'lar), links, currency }
+    this.flows = [];
     this.input = {};
     this.camYaw = 0; this.camPitch = 0.42; this.camDist = 17;
     this.score = 1000; this.mistakes = 0; this.fraudBlocked = 0; this.fraudFailed = 0; this.timeouts = 0;
@@ -32,7 +32,7 @@ export class Game {
     this.spawnNpcs();
     this.makeBeacon();
     this.initInput();
-    const first = this.city.nodes[this.sc.steps[0].from];
+    const first = this.city.nodes[(this.sc.steps.find((b) => b.from) || this.sc.steps.find((b) => b.moves)?.moves[0] || {}).from] || Object.values(this.city.nodes)[0];
     this.player.obj.position.set(first.x, 0, first.z + PLAZA_R + 4);
     this.camYaw = 0;
     this.renderBalances();
@@ -52,7 +52,7 @@ export class Game {
             <div class="g-mtitle"></div>
             <div class="g-objective"></div>
             <div class="g-progress"><i></i></div>
-            <div class="g-meta"><span class="g-step"></span><span class="g-timer"></span><span class="g-score"></span></div>
+            <div class="g-meta"><span class="g-step"></span><span class="g-timer"></span><span class="g-cards">📘 0</span><span class="g-score"></span></div>
           </div>
           <div class="g-compass"><div class="g-arrow">➤</div><div class="g-dist"></div></div>
           <div class="g-right">
@@ -63,6 +63,7 @@ export class Game {
           <div class="g-keys">WASD / ↑↓←→ — yurish · Shift — yugurish · sichqoncha bilan torting — kamera · g'ildirak — yaqinlashtirish · Esc — pauza</div>
           <div class="g-toasts"></div>
         </div>
+        <div class="g-cine" hidden></div>
         <div class="g-dialog" hidden></div>
         <div class="g-overlay" hidden></div>
       </div>`;
@@ -71,7 +72,7 @@ export class Game {
       root: $('.game'), view: $('.g-view'), labels: $('.g-labels'), mtitle: $('.g-mtitle'), objective: $('.g-objective'),
       prog: $('.g-progress i'), step: $('.g-step'), timer: $('.g-timer'), score: $('.g-score'), compass: $('.g-compass'),
       arrow: $('.g-arrow'), dist: $('.g-dist'), map: $('.g-map'), bal: $('.g-bal'), carry: $('.g-carry'),
-      toasts: $('.g-toasts'), dialog: $('.g-dialog'), overlay: $('.g-overlay'),
+      toasts: $('.g-toasts'), dialog: $('.g-dialog'), overlay: $('.g-overlay'), cine: $('.g-cine'), cards: $('.g-cards'),
     };
     this.el.mtitle.innerHTML = `${this.mission.icon} ${esc(this.mission.title)}`;
     this.mapCtx = this.el.map.getContext('2d');
@@ -85,7 +86,8 @@ export class Game {
   }
 
   /** RPG uslubidagi dialog. Promise tugma qiymatini qaytaradi. */
-  dialog({ who, color = '#2ee6a6', title, text, payload, buttons = [{ label: 'Davom etish ▶', value: true, primary: true }], tag }) {
+  dialog({ who, color = '#2ee6a6', title, text, payload, buttons = [{ label: 'Davom etish ▶', value: true, primary: true }], tag, card }) {
+    if (card) this.gotCard(card);
     const prev = this.state;
     this.state = 'dialog';
     this.input = {};
@@ -98,6 +100,7 @@ export class Game {
         <div class="g-dlg-title">${title || ''}</div>
         <div class="g-dlg-text">${text || ''}</div>
         ${payload ? `<pre class="g-dlg-payload">${renderPayload(payload)}</pre>` : ''}
+        ${card ? `<div class="g-card"><div class="g-card-h">📘 Yangi bilim kartasi</div><b>${esc(card[0])}</b><div>${esc(card[1])}</div></div>` : ''}
         <div class="g-dlg-btns">${buttons.map((b, i) => `<button class="${b.primary ? 'primary' : ''}" data-i="${i}">${b.label}</button>`).join('')}</div>`;
       const done = (v) => {
         d.hidden = true; window.removeEventListener('keydown', key, true);
@@ -272,6 +275,11 @@ export class Game {
     const s = steps[i];
     this.stepTimedOut = false;
     this.timeLeft = 0;
+    this.el.step.textContent = `Qadam ${i + 1}/${steps.length}${s.phase ? ' · ' + s.phase : ''}`;
+    this.el.prog.style.width = `${(i / steps.length) * 100}%`;
+    if (s.t === 'flow') { this.runFlow(s); return; }
+    if (s.t === 'split') { this.runSplit(s); return; }
+    if (s.t === 'quiz') { this.runQuiz(s); return; }
     const color = s.color ?? TYPE_COLORS[s.type || 'req'];
     if (s.to && s.to !== s.from) {
       this.phase = 'pickup';
@@ -280,10 +288,10 @@ export class Game {
     } else {
       this.phase = 'info';
       this.setTarget(s.from, TYPE_COLORS.info);
-      this.el.objective.innerHTML = `🔍 Kiring: <b>${esc(this.city.nodes[s.from].def.label)}</b> — ichkarida nima bo'layotganini ko'ring`;
+      this.el.objective.innerHTML = s.who
+        ? `💬 Boring: <b>${esc(this.city.nodes[s.from].def.label)}</b> — ${esc(s.who)} sizga nimadir aytmoqchi`
+        : `🔍 Kiring: <b>${esc(this.city.nodes[s.from].def.label)}</b> — ichkarida nima bo'layotganini ko'ring`;
     }
-    this.el.step.textContent = `Qadam ${i + 1}/${steps.length}${s.phase ? ' · ' + s.phase : ''}`;
-    this.el.prog.style.width = `${(i / steps.length) * 100}%`;
     this.highlightRoad(null);
   }
 
@@ -300,7 +308,7 @@ export class Game {
     const here = this.city.nodes[this.target].def;
     if (this.phase === 'info') {
       this.phase = 'busy';
-      await this.dialog({ who: here.label, color: hex(TYPE_COLORS.info), tag: TYPE_UZ.info, title: esc(s.title), text: s.text || '', payload: s.payload });
+      await this.dialog({ who: s.who || here.label, color: s.who ? hex(here.color ?? 0x2ee6a6) : hex(TYPE_COLORS.info), tag: s.who ? 'Suhbat' : TYPE_UZ.info, title: esc(s.title), text: s.text || '', payload: s.payload, card: s.card });
       this.applyBal(this.stepIdx);
       this.startStep(this.stepIdx + 1);
     } else if (this.phase === 'pickup') {
@@ -309,7 +317,7 @@ export class Game {
       this.carrying = true;
       const toLabel = this.city.nodes[s.to].def.label;
       const ask = this.mission.quizEvery && (this.stepIdx % this.mission.quizEvery === 1);
-      await this.dialog({ who: here.label, color: hex(color), tag: TYPE_UZ[s.type || 'req'], title: `📦 ${esc(s.title)}`, text: s.text || '', payload: s.payload,
+      await this.dialog({ who: here.label, color: hex(color), tag: TYPE_UZ[s.type || 'req'], title: `📦 ${esc(s.title)}`, text: s.text || '', payload: s.payload, card: s.card,
         buttons: [{ label: ask ? 'Paketni oldim ▶' : `Paketni oldim → ${esc(toLabel)} ▶`, value: true, primary: true }] });
       if (ask) await this.routeQuiz(s);
       this.phase = 'deliver';
@@ -342,6 +350,126 @@ export class Game {
       this.mistakes++; this.score -= 50;
       await this.dialog({ who: 'Dispetcher', color: '#f43f5e', title: '❌ Noto\'g\'ri (−50)', text: `To'g'ri manzil: <b>${esc(this.city.nodes[s.to].def.label)}</b>. ${esc(s.title)}.`, buttons: [{ label: 'Tushunarli, olib boraman', value: true, primary: true }] });
     }
+  }
+
+  gotCard(card) {
+    this.cards = (this.cards || 0) + 1;
+    this.opts.onCard?.(card[0]);
+    this.el.cards.textContent = `📘 ${this.cards}`;
+  }
+
+  // ---- 3D pul oqimi: kamera tepaga ko'tariladi, pul paketlari yo'llar bo'ylab uchadi ----
+  runFlow(b) {
+    this.state = 'cinema';
+    this.input = {};
+    this.beacon.visible = false;
+    Object.values(this.city.nodes).forEach((nd) => nd.sign.classList.remove('target'));
+    this.el.objective.innerHTML = `🎬 <b>${esc(b.title)}</b>`;
+    const ids = new Set(b.moves.flatMap((m) => [m.from, m.to]));
+    const pts = [...ids].map((id) => this.city.nodes[id]);
+    const cx = pts.reduce((a, n) => a + n.x, 0) / pts.length, cz = pts.reduce((a, n) => a + n.z, 0) / pts.length;
+    const span = Math.max(30, ...pts.map((n) => Math.hypot(n.x - cx, n.z - cz)));
+    this.cine = { target: new THREE.Vector3(cx, 0, cz), pos: new THREE.Vector3(cx, span * 1.25 + 12, cz + span * 1.1 + 10) };
+    b.moves.forEach((mv, k) => {
+      const A = this.city.nodes[mv.from], B = this.city.nodes[mv.to];
+      const color = new THREE.Color(mv.type === 'money' ? 0xfbbf24 : TYPE_COLORS[mv.type || 'req']);
+      const g = new THREE.Group();
+      for (let c = 0; c < 5; c++) {
+        const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.28, 20), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.6, metalness: 0.85, roughness: 0.25 }));
+        coin.position.y = c * 0.3; g.add(coin);
+      }
+      const light = new THREE.PointLight(color, 30, 22); light.position.y = 2; g.add(light);
+      const w = document.createElement('div'); const d = document.createElement('div');
+      d.className = 'g-packet'; d.style.color = '#' + color.getHexString(); d.textContent = mv.label; w.append(d);
+      const lbl = new CSS2DObject(w); lbl.position.y = 3; g.add(lbl);
+      g.visible = false;
+      this.scene.add(g);
+      const a = new THREE.Vector3(A.x, 1, A.z), bb = new THREE.Vector3(B.x, 1, B.z);
+      const mid = a.clone().lerp(bb, 0.5); mid.y = 6 + a.distanceTo(bb) * 0.25;
+      this.flows.push({ g, curve: new THREE.QuadraticBezierCurve3(a, mid, bb), t: -k * 0.45, dur: 3.2 });
+      const r = this.city.roads[[mv.from, mv.to].sort().join('|')];
+      if (r) r.cableMat.color.copy(color);
+    });
+    this.el.cine.hidden = false;
+    this.el.cine.innerHTML = `<div class="g-cine-t">🎬 ${esc(b.title)}</div><div class="g-cine-x">${b.text || ''}</div><div class="g-cine-b"><span class="muted small">Pul harakatlanmoqda…</span></div>`;
+    this.flowBeat = b;
+  }
+
+  async flowDone() {
+    const b = this.flowBeat; this.flowBeat = null;
+    this.applyBal(this.stepIdx, true);
+    const btn = this.el.cine.querySelector('.g-cine-b');
+    btn.innerHTML = '<button class="primary">Davom etish ▶</button>';
+    await new Promise((res) => {
+      const key = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); done(); } };
+      const done = () => { window.removeEventListener('keydown', key, true); res(); };
+      btn.querySelector('button').onclick = done;
+      window.addEventListener('keydown', key, true);
+    });
+    this.flows.forEach((f) => { f.g.traverse((o) => { if (o.isCSS2DObject) o.element.remove(); }); this.scene.remove(f.g); });
+    this.flows = [];
+    this.el.cine.hidden = true;
+    this.cine = null;
+    this.state = 'play';
+    if (b.card) await this.dialog({ who: 'Bilim kitobi', color: '#fbbf24', title: esc(b.card[0]), text: '', card: b.card });
+    this.startStep(this.stepIdx + 1);
+  }
+
+  updateFlows(dt) {
+    if (!this.flows.length || !this.flowBeat) return;
+    let all = true;
+    for (const f of this.flows) {
+      f.t += dt / f.dur;
+      const u = Math.max(0, Math.min(1, f.t));
+      f.g.visible = f.t > 0 && f.t < 1.15;
+      f.g.position.copy(f.curve.getPoint(u));
+      f.g.rotation.y += dt * 3;
+      if (f.t < 1.15) all = false;
+    }
+    if (all) this.flowDone();
+  }
+
+  // ---- "Kim qancha oldi?" diagrammasi ----
+  async runSplit(b) {
+    this.state = 'dialog';
+    this.beacon.visible = false;
+    const unit = b.unit || this.sc.currency || 'so\'m';
+    const total = b.parts.reduce((a, p) => a + p.amount, 0);
+    const max = Math.max(...b.parts.map((p) => p.amount));
+    this.el.overlay.hidden = false;
+    this.el.overlay.innerHTML = `
+      <div class="g-panel g-split">
+        <div class="g-dlg-who" style="--c:#fbbf24"><span class="g-dot"></span>Kim qancha oldi?</div>
+        <h2>${esc(b.title)}</h2>
+        <p class="muted">${b.text || ''}</p>
+        <div class="g-bars">${b.parts.map((p, k) => `
+          <div class="g-bar-row">
+            <div class="g-bar-who"><b>${esc(p.who)}</b><span>${esc(p.why || '')}</span></div>
+            <div class="g-bar-track"><i style="--w:${Math.max(2, (p.amount / max) * 100)}%;background:${p.color};animation-delay:${k * 0.25}s"></i></div>
+            <div class="g-bar-v">${fmtMoney(p.amount, unit)}<small>${((p.amount / total) * 100).toFixed(1)}%</small></div>
+          </div>`).join('')}</div>
+        <div class="g-bar-total">Jami: <b>${fmtMoney(total, unit)}</b></div>
+        <div class="row" style="justify-content:center;margin-top:12px"><button class="primary">Tushundim ▶</button></div>
+      </div>`;
+    await new Promise((res) => { this.el.overlay.querySelector('button').onclick = res; });
+    this.el.overlay.hidden = true;
+    this.state = 'play';
+    this.score += 10;
+    this.startStep(this.stepIdx + 1);
+  }
+
+  async runQuiz(b) {
+    this.beacon.visible = false;
+    this.el.objective.innerHTML = '❓ Savolga javob bering';
+    const order = b.opts.map((_, i) => i).sort(() => Math.random() - 0.5);
+    const v = await this.dialog({ who: 'Bilim sinovi', color: '#fbbf24', tag: 'Savol', title: `❓ ${esc(b.q)}`, text: '',
+      buttons: order.map((i) => ({ label: esc(b.opts[i]), value: i })) });
+    if (v === b.a) { this.score += 50; this.toast(`🎯 To'g'ri! +50<br><span class="small">${esc(b.why || '')}</span>`, 'ok'); }
+    else {
+      this.mistakes++; this.score -= 50;
+      await this.dialog({ who: 'Bilim sinovi', color: '#f43f5e', title: '❌ Noto\'g\'ri (−50)', text: `To'g'ri javob: <b>${esc(b.opts[b.a])}</b><br><br>${esc(b.why || '')}`, buttons: [{ label: 'Tushunarli ▶', value: true, primary: true }] });
+    }
+    this.startStep(this.stepIdx + 1);
   }
 
   renderCarry(s, color) {
@@ -407,7 +535,7 @@ export class Game {
   }
 
   togglePause() {
-    if (this.state === 'done' || this.state === 'dialog' || this.state === 'brief') return;
+    if (['done', 'dialog', 'brief', 'cinema'].includes(this.state)) return;
     if (this.state === 'paused') { this.action('resume'); return; }
     this.pausedFrom = this.state; this.state = 'paused';
     this.el.overlay.hidden = false;
@@ -475,6 +603,7 @@ export class Game {
       this.player.update(dt, {}, this.camYaw, this.city.colliders, this.city.bounds, time);
     }
     this.city.update(dt);
+    if (this.state === 'cinema') this.updateFlows(dt * (this.input.sprint ? 2 : 1));
 
     // mayoq animatsiyasi
     if (this.beacon.visible) {
@@ -491,8 +620,16 @@ export class Game {
       2.6 + Math.sin(this.camPitch) * this.camDist,
       p.z + Math.cos(this.camYaw) * Math.cos(this.camPitch) * this.camDist,
     );
-    this.camera.position.lerp(want, Math.min(1, dt * 8));
-    this.camera.lookAt(camTarget);
+    if (this.cine) {
+      // kino rejimi: kamera tepadan butun pul oqimini ko'rsatadi
+      this.camera.position.lerp(this.cine.pos, Math.min(1, dt * 2.5));
+      this.camLook = (this.camLook || camTarget.clone()).lerp(this.cine.target, Math.min(1, dt * 2.5));
+      this.camera.lookAt(this.camLook);
+    } else {
+      this.camera.position.lerp(want, Math.min(1, dt * 8));
+      this.camLook = (this.camLook || camTarget.clone()).lerp(camTarget, Math.min(1, dt * 10));
+      this.camera.lookAt(this.camLook);
+    }
     this.sun.position.set(p.x + 40, 70, p.z + 25);
     this.sun.target.position.set(p.x, 0, p.z);
 

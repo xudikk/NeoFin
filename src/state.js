@@ -7,6 +7,7 @@ const defaults = () => ({
   seenSteps: {},     // lessonId -> max step index ko'rilgan
   badges: [],        // moduleId ro'yxati
   missions: {},      // missionId -> { stars, score, at } (kuryer o'yini)
+  cards: [],         // yig'ilgan bilim kartalari (atama nomlari)
   settings: { unlockAll: false, autoPlay: true, quality: 'high' },
   lastLesson: null,
 });
@@ -20,7 +21,7 @@ function load() {
     if (!raw) return defaults();
     const d = defaults();
     const s = JSON.parse(raw);
-    return { ...d, ...s, missions: s.missions || {}, settings: { ...d.settings, ...(s.settings || {}) } };
+    return { ...d, ...s, missions: s.missions || {}, cards: s.cards || [], settings: { ...d.settings, ...(s.settings || {}) } };
   } catch {
     return defaults();
   }
@@ -61,6 +62,10 @@ export const store = {
     state.xp += xp;
     save();
     return { first, xp };
+  },
+  addCard(term) {
+    if (state.cards.includes(term)) return false;
+    state.cards.push(term); state.xp += 5; save(); return true;
   },
   setLast(id) { state.lastLesson = id; save(); },
   setSetting(k, v) { state.settings[k] = v; save(); },

@@ -14,34 +14,40 @@ Fintechhub o'quv markazi uchun · Windows · macOS · Linux · Oflayn ishlaydi �
 
 ## Bu nima?
 
-Boshlang'ich o'quvchiga doskada "POST /transfers" chizib, pul kartadan kartaga qanday o'tishini tushuntirish qiyin. NeoFin'da o'quvchi **o'zi to'lov kuryeri bo'ladi**:
+NeoFin — **"Pulning yo'li"** kampaniyasi: pul Markaziy bankda paydo bo'lishidan boshlab bank, karta, do'kon, chet el va oxirida aksiyalar bozorigacha qanday yo'l bosishini o'yinchi **o'zi yurib, ko'rib va tushunib** o'tadi. Bundan tashqari to'liq darslik ham bor.
 
-- 🏙 **3D shahar**: telefonlar, banklar, protsessing markazi, Markaziy bank, SWIFT, HSM seyflari — binolar orasida haqiqiy **yo'llar**.
-- 🏃 **Uchinchi shaxs boshqaruvi**: WASD/strelkalar bilan yurish, Shift bilan yugurish, sichqoncha bilan kamerani aylantirish.
-- 📦 **Paket tashish**: har bir qadamda so'rov, javob yoki haqiqiy pulni (oltin tanga) bir binodan olib, keyingisiga yetkazasiz. Paketning ichi (JSON, ISO 8583, SQL, SWIFT MT103) ekranda ko'rinadi.
-- 🧭 **Dispetcher savollari**: "Bu paketni qayerga olib borasiz?" To'g'ri javob — ball, xato — tushuntirish.
-- ⏱ **Timeout**: kechiksangiz "91 — timeout" bo'ladi (backend darsi uchun muhim holat).
-- 🕵️ **Firibgarlar**: shahar ko'chalarida "bank xodimi" sizdan kod yoki paketni so'raydi. Aldanmaslik kerak!
-- 💰 **Balanslar paneli**: qaysi qadamda pul bloklanishi (hold), qachon haqiqatan ko'chishi (settlement) ko'rinadi.
-- ⭐ **Yulduzlar va XP**, minikarta, kompas.
+Har bir bob 5 xil "beat"dan quriladi:
 
-Har bir missiyadan keyin shu mavzudagi **dars** ochiladi (matn, 3D sxemalar, laboratoriyalar, testlar).
+| Beat | O'yinda nima bo'ladi |
+|---|---|
+| 💬 **Suhbat** | Binoga borasiz, u yerdagi odam (Markaziy bank raisi, bank menejeri, broker...) tushuntiradi va sizga **📘 bilim kartasi** beradi |
+| 📦 **Yetkazish** | So'rov, javob yoki pulni bir binodan olib, keyingisiga yetkazasiz (uchinchi shaxs, WASD + sichqoncha) |
+| 🎬 **3D pul oqimi** | Kamera tepaga ko'tariladi, oltin tangalar yo'llar bo'ylab uchadi, balanslar o'zgaradi |
+| 📊 **Kim qancha oldi?** | Komissiya yoki foyda kimlarga bo'linganini ustunli diagrammada ko'rsatadi |
+| ❓ **Savol** | Tushunganingizni tekshiradi: to'g'ri bo'lsa ball, xato bo'lsa tushuntirish |
 
-### Missiyalar
+Yana: dispetcher savollari ("paketni qayerga olib borasiz?"), timeout (kod 91), ko'chadagi **firibgarlar** (SMS-kod, fishing, moliyaviy piramida), balanslar paneli, minikarta, yulduzlar, XP va **Bilim kitobi** (34 ta karta).
 
-| # | Missiya | Nimani o'rgatadi |
+### Kampaniya: 13 bob
+
+| Qism | Bob | Nimani tushunasiz |
 |---|---|---|
-| 1 | 🏦 Birinchi ish kuni | Bir bank ichida o'tkazma, ledger |
-| 2 | 🔀 Kartadan kartaga | P2P: ilova → protsessing → Bank A (hold) → Bank B → kliring → Markaziy bank |
-| 3 | ⛔ Mablag' yetarli emas | Rad etish (kod 51) qayerda sodir bo'ladi |
-| 4 | 🏪 Do'kondagi xarid | POS, 4 tomonlama model, interchange, MDR |
-| 5 | 🌐 Internet-do'kon va 3-D Secure | PSP, tokenlash, 3DS, webhook, fishing |
-| 6 | 🏧 Bankomat va PIN seyfi | PIN-blok, HSM |
-| 7 | 🛰 Xalqaro o'tkazma | SWIFT, nostro/vostro |
-| 8 | ⚙️ Backend ichida | Gateway, Redis, PostgreSQL, outbox, Kafka |
-| 9 | 🔁 Takroriy so'rov | Idempotency-Key |
+| I. Pul asoslari | 🪙 Pul qayerdan paydo bo'ladi? | Fiat pul, Markaziy bank, korr. hisob, ish haqi, bankomat, inkassatsiya, inflyatsiya, asosiy stavka |
+| | 🏦 Bank qanday pul topadi? | Depozit, majburiy zaxira, kredit, skoring, foiz marjasi, foizning taqsimoti, dividend |
+| II. Kartalar va o'tkazmalar | 💳 Karta: emitent, ekvayer, protsessing | Emitent, BIN, merchant, ekvayer, protsessing, to'lov tizimi |
+| | 🔀 Kartadan kartaga | P2P zanjiri, hold, kliring, hisob-kitob + **750 so'm komissiya kimga?** |
+| | ⛔ Mablag' yetarli emas | Rad etish qayerda bo'ladi (kod 51) |
+| III. Savdo va to'lovlar | 🏪 Do'kondagi xarid | POS, MDR, interchange, keshbek manbai + **$100 qanday bo'linadi** |
+| | 🌐 Internet-do'kon va 3-D Secure | PSP, tokenlash, 3DS, webhook, fishing |
+| | 🏧 Bankomat va PIN seyfi | PIN-blok, HSM + bankomat komissiyasi taqsimoti |
+| IV. Xalqaro | 🛰 Xalqaro o'tkazma | SWIFT, nostro/vostro + zanjirdagi banklar komissiyasi |
+| V. Bank va investitsiya | 📊 Bankning foydasi qayerdan? | Daromad manbalari, xarajatlar, kapital, dividend |
+| | 📈 Aksiyalar: oddiy va imtiyozli | IPO, birja, broker, depozitariy, oddiy va imtiyozli aksiya, dividend, risk |
+| VI. Dasturchi yo'li | ⚙️ Backend ichida · 🔁 Takroriy so'rov | Gateway, Redis, PostgreSQL, outbox, Kafka, idempotency |
 
-## Kurs dasturi (7 modul, 26 dars)
+Har bir bobdan keyin tegishli **dars** ochiladi (matn, 3D sxemalar, laboratoriyalar, testlar).
+
+## Darslik (7 modul, 27 dars)
 
 | # | Modul | Darslar | Interaktiv |
 |---|---|---|---|
@@ -51,9 +57,9 @@ Har bir missiyadan keyin shu mavzudagi **dars** ochiladi (matn, 3D sxemalar, lab
 | 4 | 🌍 Banklararo va xalqaro to'lovlar | RTGS va hisob raqamlar · SWIFT, nostro/vostro · Valyuta | 3D: SWIFT · valyuta kalkulyatori |
 | 5 | 🔐 Xavfsizlik va qonunchilik | Shifrlash, PIN, HSM · PCI DSS, token, 2FA · Antifrod · KYC/AML | 3D: bankomat + HSM · antifrod o'yini |
 | 6 | ⚙️ Backend dasturchi uchun fintech | Pul va ledger dizayni · Idempotency · Konkurentlik · Arxitektura · API + amaliy loyiha | 3D: backend ichki oqimi + takroriy so'rov · idempotency va race condition laboratoriyalari |
-| 7 | 🚀 Kredit, depozit, zamonaviy fintech | Kredit/depozit matematikasi · Open Banking, BNPL · Blokcheyn · Yakuniy imtihon | kredit va depozit kalkulyatorlari |
+| 7 | 🚀 Kredit, depozit, zamonaviy fintech | Kredit/depozit matematikasi · Open Banking, BNPL · Blokcheyn · **Aksiyalar va fond bozori** · Yakuniy imtihon | kredit va depozit kalkulyatorlari |
 
-O'yin elementlari: XP, darajalar ("Yangi mijoz" → "Markaziy bank raisi"), modul nishonlari, 76 ta test savoli. Darslar ketma-ket ochiladi; o'qituvchi **⚙ Sozlamalar → Barcha darslarni ochish** bilan qulflarni olib tashlay oladi.
+O'yin elementlari: XP, darajalar ("Yangi mijoz" → "Markaziy bank raisi"), modul nishonlari, 80 ta test savoli. Darslar ketma-ket ochiladi; o'qituvchi **⚙ Sozlamalar → Barcha darslarni ochish** bilan qulflarni olib tashlay oladi.
 
 ## Yuklab olish
 
@@ -109,7 +115,7 @@ src/
   game/Game.js         KURYER O'YINI: kamera, boshqaruv, missiya mantig'i, dialoglar, HUD, minikarta, firibgarlar
   game/city.js         shahar: binolar, yo'llar, bezak uylar, daraxtlar, mashinalar
   game/player.js       personaj (odamcha) va yurish animatsiyasi
-  game/missions.js     missiyalar ro'yxati va firibgar dialoglari
+  game/missions.js     KAMPANIYA: 13 bob (beat'lar: suhbat, yetkazish, pul oqimi, taqsimot, savol), bilim kartalari, firibgar dialoglari
   content/             DARSLAR: m1-money.js … m7-modern.js, blocks.js (yordamchilar)
   scene/FlowScene.js   3D dvigatel: tugunlar, yo'llar, paketlar, balanslar, boshqaruv
   scene/models.js      3D modellar (bank, telefon, protsessing, HSM, bankomat…) — faqat primitivlar
@@ -141,7 +147,7 @@ scripts/check-content.mjs  kontent validatori
 ### Yangi ssenariy va missiya qo'shish
 
 1. `src/scene/scenarios.js` da tugunlar va qadamlarni yozing (formati fayl boshida izohlangan) va `SCENARIOS` ro'yxatiga qo'shing. Bitta ssenariy ham darslikdagi 3D sxemada, ham o'yin shahrida ishlaydi.
-2. `src/game/missions.js` ga `{ id, scenario, title, icon, lesson, brief, quizEvery, fraud, timeLimit }` qo'shing.
+2. `src/game/missions.js` ga bob qo'shing: ssenariyga tayanib (`scenario` + `before`/`after` beat'lar) yoki o'z tugunlari bilan (`nodes` + `beats`). Beat formati fayl boshida izohlangan.
 3. `npm run check`.
 
 ## Litsenziya

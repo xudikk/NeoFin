@@ -4,7 +4,7 @@
 import { MODULES, LESSONS } from '../src/content/index.js';
 import { SCENARIOS } from '../src/scene/scenarios.js';
 import { NODE_KINDS_LIST } from './node-kinds.mjs';
-import { MISSIONS } from '../src/game/missions.js';
+import { MISSIONS, buildMission, allCards } from '../src/game/missions.js';
 
 const WIDGETS = ['luhn', 'ledger', 'idempotency', 'race', 'loan', 'deposit', 'multiplier', 'fx', 'fraud', 'netting'];
 const errors = [];
@@ -45,10 +45,27 @@ const mids = new Set();
 for (const m of MISSIONS) {
   if (mids.has(m.id)) err(`Takroriy missiya ID: ${m.id}`);
   mids.add(m.id);
-  if (!SCENARIOS[m.scenario]) err(`Missiya ${m.id}: ssenariy topilmadi "${m.scenario}"`);
+  if (m.scenario && !SCENARIOS[m.scenario]) { err(`Bob ${m.id}: ssenariy topilmadi "${m.scenario}"`); continue; }
+  const b = buildMission(m);
+  const ids = new Set(b.nodes.map((n) => n.id));
+  b.nodes.forEach((n) => { if (!NODE_KINDS_LIST.includes(n.kind)) err(`${m.id}: noma'lum kind "${n.kind}"`); });
+  b.beats.forEach((x, i) => {
+    const w = `Bob ${m.id} beat ${i + 1}`;
+    if (x.t === 'quiz') { if (!(x.a >= 0 && x.a < x.opts.length)) err(`${w}: noto'g'ri javob indeksi`); return; }
+    if (x.t === 'split') { if (!x.parts?.length) err(`${w}: parts bo'sh`); return; }
+    if (x.t === 'flow') x.moves.forEach((mv) => { if (!ids.has(mv.from) || !ids.has(mv.to)) err(`${w}: flow tuguni yo'q ${mv.from}->${mv.to}`); });
+    else { if (!ids.has(x.from)) err(`${w}: from "${x.from}" yo'q`); if (x.to && !ids.has(x.to)) err(`${w}: to "${x.to}" yo'q`); }
+    for (const [nid, obj] of Object.entries(x.bal || {})) {
+      const n = b.nodes.find((k) => k.id === nid);
+      if (!n) { err(`${w}: bal tuguni "${nid}" yo'q`); continue; }
+      Object.keys(obj).forEach((k) => { if (!(k in (n.balances || {}))) err(`${w}: "${nid}" da boshlang'ich balans "${k}" yo'q`); });
+    }
+  });
+  if (!b.beats.some((x) => x.from || x.moves)) err(`Bob ${m.id}: boshlanish tuguni yo'q`);
   if (!LESSONS.some((l) => l.id === m.lesson)) err(`Missiya ${m.id}: dars topilmadi "${m.lesson}"`);
 }
 const q = LESSONS.reduce((n, l) => n + l.steps.flatMap((s) => s.blocks).filter((b) => b.type === 'quiz').reduce((k, b) => k + b.questions.length, 0), 0);
-console.log(`Missiyalar: ${MISSIONS.length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}, ssenariylar: ${Object.keys(SCENARIOS).length}, test savollari: ${q}`);
+console.log(`Bilim kartalari: ${allCards().length}`);
+console.log(`Boblar: ${MISSIONS.length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}, ssenariylar: ${Object.keys(SCENARIOS).length}, test savollari: ${q}`);
 if (errors.length) { console.error('XATOLAR:\n - ' + errors.join('\n - ')); process.exit(1); }
 console.log('✅ Kontent to\'g\'ri');
