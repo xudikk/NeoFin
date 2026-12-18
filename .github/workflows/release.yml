@@ -25,12 +25,22 @@ jobs:
       - id: rel
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft --title "NeoFin $TAG" --notes-file docs/RELEASE_NOTES.md
-          fi
-          echo "id=$(gh api repos/${{ github.repository }}/releases --jq ".[] | select(.tag_name==\"$TAG\") | .id")" >> "$GITHUB_OUTPUT"
+          # ID ni ro'yxatdan emas, to'g'ridan-to'g'ri API javobidan olamiz:
+          # yangi draft ro'yxatda darhol ko'rinmasligi mumkin (birinchi relizda aynan shu bo'lgan).
+          ID=""
+          for i in 1 2 3 4 5; do
+            ID=$(gh api "repos/$REPO/releases?per_page=100" --jq ".[] | select(.tag_name==\"$TAG\") | .id" | head -1)
+            [ -n "$ID" ] && break
+            [ "$i" = 1 ] && ID=$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f name="NeoFin $TAG" \
+                 -F draft=true -F body=@docs/RELEASE_NOTES.md --jq .id) && break
+            sleep 5
+          done
+          if [ -z "$ID" ]; then echo "::error::Reliz ID topilmadi"; exit 1; fi
+          echo "Reliz ID: $ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
 
   build:
     needs: create-release
@@ -64,6 +74,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: Reliz ID borligini tekshirish
+        shell: bash
+        run: |
+          if [ -z "${{ needs.create-release.outputs.release_id }}" ]; then echo "::error::release_id bo'sh — fayllar yuklanmaydi"; exit 1; fi
       - run: npm ci
       - run: npm run check
       - uses: tauri-apps/tauri-action@v0
@@ -87,6 +101,9 @@ jobs:
         run: |
           mkdir assets && cd assets
           gh release download "$TAG" -R "$REPO"
+          ls -la
+          # kutilgan fayllar: Windows, macOS (2), Linux va avto-yangilanish manifesti
+          ls *setup.exe *aarch64.dmg *x64.dmg *.AppImage latest.json
           sha256sum * | grep -v SHA256SUMS > SHA256SUMS.txt
           cat SHA256SUMS.txt
           gh release upload "$TAG" SHA256SUMS.txt -R "$REPO" --clobber
