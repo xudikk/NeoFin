@@ -117,6 +117,8 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 2. `docs/RELEASE_NOTES.md` ni yangilang.
 3. `git tag vX.Y.Z && git push origin vX.Y.Z` → `.github/workflows/release.yml`:
    draft reliz → 4 desktop build (imzolangan, `latest.json` bilan) + Android APK → `SHA256SUMS.txt` → reliz e'lon qilinadi.
+   Teg push qilib bo'lmasa (masalan, Claude sessiyasidan): GitHub → Actions → Release → "Run workflow" (main) —
+   teg `v` + `package.json` versiyasidan olinadi va reliz shu commitga bog'lanadi. v0.2.0 aynan shunday chiqarildi (run 50346411070).
 
 ## 6. Tekshiruv natijalari (2026-12-18)
 
@@ -133,7 +135,7 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 ## 7. Ma'lum muammolar va eslatmalar
 
 - **Commit trailer:** foydalanuvchi talabi — har bir commit oxirida `Co-authored-by: Xudoyberdi Egamberdiyev <xudikk.1@gmail.com>`; Claude co-author **qo'shilmaydi**. (2026-12-18 da avvalgi commitlar shu talab bo'yicha qayta yozilgan va force-push qilingan.)
-- **Reliz CI saboqlari (v0.1.0):** (1) yangi draft API ro'yxatida darhol ko'rinmadi → `release_id` bo'sh, tauri-action "skipping all uploads" deb hech narsa yuklamadi, lekin job yashil bo'ldi. Tuzatildi: ID qayta urinish bilan olinadi, bo'sh bo'lsa build yiqiladi, publish barcha platforma fayllarini tekshiradi. (2) macOS runner ba'zan 15 daqiqa navbatda turib bekor qilinadi — `gh run rerun <id> --failed` yetarli.
+- **Reliz CI saboqlari (v0.1.0):** (1) yangi draft API ro'yxatida darhol ko'rinmadi → `release_id` bo'sh, tauri-action "skipping all uploads" deb hech narsa yuklamadi, lekin job yashil bo'ldi. Tuzatildi: ID qayta urinish bilan olinadi, bo'sh bo'lsa build yiqiladi, publish barcha platforma fayllarini tekshiradi. (2) macOS runner ba'zan 15 daqiqa navbatda turib bekor qilinadi — `gh run rerun <id> --failed` yetarli (v0.2.0 da Apple Silicon job uchinchi urinishda ishladi).
 - `latest.json` dagi asosiy `windows-x86_64` yozuvi `.msi` ga ishora qiladi; NSIS (`-setup.exe`) o'rnatganlar `windows-x86_64-nsis` yozuvi orqali yangilanadi.
 
 - Claude desktop ilovasining yashirin Browser panelida `requestAnimationFrame` ishlamaydi → 3D sahna "qotgandek" ko'rinadi. Bu ilova xatosi emas.
