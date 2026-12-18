@@ -6,6 +6,7 @@ const defaults = () => ({
   done: {},          // lessonId -> { at, score }
   seenSteps: {},     // lessonId -> max step index ko'rilgan
   badges: [],        // moduleId ro'yxati
+  missions: {},      // missionId -> { stars, score, at } (kuryer o'yini)
   settings: { unlockAll: false, autoPlay: true, quality: 'high' },
   lastLesson: null,
 });
@@ -19,7 +20,7 @@ function load() {
     if (!raw) return defaults();
     const d = defaults();
     const s = JSON.parse(raw);
-    return { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) } };
+    return { ...d, ...s, missions: s.missions || {}, settings: { ...d.settings, ...(s.settings || {}) } };
   } catch {
     return defaults();
   }
@@ -48,6 +49,18 @@ export const store = {
   addBadge(moduleId) {
     if (state.badges.includes(moduleId)) return false;
     state.badges.push(moduleId); save(); return true;
+  },
+  completeMission(id, stars, score, xpFirst) {
+    const prev = state.missions[id];
+    const first = !prev;
+    state.missions[id] = { stars: Math.max(prev?.stars || 0, stars), score: Math.max(prev?.score || 0, score), at: Date.now() };
+    // birinchi marta — to'liq XP, keyingi safar yulduz oshsa — farq uchun
+    let xp = 0;
+    if (first) xp = xpFirst + stars * 20;
+    else if (stars > prev.stars) xp = (stars - prev.stars) * 20;
+    state.xp += xp;
+    save();
+    return { first, xp };
   },
   setLast(id) { state.lastLesson = id; save(); },
   setSetting(k, v) { state.settings[k] = v; save(); },

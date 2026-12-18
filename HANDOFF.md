@@ -14,10 +14,18 @@ Talablar (foydalanuvchidan):
 - Interfeys tili — **o'zbek (lotin)**.
 - README va HANDOFF doim yangilanib borilsin.
 
+## 1.1 Muhim burilish (2026-12-18)
+
+Birinchi versiyada 3D qism "tepadan qaraladigan jonli sxema" edi. Foydalanuvchi: **"yoqmadi, 3D o'yinga o'xshamagan"**.
+U tanladi: **kuryer o'yini** (uchinchi shaxs, shaharda paket tashish, missiyalar, firibgarlar) + **darslik ma'lumotnoma sifatida qoladi**.
+Shuning uchun bosh sahifa va yon panel endi o'yinni birinchi o'ringa qo'yadi (`#/game`, `#/play/<id>`).
+Keyingi ishlarda "o'yinga o'xshashlik" asosiy mezon: sxemaga emas, o'yinchi boshqaradigan narsaga e'tibor bering.
+
 ## 2. Hozirgi holat
 
 | Qism | Holat |
 |---|---|
+| **Kuryer o'yini** (`src/game/`): shahar, yo'llar, mashinalar, personaj, kamera, missiyalar, dispetcher savollari, timeout, firibgarlar, HUD, minikarta, natija/yulduzlar | ✅ 9 missiyaning hammasi avtomatik oxirigacha o'tkazildi, xato yo'q |
 | Ilova karkasi (sidebar, router, progress/XP, qulflash, sozlamalar) | ✅ tayyor, brauzerda tekshirilgan |
 | 3D dvigatel `FlowScene` (yo'llar, paketlar, iz, balanslar, kamera auto-fit, to'liq ekran, klaviatura) | ✅ |
 | 9 ta 3D ssenariy (`same-bank`, `p2p`, `p2p-declined`, `pos`, `ecom3ds`, `swift`, `backend`, `backend-retry`, `atm`) | ✅ hammasi oxirigacha o'ynatib tekshirildi; P2P yakuniy balanslari to'g'ri |
@@ -25,8 +33,9 @@ Talablar (foydalanuvchidan):
 | 10 vidjet (luhn, ledger, idempotency, race, loan, deposit, multiplier, fx, fraud, netting) | ✅ ledger/race/test mantiqi brauzerda tekshirildi |
 | Tauri qobig'i (Rust), ikonkalar, updater + process plaginlari | ✅ debug build o'tdi |
 | Updater imzo kaliti | ✅ yaratilgan (pastga qarang) |
-| Lokal imzolangan release build | qarang: §6 (natija shu yerga yozilishi kerak) |
-| GitHub repo `xudikk/NeoFin`, secrets, birinchi teg | ❌ **hali yo'q** — foydalanuvchi ruxsati kerak |
+| Lokal imzolangan release build | ✅ NSIS 2,0 MB + MSI 2,7 MB, ikkalasining `.sig` imzosi bor (o'yindan oldingi versiya bilan) |
+| GitHub repo [xudikk/NeoFin](https://github.com/xudikk/NeoFin) (public), signing secrets | ✅ |
+| Birinchi reliz teg (`v0.1.0`) | ❌ hali qo'yilmagan — foydalanuvchi o'yinni ko'rib chiqqach |
 | Windows Authenticode sertifikati | ❌ yo'q (pullik sertifikat kerak) |
 
 ## 3. Arxitektura
@@ -85,7 +94,10 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 - Brauzer (Vite dev): barcha 26 darsning barcha bosqichlari ochildi, konsolda xato yo'q; 9 ssenariy oxirigacha o'ynaldi;
   qulflash, XP, test majburiyligi, ledger buzilish holati, race condition (oddiy/atomar) to'g'ri ishladi.
 - `cargo build` (debug) → o'tdi.
-- `tauri build` (release, imzolangan) → *quyida natija*.
+- `tauri build` (release, imzolangan) → o'tdi: `NeoFin_0.1.0_x64-setup.exe` (2,0 MB) + `.msi` (2,7 MB) + `.sig`.
+- O'yin: 9 missiya avtomatik o'ynaldi (personaj nishonga ko'chirilib, dialoglar bosildi) — barchasi `done`, progress saqlandi;
+  firibgar uchrashuvi, ball, timer va paket kartasi alohida tekshirildi.
+- Avtomatik test usuli (dev konsolda): `window.__game` — joriy o'yin; rAF ni setTimeout bilan almashtirib `__game.loop()`.
 
 ## 7. Ma'lum muammolar va eslatmalar
 
@@ -98,10 +110,13 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 8. Keyingi qadamlar (taklif)
 
-1. Foydalanuvchi ruxsati bilan: GitHub repo yaratish, secrets o'rnatish, `v0.1.0` teg → birinchi reliz.
-2. O'qituvchi bilan kontentni ko'rib chiqish (atamalar, mahalliy amaliyot, misollar).
-3. Qo'shimcha 3D ssenariylar: refund/chargeback, QR-to'lov, Open Banking (OAuth rozilik), ish haqi (hisob raqam → RTGS), kliring kuni (ko'p bank netting animatsiyasi).
-4. "Sandbox" rejimi: o'quvchi o'zi tugun va yo'l chizib, o'z ssenariysini yaratishi.
-5. Rus tili (i18n) — kontent `content/` da, interfeys matnlari `main.js`/`FlowScene.js` da.
-6. Windows Authenticode va macOS notarizatsiya (sertifikatlar olingach).
-7. E2E test (Playwright) — darslar ochilishi va ssenariylar oxirigacha o'ynashi.
+1. Foydalanuvchi o'yinni sinab ko'rgach, `v0.1.0` teg → birinchi reliz (workflow tayyor).
+2. O'yinni boyitish: tovush effektlari, kun/tun (kliring — kechqurun), kuryer uchun skuter/transport, yo'llarda svetoforlar,
+   bino ichiga "kirish" animatsiyasi, mobil/sensor boshqaruv, o'yinchi ismi va reyting jadvali (sinf ichida musobaqa).
+3. Missiya ichida qadamlar ko'p (P2P — 23 ta); kerak bo'lsa "tez rejim" (javob paketlarini avtomatik uchirish) qo'shish.
+4. O'qituvchi bilan kontentni ko'rib chiqish (atamalar, mahalliy amaliyot, misollar).
+5. Qo'shimcha ssenariy/missiyalar: refund/chargeback, QR-to'lov, Open Banking (OAuth rozilik), ish haqi (hisob raqam → RTGS), kliring kuni (ko'p bank netting animatsiyasi).
+6. "Sandbox" rejimi: o'quvchi o'zi tugun va yo'l chizib, o'z ssenariysini yaratishi.
+7. Rus tili (i18n) — kontent `content/` da, interfeys matnlari `main.js`/`FlowScene.js` da.
+8. Windows Authenticode va macOS notarizatsiya (sertifikatlar olingach).
+9. E2E test (Playwright) — darslar ochilishi va ssenariylar oxirigacha o'ynashi.

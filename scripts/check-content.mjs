@@ -4,6 +4,7 @@
 import { MODULES, LESSONS } from '../src/content/index.js';
 import { SCENARIOS } from '../src/scene/scenarios.js';
 import { NODE_KINDS_LIST } from './node-kinds.mjs';
+import { MISSIONS } from '../src/game/missions.js';
 
 const WIDGETS = ['luhn', 'ledger', 'idempotency', 'race', 'loan', 'deposit', 'multiplier', 'fx', 'fraud', 'netting'];
 const errors = [];
@@ -39,7 +40,15 @@ for (const sc of Object.values(SCENARIOS)) {
     }
   });
 }
+// o'yin missiyalari: ssenariy va bog'langan dars mavjud bo'lishi kerak
+const mids = new Set();
+for (const m of MISSIONS) {
+  if (mids.has(m.id)) err(`Takroriy missiya ID: ${m.id}`);
+  mids.add(m.id);
+  if (!SCENARIOS[m.scenario]) err(`Missiya ${m.id}: ssenariy topilmadi "${m.scenario}"`);
+  if (!LESSONS.some((l) => l.id === m.lesson)) err(`Missiya ${m.id}: dars topilmadi "${m.lesson}"`);
+}
 const q = LESSONS.reduce((n, l) => n + l.steps.flatMap((s) => s.blocks).filter((b) => b.type === 'quiz').reduce((k, b) => k + b.questions.length, 0), 0);
-console.log(`Modullar: ${MODULES.length}, darslar: ${LESSONS.length}, ssenariylar: ${Object.keys(SCENARIOS).length}, test savollari: ${q}`);
+console.log(`Missiyalar: ${MISSIONS.length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}, ssenariylar: ${Object.keys(SCENARIOS).length}, test savollari: ${q}`);
 if (errors.length) { console.error('XATOLAR:\n - ' + errors.join('\n - ')); process.exit(1); }
 console.log('✅ Kontent to\'g\'ri');

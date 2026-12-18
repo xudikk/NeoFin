@@ -4,7 +4,7 @@
 
 # NeoFin — Fintech qanday ishlaydi
 
-**Bank, karta, protsessing, SWIFT, ledger, xavfsizlik va backend arxitekturasini 3D vizual va o'yin shaklida o'rgatuvchi desktop darslik.**
+**3D kuryer o'yini + darslik: pul kartadan kartaga qanday o'tishini o'zingiz olib borib o'rganasiz.**
 
 Fintechhub o'quv markazi uchun · Windows · macOS · Linux · Oflayn ishlaydi · Bepul (MIT)
 
@@ -14,11 +14,32 @@ Fintechhub o'quv markazi uchun · Windows · macOS · Linux · Oflayn ishlaydi �
 
 ## Bu nima?
 
-Boshlang'ich o'quvchiga doskada yoki Paint'da "POST /transfers" chizib, pul kartadan kartaga qanday o'tishini tushuntirish qiyin. NeoFin bu jarayonni **3D shaharcha** qilib ko'rsatadi: telefon, banklar, protsessing markazi va Markaziy bank binolari orasida yo'llar bor. Har bir xabar (so'rov, javob, haqiqiy pul) shu yo'llar bo'ylab rangli paket bo'lib yuguradi. Har bir qadamda:
+Boshlang'ich o'quvchiga doskada "POST /transfers" chizib, pul kartadan kartaga qanday o'tishini tushuntirish qiyin. NeoFin'da o'quvchi **o'zi to'lov kuryeri bo'ladi**:
 
-- o'ng panelda **nima bo'layotgani** oddiy o'zbek tilida yozilgan;
-- **xabarning ichi** (JSON, ISO 8583 maydonlari, SQL, SWIFT MT103) ko'rsatiladi;
-- binolar ustidagi **balanslar** aynan qaysi qadamda o'zgarishi ko'rinadi.
+- 🏙 **3D shahar**: telefonlar, banklar, protsessing markazi, Markaziy bank, SWIFT, HSM seyflari — binolar orasida haqiqiy **yo'llar**.
+- 🏃 **Uchinchi shaxs boshqaruvi**: WASD/strelkalar bilan yurish, Shift bilan yugurish, sichqoncha bilan kamerani aylantirish.
+- 📦 **Paket tashish**: har bir qadamda so'rov, javob yoki haqiqiy pulni (oltin tanga) bir binodan olib, keyingisiga yetkazasiz. Paketning ichi (JSON, ISO 8583, SQL, SWIFT MT103) ekranda ko'rinadi.
+- 🧭 **Dispetcher savollari**: "Bu paketni qayerga olib borasiz?" To'g'ri javob — ball, xato — tushuntirish.
+- ⏱ **Timeout**: kechiksangiz "91 — timeout" bo'ladi (backend darsi uchun muhim holat).
+- 🕵️ **Firibgarlar**: shahar ko'chalarida "bank xodimi" sizdan kod yoki paketni so'raydi. Aldanmaslik kerak!
+- 💰 **Balanslar paneli**: qaysi qadamda pul bloklanishi (hold), qachon haqiqatan ko'chishi (settlement) ko'rinadi.
+- ⭐ **Yulduzlar va XP**, minikarta, kompas.
+
+Har bir missiyadan keyin shu mavzudagi **dars** ochiladi (matn, 3D sxemalar, laboratoriyalar, testlar).
+
+### Missiyalar
+
+| # | Missiya | Nimani o'rgatadi |
+|---|---|---|
+| 1 | 🏦 Birinchi ish kuni | Bir bank ichida o'tkazma, ledger |
+| 2 | 🔀 Kartadan kartaga | P2P: ilova → protsessing → Bank A (hold) → Bank B → kliring → Markaziy bank |
+| 3 | ⛔ Mablag' yetarli emas | Rad etish (kod 51) qayerda sodir bo'ladi |
+| 4 | 🏪 Do'kondagi xarid | POS, 4 tomonlama model, interchange, MDR |
+| 5 | 🌐 Internet-do'kon va 3-D Secure | PSP, tokenlash, 3DS, webhook, fishing |
+| 6 | 🏧 Bankomat va PIN seyfi | PIN-blok, HSM |
+| 7 | 🛰 Xalqaro o'tkazma | SWIFT, nostro/vostro |
+| 8 | ⚙️ Backend ichida | Gateway, Redis, PostgreSQL, outbox, Kafka |
+| 9 | 🔁 Takroriy so'rov | Idempotency-Key |
 
 ## Kurs dasturi (7 modul, 26 dars)
 
@@ -57,7 +78,8 @@ Ilova yangi versiya chiqqanini o'zi tekshiradi va bir tugma bilan yangilanadi.
 
 ## O'qituvchi uchun
 
-- 3D sahnani **⛶** tugmasi bilan to'liq ekranga chiqaring (proyektor uchun). **Space** — ijro/pauza, **← →** — qadamlar, **Esc** — chiqish.
+- O'yinni proyektorda ko'rsating: bitta o'quvchi boshqaradi, qolganlar dispetcher savollariga javob beradi.
+- Darslikdagi 3D sxemani **⛶** tugmasi bilan to'liq ekranga chiqaring (proyektor uchun). **Space** — ijro/pauza, **← →** — qadamlar, **Esc** — chiqish.
 - Pastdagi slayder bilan tezlikni sekinlashtiring va har qadamda "keyin nima bo'ladi?" deb so'rang.
 - Darslar orasida **PageDown / PageUp** bilan yurish mumkin.
 - 6.5-darsda o'quvchilar uchun **"MiniPay"** amaliy loyihasi bor (ledger, idempotency, race condition, reconciliation).
@@ -84,6 +106,10 @@ src/
   lesson.js            bloklarni chizish (matn, jadval, test, 3D sahna, vidjet)
   state.js             progress, XP, darajalar (localStorage)
   updater.js           avto-yangilanish (imzo tekshiruvi bilan)
+  game/Game.js         KURYER O'YINI: kamera, boshqaruv, missiya mantig'i, dialoglar, HUD, minikarta, firibgarlar
+  game/city.js         shahar: binolar, yo'llar, bezak uylar, daraxtlar, mashinalar
+  game/player.js       personaj (odamcha) va yurish animatsiyasi
+  game/missions.js     missiyalar ro'yxati va firibgar dialoglari
   content/             DARSLAR: m1-money.js … m7-modern.js, blocks.js (yordamchilar)
   scene/FlowScene.js   3D dvigatel: tugunlar, yo'llar, paketlar, balanslar, boshqaruv
   scene/models.js      3D modellar (bank, telefon, protsessing, HSM, bankomat…) — faqat primitivlar
@@ -112,9 +138,11 @@ scripts/check-content.mjs  kontent validatori
 }
 ```
 
-### Yangi 3D ssenariy qo'shish
+### Yangi ssenariy va missiya qo'shish
 
-`src/scene/scenarios.js` da tugunlar va qadamlarni yozing (formati fayl boshida izohlangan), oxiridagi `SCENARIOS` ro'yxatiga qo'shing va `npm run check` ni ishga tushiring.
+1. `src/scene/scenarios.js` da tugunlar va qadamlarni yozing (formati fayl boshida izohlangan) va `SCENARIOS` ro'yxatiga qo'shing. Bitta ssenariy ham darslikdagi 3D sxemada, ham o'yin shahrida ishlaydi.
+2. `src/game/missions.js` ga `{ id, scenario, title, icon, lesson, brief, quizEvery, fraud, timeLimit }` qo'shing.
+3. `npm run check`.
 
 ## Litsenziya
 
