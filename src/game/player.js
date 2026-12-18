@@ -78,11 +78,13 @@ export class Player {
 
   update(dt, input, camYaw, colliders, bounds, time) {
     // kameraga nisbatan harakat yo'nalishi
-    const f = (input.f ? 1 : 0) - (input.b ? 1 : 0);
-    const r = (input.r ? 1 : 0) - (input.l ? 1 : 0);
-    const speed = input.sprint ? 17 : 10;
+    // klaviatura: -1/0/1; telefondagi joystik: -1..1 oralig'idagi silliq qiymat (ax, ay)
+    const f = input.ay || (input.f ? 1 : 0) - (input.b ? 1 : 0);
+    const r = input.ax || (input.r ? 1 : 0) - (input.l ? 1 : 0);
+    const push = Math.min(1, Math.hypot(f, r)); // joystik qancha surilgan bo'lsa, shuncha tez
+    const speed = (input.sprint ? 17 : 10) * push;
     const dir = new THREE.Vector3();
-    if (f || r) {
+    if (push > 0.15) {
       const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
       // oldinga vektor (fx, fz), o'ngga vektor (cos, -sin)
       dir.set(fx * f + Math.cos(camYaw) * r, 0, fz * f - Math.sin(camYaw) * r).normalize();

@@ -6,11 +6,21 @@
 
 **3D kuryer o'yini + darslik: pul kartadan kartaga qanday o'tishini o'zingiz olib borib o'rganasiz.**
 
-Fintechhub o'quv markazi uchun · Windows · macOS · Linux · Oflayn ishlaydi · Bepul (MIT)
+Fintechhub o'quv markazi uchun · Windows · macOS · Linux · **Android** · Oflayn ishlaydi · Bepul (MIT)
 
 </div>
 
 ---
+
+## 30 soniyada
+
+1. [Releases](../../releases/latest) sahifasidan o'z qurilmangiz uchun faylni yuklab oling (pastdagi jadval).
+2. Ilovani oching va **🎮 O'yinni boshlash** ni bosing.
+3. Yorug' ustun va strelka qayerga borishni ko'rsatadi: binoga yetib boring, suhbatni o'qing, paketni keyingi binoga olib boring.
+4. Har bobdan keyin shu mavzudagi qisqa dars va test ochiladi.
+
+**Boshqaruv.** Kompyuter: WASD yoki strelkalar — yurish, Shift — yugurish, sichqoncha — kamera, Esc yoki ⏸ — pauza.
+Telefon: chapdagi doira — yurish, 🏃 — yugurish, bir barmoq — kamera, ikki barmoq — yaqinlashtirish, ⏸ — pauza.
 
 ## Bu nima?
 
@@ -70,8 +80,11 @@ O'yin elementlari: XP, darajalar ("Yangi mijoz" → "Markaziy bank raisi"), modu
 | Windows 10/11 | `NeoFin_x.y.z_x64-setup.exe` |
 | macOS Apple Silicon / Intel | `NeoFin_x.y.z_aarch64.dmg` / `NeoFin_x.y.z_x64.dmg` |
 | Linux | `.AppImage`, `.deb`, `.rpm` |
+| Android 7+ (telefon, planshet) | `NeoFin_x.y.z_android.apk` |
 
-Ilova yangi versiya chiqqanini o'zi tekshiradi va bir tugma bilan yangilanadi.
+Kompyuterdagi ilova yangi versiya chiqqanini o'zi tekshiradi va bir tugma bilan yangilanadi. Android'da yangi APK ni shu sahifadan olib, ustidan o'rnatasiz.
+
+**Android'ga o'rnatish:** APK ni telefonda yuklab oling va oching. Telefon "noma'lum manbalardan o'rnatish"ga ruxsat so'rasa, brauzerga (yoki fayl menejeriga) ruxsat bering. Play Market orqali emas, shuning uchun bu oddiy holat.
 
 ### Relizlar imzolangan
 
@@ -81,6 +94,19 @@ Ilova yangi versiya chiqqanini o'zi tekshiradi va bir tugma bilan yangilanadi.
   Get-FileHash .\NeoFin_0.1.0_x64-setup.exe -Algorithm SHA256
   ```
 - Windows Authenticode sertifikati hali yo'q, shuning uchun SmartScreen "Noma'lum nashriyotchi" deyishi mumkin: **Batafsil → Baribir ishga tushirish**. Sertifikat qo'shish: [HANDOFF.md](HANDOFF.md#windows-authenticode).
+
+### Android kaliti (bir marta sozlanadi)
+
+APK har relizda bir xil kalit bilan imzolansa, telefondagi eski versiya ustidan yangisini o'rnatish mumkin. Buning uchun repoga 3 ta secret qo'shing (bir marta):
+
+```bash
+keytool -genkeypair -keystore neofin-android.jks -alias neofin -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NeoFin, O=Fintechhub, C=UZ"
+gh secret set ANDROID_KEYSTORE_BASE64 -R xudikk/NeoFin --body "$(base64 -w0 neofin-android.jks)"   # macOS: base64 -i neofin-android.jks
+gh secret set ANDROID_KEYSTORE_PASSWORD -R xudikk/NeoFin      # keytool'da kiritgan parol
+gh secret set ANDROID_KEY_ALIAS -R xudikk/NeoFin --body neofin
+```
+
+`neofin-android.jks` faylini va parolni xavfsiz joyda saqlang (repoga qo'shmang). Secretlar bo'lmasa ham APK chiqadi, lekin har relizda yangi bir martalik kalit bilan imzolanadi: unda yangi versiyani o'rnatishdan oldin eskisini o'chirish kerak bo'ladi.
 
 ## O'qituvchi uchun
 
@@ -104,6 +130,10 @@ npm run app:build    # o'rnatuvchilar: src-tauri/target/release/bundle/
 
 Talablar: Node.js 20+, Rust (stable), Windows'da MSVC Build Tools + WebView2 (Windows 11 da bor).
 
+Android APK ni lokal yig'ish (ixtiyoriy, odatda buni GitHub Actions qiladi): Android Studio (SDK + NDK), JDK 17, so'ng `npx tauri android init` va `npx tauri android build --apk`.
+
+**Yengillik:** 3D dvigatel (three.js) faqat o'yin yoki 3D sahnali dars ochilganda yuklanadi, shuning uchun ilova tez ochiladi. Telefonda grafika boshidan "past" rejimda (soyasiz), ⚙ Sozlamalarda o'zgartirish mumkin.
+
 ### Tuzilma
 
 ```
@@ -111,7 +141,8 @@ src/
   main.js              marshrutlash, yon panel, bosh sahifa, dars sahifasi, sozlamalar
   lesson.js            bloklarni chizish (matn, jadval, test, 3D sahna, vidjet)
   state.js             progress, XP, darajalar (localStorage)
-  updater.js           avto-yangilanish (imzo tekshiruvi bilan)
+  updater.js           avto-yangilanish (imzo tekshiruvi bilan; Android'da o'chiq)
+  util.js              yordamchilar: esc, pul formati, toast, modal, isTouch (telefonmi)
   game/Game.js         KURYER O'YINI: kamera, boshqaruv, missiya mantig'i, dialoglar, HUD, minikarta, firibgarlar
   game/city.js         shahar: binolar, yo'llar, bezak uylar, daraxtlar, mashinalar
   game/player.js       personaj (odamcha) va yurish animatsiyasi
@@ -121,9 +152,9 @@ src/
   scene/models.js      3D modellar (bank, telefon, protsessing, HSM, bankomat…) — faqat primitivlar
   scene/scenarios.js   3D SSENARIYLAR: tugunlar + qadamlar ro'yxati
   widgets/             laboratoriyalar va o'yinlar
-src-tauri/             Rust qobig'i, tauri.conf.json, ikonkalar
+src-tauri/             Rust qobig'i, tauri.conf.json, ikonkalar, capabilities (default — hamma joyda, desktop — faqat kompyuterda)
 scripts/check-content.mjs  kontent validatori
-.github/workflows/release.yml  teg → imzolangan reliz (Win/macOS/Linux)
+.github/workflows/release.yml  teg → imzolangan reliz (Win/macOS/Linux/Android)
 ```
 
 ### Yangi dars qo'shish

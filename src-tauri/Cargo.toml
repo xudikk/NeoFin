@@ -1,6 +1,6 @@
 [package]
 name = "neofin"
-version = "0.1.0"
+version = "0.2.0"
 description = "NeoFin — Fintech, bank va to'lov tizimlari qanday ishlashini 3D vizual o'rgatuvchi darslik"
 authors = ["Fintechhub"]
 license = "MIT"

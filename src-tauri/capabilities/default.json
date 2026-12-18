@@ -1,12 +1,10 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Asosiy oyna uchun ruxsatlar",
+  "description": "Asosiy oyna uchun ruxsatlar (kompyuter va telefon)",
   "windows": ["main"],
   "permissions": [
     "core:default",
-    "opener:default",
-    "updater:default",
-    "process:allow-restart"
+    "opener:default"
   ]
 }

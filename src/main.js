@@ -4,10 +4,10 @@ import { store, levelInfo } from './state.js';
 import { renderBlock, disposeActive } from './lesson.js';
 import { esc, toast, modal } from './util.js';
 import { initUpdater } from './updater.js';
-import { Game } from './game/Game.js';
 import { MISSIONS, allCards } from './game/missions.js';
 
 let game = null; // faol o'yin (sahifa almashganda yo'q qilinadi)
+let routeSeq = 0; // tez almashganda eski (kech yuklangan) o'yin ochilib qolmasligi uchun
 const missionUnlocked = (i) => store.get().settings.unlockAll || i === 0 || !!store.get().missions[MISSIONS[i - 1].id];
 
 const $main = document.getElementById('main');
@@ -37,6 +37,7 @@ function renderPlayer() {
     <div class="xpbar"><i style="width:${(lv.cur / lv.need) * 100}%"></i></div>
     <div class="player-row muted small"><span>${s.xp} XP</span><span>${doneCount}/${LESSONS.length} dars</span></div>
     ${s.badges.length ? `<div class="badges-mini" title="Modul nishonlari">${s.badges.map((b) => MODULES.find((m) => m.id === b)?.icon || '').join('')}</div>` : ''}`;
+  document.getElementById('topbar-xp').textContent = `${lv.level}-daraja · ${s.xp} XP`;
 }
 
 function renderNav(currentId) {
@@ -66,34 +67,55 @@ function renderNav(currentId) {
 }
 
 // ---------------- Bosh sahifa ----------------
+const nextMission = () => {
+  const s = store.get();
+  const i = MISSIONS.findIndex((m) => !s.missions[m.id]);
+  return i < 0 ? 0 : i;
+};
+
 function renderHome() {
   const s = store.get();
   const next = LESSONS.find((l) => !s.done[l.id]) || LESSONS[0];
   const last = s.lastLesson && lessonById(s.lastLesson);
   const resume = last && !s.done[last.id] ? last : next;
-  const started = Object.keys(s.done).length > 0 || s.lastLesson;
+  const mi = nextMission();
+  const played = Object.keys(s.missions).length;
+  const allPlayed = played >= MISSIONS.length;
+  const lessonsDone = Object.keys(s.done).length;
   $main.innerHTML = `
     <div class="page">
       <section class="hero">
-        <div class="muted small" style="text-transform:uppercase;letter-spacing:1.5px">Fintechhub · interaktiv darslik</div>
-        <h1>Pul kartadan kartaga qanday o'tadi? <span style="color:var(--accent)">O'zingiz olib boring.</span></h1>
-        <p>Siz — 3D shahardagi <b>to'lov kuryeri</b>siz. Telefon, banklar, protsessing markazi va Markaziy bank orasida so'rovlar, javoblar va haqiqiy pulni olib yurasiz, firibgarlardan qochasiz va har bir qadamda nima bo'layotganini ko'rasiz. ${MISSIONS.length} bobli "Pulning yo'li" kampaniyasi (pul paydo bo'lishidan aksiyalargacha) + ${MODULES.length} modulli darslik (${LESSONS.length} dars, laboratoriyalar, testlar).</p>
+        <h1>Pul qanday harakatlanadi? <span style="color:var(--accent)">O'ynab o'rganing.</span></h1>
+        <p>Siz 3D shahardagi kuryersiz: banklar, do'kon va Markaziy bank orasida pul va xabarlarni olib yurasiz va har qadamda nima bo'layotganini ko'rasiz.</p>
         <div class="hero-actions">
-          <button class="primary big" id="go-game">🎮 Kampaniyani boshlash</button>
-          <button id="go-resume">📖 ${started ? 'Darslikni davom ettirish: ' + esc(resume.title) : 'Darslikni o\'qish'}</button>
-          <button class="ghost" id="go-help">👩‍🏫 O'qituvchi uchun qo'llanma</button>
+          <button class="primary big" id="go-game">${allPlayed ? '🎮 Boblar ro\'yxati' : played ? `▶ Davom etish: ${mi + 1}-bob` : '🎮 O\'yinni boshlash'}</button>
+          <button id="go-resume">📖 ${lessonsDone || s.lastLesson ? 'Darsni davom ettirish' : 'Darslikni ochish'}</button>
         </div>
+        <div class="muted small" style="margin-top:10px">${allPlayed ? '🏆 Barcha boblar o\'tilgan. Yulduzlarni oshirish uchun qayta o\'ynang.' : played ? `Keyingi bob: ${MISSIONS[mi].icon} ${esc(MISSIONS[mi].title)}` : 'Birinchi bob: 🪙 Pul qayerdan paydo bo\'ladi?'}</div>
       </section>
-      <h2>Kurs dasturi</h2>
-      <p class="muted">Mavzular ketma-ket ochiladi: har bir dars oldingisiga tayanadi. O'qituvchi sozlamalarda barcha darslarni birdaniga ochishi mumkin.</p>
+
+      <div class="how">
+        <div><b>1. O'ynang</b><span>Yorug' ustun va strelka qayerga borishni ko'rsatadi. Binoga yetib boring.</span></div>
+        <div><b>2. Kartalar yig'ing</b><span>Har suhbat — yangi 📘 bilim kartasi. Hammasi Bilim kitobida turadi.</span></div>
+        <div><b>3. Chuqurlashing</b><span>Har bobdan keyin shu mavzudagi qisqa dars va test ochiladi.</span></div>
+      </div>
+
+      <div class="stats">
+        <div><b>${played}/${MISSIONS.length}</b><span>bob</span></div>
+        <div><b>${lessonsDone}/${LESSONS.length}</b><span>dars</span></div>
+        <div><b>${s.cards.length}/${allCards().length}</b><span>bilim kartasi</span></div>
+      </div>
+
+      <h2>Darslik</h2>
+      <p class="muted">Mavzular tartib bilan ochiladi. O'qituvchi ⚙ Sozlamalarda hammasini birdaniga ochishi mumkin · <a href="#" id="go-help">O'qituvchi uchun qo'llanma</a></p>
       <div class="grid-cards">
-        ${MODULES.map((m, mi) => {
+        ${MODULES.map((m, i) => {
           const pr = moduleProgress(m);
           const first = lessonById(m.lessons[0].id);
           const locked = !isUnlocked(first);
           return `<div class="mcard ${locked ? 'locked' : ''}" data-first="${first.id}" data-locked="${locked}">
             <div class="icon">${m.icon}</div>
-            <div class="muted small">${mi + 1}-modul · ${m.lessons.length} dars</div>
+            <div class="muted small">${i + 1}-modul · ${m.lessons.length} dars</div>
             <div class="t">${esc(m.title)}</div>
             <div class="d">${esc(m.desc)}</div>
             <div class="pbar"><i style="width:${pr.pct}%"></i></div>
@@ -102,8 +124,8 @@ function renderHome() {
       </div>
     </div>`;
   document.getElementById('go-resume').onclick = () => { location.hash = `#/lesson/${resume.id}/${s.lastLesson === resume.id ? s.seenSteps[resume.id] ?? 0 : 0}`; };
-  document.getElementById('go-game').onclick = () => { location.hash = '#/game'; };
-  document.getElementById('go-help').onclick = showHelp;
+  document.getElementById('go-game').onclick = () => { location.hash = allPlayed ? '#/game' : `#/play/${MISSIONS[mi].id}`; };
+  document.getElementById('go-help').onclick = (e) => { e.preventDefault(); showHelp(); };
   $main.querySelectorAll('.mcard').forEach((c) => {
     c.onclick = () => {
       if (c.dataset.locked === 'true') toast('🔒 Avval oldingi modulni tugating');
@@ -121,7 +143,8 @@ function showHelp() {
       <li><b>Tezlik:</b> sahna pastidagi slayder bilan sekinlashtiring.</li>
       <li><b>Barcha darslarni ochish:</b> ⚙ Sozlamalar → "Barcha darslarni ochish".</li>
       <li><b>Amaliy loyiha:</b> 6.5-darsdagi "MiniPay" topshirig'i — kurs davomida bosqichma-bosqich berish uchun.</li>
-      <li><b>Progress</b> har bir kompyuterda alohida saqlanadi.</li>
+      <li><b>Telefonda:</b> chapdagi doira — yurish, ekranni barmoq bilan surish — atrofga qarash, ⏸ — pauza.</li>
+      <li><b>Progress</b> har bir qurilmada alohida saqlanadi.</li>
     </ul>
     <div class="row" style="justify-content:flex-end"><button class="primary" data-close>Tushunarli</button></div>`,
   (m, close) => { m.querySelector('[data-close]').onclick = close; });
@@ -269,11 +292,14 @@ function renderCards() {
     </div>`;
 }
 
-function renderPlay(id) {
+async function renderPlay(id, seq) {
   const idx = MISSIONS.findIndex((m) => m.id === id);
   if (idx < 0 || !missionUnlocked(idx)) { location.hash = '#/game'; return; }
   document.getElementById('app').classList.add('game-mode');
-  $main.innerHTML = '<div class="game-host"></div>';
+  $main.innerHTML = '<div class="game-host"><div class="loading">⏳ 3D shahar yuklanmoqda…</div></div>';
+  // 3D dvigatel (three.js) faqat kerak bo'lganda yuklanadi — ilova tezroq ochiladi
+  const { Game } = await import('./game/Game.js');
+  if (seq !== routeSeq) return; // foydalanuvchi bu orada boshqa sahifaga o'tdi
   game = new Game($main.querySelector('.game-host'), id, {
     quality: store.get().settings.quality,
     onCard: (term) => { store.addCard(term); },
@@ -291,12 +317,14 @@ function renderPlay(id) {
 
 // ---------------- Marshrutlash ----------------
 function route() {
+  const seq = ++routeSeq;
+  document.getElementById('app').classList.remove('nav-open');
   disposeActive();
   if (game) { game.dispose(); game = null; }
   document.getElementById('app').classList.remove('game-mode');
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'play') {
-    renderPlay(parts[1]);
+    renderPlay(parts[1], seq);
   } else if (parts[0] === 'cards') {
     renderNav('cards');
     renderCards();
@@ -315,7 +343,10 @@ function route() {
 
 store.subscribe(() => renderPlayer());
 window.addEventListener('hashchange', route);
-document.querySelector('.brand').onclick = () => { location.hash = '#/'; };
+document.querySelectorAll('[data-go="home"]').forEach((el) => { el.onclick = () => { location.hash = '#/'; }; });
+// Telefon: yon panel chapdan chiqadigan menyu bo'ladi
+document.getElementById('btn-menu').onclick = () => document.getElementById('app').classList.toggle('nav-open');
+document.getElementById('nav-shade').onclick = () => document.getElementById('app').classList.remove('nav-open');
 document.getElementById('btn-settings').onclick = showSettings;
 window.addEventListener('keydown', (e) => {
   if (e.target.matches('input, select, textarea') || document.querySelector('.scene-wrap.fullscreen') || document.querySelector('.modal-back')) return;

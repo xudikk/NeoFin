@@ -1,4 +1,8 @@
 // Kichik yordamchi funksiyalar
+
+/** Telefon yoki planshetmi (barmoq bilan boshqariladigan ekran) */
+export const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+export const isMobileOS = typeof navigator !== 'undefined' && /Android|iPhone|iPad/i.test(navigator.userAgent);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function fmtNum(n, frac = 0) {

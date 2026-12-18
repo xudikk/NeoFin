@@ -22,6 +22,7 @@
   background: var(--bg);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; } /* "hidden" atributi har doim yashirsin (display: grid uni bekor qilmasin) */
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body { font-size: 15px; line-height: 1.6; }
 a { color: var(--accent); }
@@ -400,3 +401,108 @@ button.big { font-size: 17px; padding: 12px 24px; }
 .kcard span { font-size: 13px; color: #c3cee2; }
 .kcard.locked { opacity: .45; }
 .kcard.locked b { color: var(--muted); }
+
+/* ---- bosh sahifa: "qanday ishlaydi" va statistika ---- */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; }
+.how > div, .stats > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.how b { display: block; color: var(--accent); margin-bottom: 2px; }
+.how span { font-size: 13.5px; color: #c3cee2; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 0; text-align: center; }
+.stats b { display: block; font-size: 22px; font-family: var(--mono); color: var(--gold); }
+.stats span { font-size: 12px; color: var(--muted); }
+.loading { display: grid; place-items: center; min-height: 220px; height: 100%; color: var(--muted); font-size: 15px; }
+.game-host .loading { background: #0b1324; }
+
+/* ---- o'yin: pauza, joystik, yugurish ---- */
+.g-view canvas, .scene-view canvas { touch-action: none; }
+.g-pause { position: absolute; right: 14px; bottom: 12px; width: 46px; height: 46px; padding: 0; justify-content: center; font-size: 18px; border-radius: 50%; background: rgba(8, 13, 26, .78); }
+.game.touch .g-keys { display: none; }
+.g-stick {
+  position: absolute; left: 22px; bottom: 22px; width: 128px; height: 128px; border-radius: 50%; touch-action: none;
+  background: rgba(8, 13, 26, .45); border: 2px solid rgba(255, 255, 255, .35); display: grid; place-items: center;
+}
+.g-stick i { width: 56px; height: 56px; border-radius: 50%; background: rgba(46, 230, 166, .75); box-shadow: 0 0 18px rgba(46, 230, 166, .5); pointer-events: none; }
+.g-run { position: absolute; right: 74px; bottom: 26px; padding: 12px 16px; border-radius: 99px; background: rgba(8, 13, 26, .78); touch-action: none; }
+.g-baltoggle { display: none; }
+.g-run.on { border-color: var(--gold); background: rgba(251, 191, 36, .3); }
+
+/* ---- yon panel: telefonda chiqadigan menyu ---- */
+#topbar, #nav-shade { display: none; }
+
+@media (max-width: 900px) {
+  #app { display: block; height: 100vh; height: 100dvh; }
+  #topbar {
+    display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px; padding-top: env(safe-area-inset-top);
+    box-sizing: content-box; background: var(--bg-2); border-bottom: 1px solid var(--line); position: relative; z-index: 30;
+  }
+  #topbar #btn-menu { font-size: 22px; padding: 4px 12px; }
+  #topbar .brand-name { cursor: pointer; }
+  #topbar-xp { margin-left: auto; }
+  #main { height: calc(100% - 53px - env(safe-area-inset-top)); }
+  #sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: min(320px, 86vw); z-index: 60;
+    transform: translateX(-105%); transition: transform .22s ease; padding-top: env(safe-area-inset-top);
+  }
+  #app.nav-open #sidebar { transform: none; box-shadow: var(--shadow); }
+  #app.nav-open #nav-shade { display: block; position: fixed; inset: 0; background: rgba(2, 5, 12, .6); z-index: 55; }
+  #app.game-mode #topbar { display: none; }
+  #app.game-mode #main { height: 100%; }
+
+  .page { padding: 16px 14px 48px; }
+  h1 { font-size: 24px; }
+  .hero { padding: 22px 18px; border-radius: 18px; }
+  .hero h1 { font-size: 26px; }
+  .hero p { font-size: 15px; }
+  .hero-actions button { flex: 1 1 100%; justify-content: center; }
+  .how { grid-template-columns: 1fr; }
+  .grid-cards { grid-template-columns: 1fr; }
+  .analogy, .col2 { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+  .lesson-head { gap: 10px; }
+  .lesson-foot { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; margin-top: 20px; }
+  #toast-root { left: 12px; right: 12px; bottom: 12px; }
+  .toast { max-width: none; }
+
+  /* darsdagi 3D sahna: rasm tepada, tushuntirish pastda */
+  .scene-wrap { grid-template-columns: 1fr; grid-template-rows: 340px auto; height: auto; }
+  .scene-wrap.fullscreen { grid-template-rows: 1fr 38%; height: 100dvh; }
+  .scene-side { border-left: none; border-top: 1px solid var(--line); max-height: 320px; }
+  .scene-controls { bottom: 8px; padding: 4px 6px; gap: 4px; max-width: calc(100% - 16px); }
+  .scene-controls .speed { display: none; }
+  .scene-top { flex-wrap: wrap; left: 8px; right: 8px; top: 8px; gap: 4px; }
+  .scene-top select { font-size: 12px; padding: 4px 8px; max-width: 100%; }
+  .scene-title { display: none; }
+  .lbl-node { font-size: 9px; padding: 1px 6px; border-radius: 7px; }
+  .lbl-node b { font-size: 10px; }
+  .lbl-bal { font-size: 8.5px; }
+  .lbl-node:not(.active) .lbl-bal { display: none; }
+  .lbl-packet { font-size: 9.5px; padding: 2px 7px; }
+
+  /* o'yin HUD: ixcham */
+  .g-obj { left: 8px; top: 8px; width: calc(100% - 132px); padding: 8px 10px; border-radius: 12px; }
+  .g-mtitle { font-size: 13px; }
+  .g-objective { font-size: 13px; }
+  .g-meta { flex-wrap: wrap; gap: 6px; font-size: 11px; }
+  .g-compass { top: auto; bottom: 156px; min-width: 0; padding: 4px 12px; }
+  .g-right { right: 8px; top: 8px; width: 112px; gap: 6px; }
+  .g-map { width: 112px; height: 112px; border-radius: 12px; }
+  .g-baltoggle { display: inline-flex; justify-content: center; font-size: 12px; padding: 4px 6px; background: rgba(8, 13, 26, .82); }
+  .g-bal { display: none; }
+  .g-right.bal-open .g-bal { display: block; position: absolute; right: 0; top: 152px; width: min(280px, calc(100vw - 16px)); max-height: 50vh; }
+  .g-stick { left: 14px; bottom: 18px; width: 112px; height: 112px; }
+  .g-stick i { width: 48px; height: 48px; }
+  .g-pause { right: 10px; bottom: 18px; }
+  .g-run { right: 10px; bottom: 74px; padding: 10px 14px; }
+  .g-carry { left: 8px; right: 8px; width: auto; bottom: 196px; max-height: 24%; font-size: 12px; }
+  .g-toasts { top: auto; bottom: 200px; width: calc(100% - 16px); }
+  .g-toast { font-size: 13px; }
+  .g-dialog, .g-cine { width: calc(100% - 16px); bottom: 8px; max-height: 78%; padding: 12px 14px; }
+  .g-dlg-title { font-size: 17px; }
+  .g-dlg-text { font-size: 14px; }
+  .g-dlg-btns button { flex: 1 1 auto; justify-content: center; }
+  .g-panel { min-width: 0; width: calc(100vw - 24px); padding: 18px 16px; max-height: 92vh; overflow: auto; }
+  .g-panel .row button { min-width: 0; width: 100%; }
+  .g-res { grid-template-columns: repeat(2, 1fr); }
+  .g-bar-row { grid-template-columns: 1fr; gap: 4px; }
+  .g-bar-v { text-align: left; }
+}

@@ -1,12 +1,13 @@
 // Dars sahifasini chizish: bloklar, testlar, 3D sahnalar, vidjetlar
-import { FlowScene } from './scene/FlowScene.js';
 import { WIDGETS } from './widgets/index.js';
 import { esc } from './util.js';
 import { store } from './state.js';
 
 let active = []; // joriy sahifadagi 3D sahnalar (sahifa almashganda tozalanadi)
+let gen = 0;      // sahifa almashgani belgisi: kech yuklangan sahna eski sahifaga chizilmasin
 
 export function disposeActive() {
+  gen++;
   active.forEach((s) => s.dispose());
   active = [];
 }
@@ -44,8 +45,11 @@ export function renderBlock(b, quizState) {
     case 'scene': {
       const host = document.createElement('div');
       d.append(host);
-      // DOM ga qo'shilgandan keyin o'lchamni olish uchun keyingi tikda yaratamiz
-      setTimeout(() => {
+      host.innerHTML = '<div class="loading">⏳ 3D sahna yuklanmoqda…</div>';
+      // 3D dvigatel faqat sahnasi bor darsda yuklanadi (ilova tezroq ochiladi)
+      const myGen = gen;
+      import('./scene/FlowScene.js').then(({ FlowScene }) => {
+        if (myGen !== gen || !host.isConnected) return;
         try {
           const s = new FlowScene(host, b.id, { variants: b.variants, quality: store.get().settings.quality });
           active.push(s);
@@ -54,7 +58,7 @@ export function renderBlock(b, quizState) {
           console.error(e);
           host.innerHTML = `<div class="callout warn"><div class="ci">⚠️</div><div>3D sahnani ochib bo'lmadi: ${esc(e.message)}. Sozlamalarda "Grafika sifati: past" ni sinab ko'ring.</div></div>`;
         }
-      }, 0);
+      });
       break;
     }
     case 'widget': {

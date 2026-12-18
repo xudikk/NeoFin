@@ -3,8 +3,11 @@
 # Kerakli GitHub Secrets (Settings → Secrets and variables → Actions):
 #   TAURI_SIGNING_PRIVATE_KEY           — ~/.tauri/neofin.key fayli mazmuni (updater imzo kaliti)
 #   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  — ~/.tauri/neofin.key.password mazmuni
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS — APK imzo kaliti (ixtiyoriy,
+#     lekin tavsiya etiladi: bo'lmasa har relizda yangi kalit bo'ladi va telefondagi eski versiya
+#     ustidan o'rnatib bo'lmaydi — README dagi "Android kaliti" bo'limiga qarang)
 # Natija: Windows (.exe/.msi), macOS (.dmg, Apple Silicon + Intel), Linux (.AppImage/.deb/.rpm),
-#   har bir fayl uchun .sig imzo, latest.json (avto-yangilanish) va SHA256SUMS.txt.
+#   Android (.apk), har bir fayl uchun .sig imzo, latest.json (avto-yangilanish) va SHA256SUMS.txt.
 name: Release
 
 on:
@@ -89,8 +92,66 @@ jobs:
           releaseId: ${{ needs.create-release.outputs.release_id }}
           args: ${{ matrix.args }}
 
+  android:
+    needs: create-release
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+      - run: npm ci
+      - run: npm run check
+      - name: APK yig'ish (arm64 + armv7, bitta universal fayl)
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx tauri android init --ci
+          npx tauri icon src-tauri/app-icon.png
+          npx tauri android build --apk --target aarch64 armv7
+      - name: APK ni imzolash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          UNSIGNED=$(find src-tauri/gen/android -name '*-release-unsigned.apk' | grep universal | head -1)
+          [ -n "$UNSIGNED" ] || { echo "::error::Imzosiz APK topilmadi"; find src-tauri/gen/android -name '*.apk'; exit 1; }
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.jks
+            PASS="$ANDROID_KEYSTORE_PASSWORD"; ALIAS="${ANDROID_KEY_ALIAS:-neofin}"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 secret yo'q: APK shu reliz uchun yaratilgan bir martalik kalit bilan imzolandi"
+            PASS=$(openssl rand -hex 16); ALIAS=neofin
+            keytool -genkeypair -keystore release.jks -storepass "$PASS" -keypass "$PASS" -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NeoFin, O=Fintechhub, C=UZ"
+          fi
+          "$BT/zipalign" -f -p 4 "$UNSIGNED" aligned.apk
+          "$BT/apksigner" sign --ks release.jks --ks-pass "pass:$PASS" --ks-key-alias "$ALIAS" --out "NeoFin_${VER}_android.apk" aligned.apk
+          "$BT/apksigner" verify --print-certs "NeoFin_${VER}_android.apk"
+          rm -f release.jks aligned.apk
+          ls -la NeoFin_*_android.apk
+      - name: Relizga yuklash
+        run: gh release upload "$TAG" NeoFin_*_android.apk -R "$REPO" --clobber
+
   publish:
-    needs: [create-release, build]
+    needs: [create-release, build, android]
     runs-on: ubuntu-latest
     steps:
       - name: SHA256 summalar va relizni e'lon qilish
@@ -102,8 +163,8 @@ jobs:
           mkdir assets && cd assets
           gh release download "$TAG" -R "$REPO"
           ls -la
-          # kutilgan fayllar: Windows, macOS (2), Linux va avto-yangilanish manifesti
-          ls *setup.exe *aarch64.dmg *x64.dmg *.AppImage latest.json
+          # kutilgan fayllar: Windows, macOS (2), Linux, Android va avto-yangilanish manifesti
+          ls *setup.exe *aarch64.dmg *x64.dmg *.AppImage *android.apk latest.json
           sha256sum * | grep -v SHA256SUMS > SHA256SUMS.txt
           cat SHA256SUMS.txt
           gh release upload "$TAG" SHA256SUMS.txt -R "$REPO" --clobber

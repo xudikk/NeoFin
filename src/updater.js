@@ -1,7 +1,7 @@
 // Avtomatik yangilanish: GitHub Releases dagi latest.json ni tekshiradi.
 // Yangilanish fayllari Tauri imzo kaliti bilan imzolangan; ilova imzoni tauri.conf.json dagi
 // pubkey bilan tekshiradi — imzosiz yoki soxta fayl o'rnatilmaydi.
-import { esc } from './util.js';
+import { esc, isMobileOS } from './util.js';
 
 const isTauri = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
@@ -12,6 +12,7 @@ export async function initUpdater() {
     const { getVersion } = await import('@tauri-apps/api/app');
     verEl.textContent = 'v' + (await getVersion());
   } catch { /* versiya ko'rsatilmasa ham ishlayveradi */ }
+  if (isMobileOS) return; // Android'da avto-yangilanish yo'q: yangi APK relizlar sahifasidan olinadi
 
   try {
     const { check } = await import('@tauri-apps/plugin-updater');

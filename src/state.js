@@ -1,4 +1,6 @@
 // O'quvchi progressi: localStorage'da saqlanadi (Tauri WebView2 ham uni diskda saqlaydi).
+import { isTouch } from './util.js';
+
 const KEY = 'neofin.progress.v1';
 
 const defaults = () => ({
@@ -8,7 +10,8 @@ const defaults = () => ({
   badges: [],        // moduleId ro'yxati
   missions: {},      // missionId -> { stars, score, at } (kuryer o'yini)
   cards: [],         // yig'ilgan bilim kartalari (atama nomlari)
-  settings: { unlockAll: false, autoPlay: true, quality: 'high' },
+  // telefonda boshidan "past" grafika: batareya va tezlik uchun
+  settings: { unlockAll: false, quality: isTouch ? 'low' : 'high' },
   lastLesson: null,
 });
 

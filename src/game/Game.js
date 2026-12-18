@@ -6,7 +6,7 @@ import { buildCity, PLAZA_R } from './city.js';
 import { Player, makeHuman, animateWalk } from './player.js';
 import { missionById, PHISHING, buildMission } from './missions.js';
 import { TYPE_COLORS } from '../scene/FlowScene.js';
-import { esc, fmtMoney, renderPayload } from '../util.js';
+import { esc, fmtMoney, renderPayload, isTouch } from '../util.js';
 
 const TYPE_UZ = { req: 'So\'rov xabari', res: 'Javob xabari', money: 'Haqiqiy pul', err: 'Rad javobi', info: 'Ichki jarayon' };
 const hex = (c) => '#' + new THREE.Color(c).getHexString();
@@ -57,10 +57,14 @@ export class Game {
           <div class="g-compass"><div class="g-arrow">➤</div><div class="g-dist"></div></div>
           <div class="g-right">
             <canvas class="g-map" width="220" height="220"></canvas>
+            <button class="g-baltoggle small">💰 Balanslar</button>
             <div class="g-bal"></div>
           </div>
           <div class="g-carry" hidden></div>
           <div class="g-keys">WASD / ↑↓←→ — yurish · Shift — yugurish · sichqoncha bilan torting — kamera · g'ildirak — yaqinlashtirish · Esc — pauza</div>
+          <button class="g-pause" title="Pauza (Esc)">⏸</button>
+          <div class="g-stick" hidden><i></i></div>
+          <button class="g-run" hidden>🏃 Yugurish</button>
           <div class="g-toasts"></div>
         </div>
         <div class="g-cine" hidden></div>
@@ -75,6 +79,7 @@ export class Game {
       toasts: $('.g-toasts'), dialog: $('.g-dialog'), overlay: $('.g-overlay'), cine: $('.g-cine'), cards: $('.g-cards'),
     };
     this.el.mtitle.innerHTML = `${this.mission.icon} ${esc(this.mission.title)}`;
+    this.el.root.classList.toggle('touch', isTouch);
     this.mapCtx = this.el.map.getContext('2d');
   }
 
@@ -118,7 +123,9 @@ export class Game {
   async showBrief() {
     await this.dialog({
       who: 'Dispetcher', color: '#fbbf24', title: `Missiya: ${esc(this.mission.title)}`,
-      text: `${this.mission.brief}<br><br><span class="muted">Boshqaruv: <b>WASD</b> yoki strelkalar — yurish, <b>Shift</b> — yugurish, sichqoncha bilan torting — atrofga qarash. Yorug' ustun va yuqoridagi strelka qayerga borishni ko'rsatadi.</span>`,
+      text: `${this.mission.brief}<br><br><span class="muted">${isTouch
+        ? 'Boshqaruv: chapdagi doirani suring — yurish, 🏃 — yugurish, ekranni bir barmoq bilan suring — atrofga qarash, ikki barmoq — yaqinlashtirish.'
+        : 'Boshqaruv: <b>WASD</b> yoki strelkalar — yurish, <b>Shift</b> — yugurish, sichqoncha bilan torting — atrofga qarash.'} Yorug' ustun va strelka qayerga borishni ko'rsatadi.</span>`,
       buttons: [{ label: '🚀 Boshladik!', value: true, primary: true }],
     });
     this.state = 'play';
@@ -560,17 +567,64 @@ export class Game {
     this.onKeyUp = (e) => { if (map[e.code]) this.input[map[e.code]] = false; };
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
+    // Kamera: bitta barmoq/sichqoncha — aylantirish, ikki barmoq — yaqinlashtirish
     const cv = this.renderer.domElement;
-    let drag = null;
-    cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      this.camYaw -= (e.clientX - drag.x) * 0.005;
-      this.camPitch = Math.max(0.12, Math.min(1.3, this.camPitch + (e.clientY - drag.y) * 0.004));
-      drag = { x: e.clientX, y: e.clientY };
+    const pts = new Map();
+    let pinch = 0;
+    const spread = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    const zoom = (k) => { this.camDist = Math.max(7, Math.min(45, this.camDist * k)); };
+    cv.addEventListener('pointerdown', (e) => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      cv.setPointerCapture(e.pointerId);
+      if (pts.size === 2) pinch = spread();
     });
-    cv.addEventListener('pointerup', () => { drag = null; });
+    cv.addEventListener('pointermove', (e) => {
+      const prev = pts.get(e.pointerId);
+      if (!prev) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) { const d = spread(); if (pinch && d) zoom(pinch / d); pinch = d; return; }
+      this.camYaw -= (e.clientX - prev.x) * 0.005;
+      this.camPitch = Math.max(0.12, Math.min(1.3, this.camPitch + (e.clientY - prev.y) * 0.004));
+    });
+    const up = (e) => { pts.delete(e.pointerId); pinch = pts.size === 2 ? spread() : 0; };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', (e) => { e.preventDefault(); this.camDist = Math.max(7, Math.min(45, this.camDist + e.deltaY * 0.02)); }, { passive: false });
+
+    // Telefonda balanslar paneli joy egallamasin: tugma bilan ochiladi
+    const right = this.host.querySelector('.g-right');
+    this.host.querySelector('.g-baltoggle').onclick = () => right.classList.toggle('bal-open');
+
+    // Pauza tugmasi (telefonda Esc yo'q)
+    this.host.querySelector('.g-pause').onclick = () => this.togglePause();
+
+    // Sensorli ekran: virtual joystik va yugurish tugmasi
+    if (isTouch) {
+      const stick = this.host.querySelector('.g-stick');
+      const knob = stick.querySelector('i');
+      const run = this.host.querySelector('.g-run');
+      stick.hidden = false; run.hidden = false;
+      let sid = null;
+      const R = 48;
+      const move = (e) => {
+        const r = stick.getBoundingClientRect();
+        let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const len = Math.hypot(dx, dy);
+        if (len > R) { dx *= R / len; dy *= R / len; }
+        knob.style.transform = `translate(${dx}px, ${dy}px)`;
+        if (this.state !== 'play') return;
+        this.input.ax = dx / R; this.input.ay = -dy / R;
+      };
+      const end = () => { sid = null; knob.style.transform = ''; this.input.ax = 0; this.input.ay = 0; };
+      stick.addEventListener('pointerdown', (e) => { sid = e.pointerId; stick.setPointerCapture(sid); move(e); });
+      stick.addEventListener('pointermove', (e) => { if (e.pointerId === sid) move(e); });
+      stick.addEventListener('pointerup', end);
+      stick.addEventListener('pointercancel', end);
+      run.addEventListener('pointerdown', () => { this.input.sprint = true; run.classList.add('on'); });
+      const runEnd = () => { this.input.sprint = false; run.classList.remove('on'); };
+      run.addEventListener('pointerup', runEnd);
+      run.addEventListener('pointercancel', runEnd);
+    }
     this.onBlur = () => { this.input = {}; };
     window.addEventListener('blur', this.onBlur);
   }

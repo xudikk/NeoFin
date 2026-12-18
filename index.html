@@ -2,13 +2,20 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070c17" />
   <title>NeoFin — Fintech qanday ishlaydi</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body>
   <div id="app">
+    <header id="topbar">
+      <button class="ghost" id="btn-menu" aria-label="Menyu">☰</button>
+      <div class="brand-name" data-go="home">NeoFin</div>
+      <span id="topbar-xp" class="muted small"></span>
+    </header>
+    <div id="nav-shade"></div>
     <aside id="sidebar">
       <div class="brand" data-go="home">
         <div class="brand-logo">N</div>

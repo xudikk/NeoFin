@@ -1,6 +1,6 @@
 # HANDOFF — NeoFin
 
-Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-18**.
+Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-18** (v0.2.0).
 
 ## 1. Loyiha maqsadi
 
@@ -31,6 +31,13 @@ Natija: missiyalar → 13 boblik kampaniya, har bob beat'lardan iborat (suhbat +
 Keyingi kontent g'oyalari: obligatsiyalar, sug'urta, kredit karta va imtiyozli davr, ipoteka, inflyatsiya o'yini, soliqlar,
 valyuta kursi qanday shakllanadi, banklar bankrotligi va omonatlarni kafolatlash fondi.
 
+## 1.3 Uchinchi burilish (2026-12-18): yengil, qulay, telefonda ham (v0.2.0)
+
+Foydalanuvchi: "ishlatishga qulay, yengil va tushunish oson" qilish + relizga **APK** qo'shish.
+Qilingan: three.js lazy-load (boshlang'ich JS 856 KB → 195 KB), telefon uchun moslashuv (☰ menyu, ixcham HUD,
+joystik, yugurish, ikki barmoq zoom, ⏸ tugmasi, balanslar tugma bilan ochiladi), soddaroq bosh sahifa,
+`[hidden]` xatosi tuzatildi (pauza oynasi doim ustida turib bosishga xalaqit berardi), Android CI job.
+
 ## 2. Hozirgi holat
 
 | Qism | Holat |
@@ -47,6 +54,8 @@ valyuta kursi qanday shakllanadi, banklar bankrotligi va omonatlarni kafolatlash
 | GitHub repo [xudikk/NeoFin](https://github.com/xudikk/NeoFin) (public), signing secrets | ✅ |
 | Birinchi reliz [v0.1.0](https://github.com/xudikk/NeoFin/releases/tag/v0.1.0) | ✅ chiqdi (2026-12-18): Windows exe/msi, macOS dmg (Apple Silicon + Intel), Linux AppImage/deb/rpm, `.sig` imzolar, `latest.json`, `SHA256SUMS.txt` |
 | Windows Authenticode sertifikati | ❌ yo'q (pullik sertifikat kerak) |
+| Telefon moslashuvi (≤900px) + sensorli boshqaruv | ✅ headless Chromium'da 390×844 da tekshirildi (joystik personajni yurgizadi, xato yo'q) |
+| Android APK (`android` job, v0.2.0 dan) | ✅ CI'da yig'iladi, `apksigner` bilan imzolanadi; doimiy kalit secretlari hali yo'q (pastga qarang) |
 
 ## 3. Arxitektura
 
@@ -59,6 +68,9 @@ valyuta kursi qanday shakllanadi, banklar bankrotligi va omonatlarni kafolatlash
 - **Kontent** (`src/content/m*.js`): blok yordamchilari `blocks.js` da (`p, callout, terms, analogy, flow, scene, widget, code, table, quiz`).
 - **Progress**: `localStorage['neofin.progress.v1']` (Tauri WebView'da diskda saqlanadi).
 - **Rust** (`src-tauri/src/lib.rs`): faqat oyna + plaginlar (opener, updater, process). Biznes mantiq yo'q.
+  updater/process faqat desktop'da (`Cargo.toml` target-gate + `capabilities/desktop.json` → `platforms`). Android uchun `capabilities/default.json` faqat core + opener.
+- **Yuklash**: `Game.js` va `FlowScene.js` (three.js bilan) `import()` orqali faqat kerak bo'lganda yuklanadi. Ularni `main.js`/`lesson.js` ga statik import qilmang — boshlang'ich yuklama yana og'irlashadi.
+- **Telefon**: `util.js → isTouch` (pointer: coarse). CSS: `@media (max-width: 900px)` bloki `styles.css` oxirida. O'yinda joystik `input.ax/ay` (−1..1) beradi, `player.update` ularni klaviatura bilan birga qabul qiladi.
 - **Updater**: `tauri.conf.json → plugins.updater.endpoints` = `https://github.com/xudikk/NeoFin/releases/latest/download/latest.json`.
   ⚠️ Repo nomi boshqacha bo'lsa — shu URL'ni o'zgartiring.
 
@@ -85,6 +97,15 @@ SmartScreen ogohlantirishini yo'qotish uchun kod imzolash sertifikati kerak (OV/
 Olingandan keyin: `tauri.conf.json → bundle.windows.certificateThumbprint` yoki `signCommand` (Azure) sozlanadi
 va workflow'ga sertifikatni import qiluvchi qadam qo'shiladi. Hozircha qilinmagan.
 
+### Android
+
+- CI: `tauri android init --ci` → `tauri icon` → `tauri android build --apk --target aarch64 armv7` → `zipalign` + `apksigner`.
+  `src-tauri/gen/android` repoga qo'shilmagan (har safar CI'da yaratiladi).
+- Imzo: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` secretlari bo'lsa — doimiy kalit.
+  Bo'lmasa — har relizda bir martalik kalit (ogohlantirish chiqadi); unda telefonda eski versiyani o'chirib, yangisini o'rnatish kerak.
+  Secretlarni qo'shish buyruqlari README → "Android kaliti". (2026-12-18 holatiga ko'ra secretlar hali qo'shilmagan.)
+- Android'da avto-yangilanish yo'q (`updater.js` mobil'da o'tkazib yuboradi).
+
 ### macOS
 
 Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma → Open qiladi. Notarizatsiya uchun
@@ -95,7 +116,7 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 1. `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` dagi versiyani bir xil oshiring.
 2. `docs/RELEASE_NOTES.md` ni yangilang.
 3. `git tag vX.Y.Z && git push origin vX.Y.Z` → `.github/workflows/release.yml`:
-   draft reliz → 4 platforma build (imzolangan, `latest.json` bilan) → `SHA256SUMS.txt` → reliz e'lon qilinadi.
+   draft reliz → 4 desktop build (imzolangan, `latest.json` bilan) + Android APK → `SHA256SUMS.txt` → reliz e'lon qilinadi.
 
 ## 6. Tekshiruv natijalari (2026-12-18)
 
@@ -123,6 +144,8 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 - Real kompaniya nomlari (Uzcard, Humo, Visa, Payme, Click…) faqat matnda misol sifatida; 3D sahnalarda umumiy nomlar ishlatilgan. Logolar ishlatilmasin.
 
 ## 8. Keyingi qadamlar (taklif)
+
+0. Android imzo secretlarini qo'shish (README → "Android kaliti") — keyingi APK eski ustidan o'rnatilishi uchun.
 
 1. Keyingi relizlar: versiyani oshirib (`package.json`, `tauri.conf.json`, `Cargo.toml`) yangi teg — o'rnatilgan ilovalar avtomatik yangilanishni taklif qiladi.
 2. O'yinni boyitish: tovush effektlari, kun/tun (kliring — kechqurun), kuryer uchun skuter/transport, yo'llarda svetoforlar,

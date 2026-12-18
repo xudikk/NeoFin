@@ -1,6 +1,6 @@
 {
   "name": "neofin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NeoFin — Fintech qanday ishlaydi: 3D interaktiv darslik (Tauri desktop ilova)",
   "scripts": {
     "dev": "vite",
