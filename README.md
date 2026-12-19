@@ -108,6 +108,15 @@ gh secret set ANDROID_KEY_ALIAS -R xudikk/NeoFin --body neofin
 
 `neofin-android.jks` faylini va parolni xavfsiz joyda saqlang (repoga qo'shmang). Secretlar bo'lmasa ham APK chiqadi, lekin har relizda yangi bir martalik kalit bilan imzolanadi: unda yangi versiyani o'rnatishdan oldin eskisini o'chirish kerak bo'ladi.
 
+### Sayt versiyasi (Netlify)
+
+NeoFin brauzerda ham to'liq ishlaydi (o'rnatmasdan, telefonda ham). Netlify'ga joylash:
+1. [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project** → GitHub → `xudikk/NeoFin`, branch `main`.
+2. Sozlamalar `netlify.toml` dan avtomatik olinadi (`npm run build`, papka `dist`, Node 22) — **Deploy** ni bosing.
+
+Har `main` ga push qilinganda sayt o'zi yangilanadi. Saytda natijalar o'sha brauzerda saqlanadi; telefonda "Bosh ekranga qo'shish" orqali ilovadek ochiladi.
+Sayt bilan ilovaning yagona farqi: saytda avto-yangilanish o'rniga "📥 Ilovani yuklab olish" havolasi chiqadi.
+
 ## O'qituvchi uchun
 
 - O'yinni proyektorda ko'rsating: bitta o'quvchi boshqaradi, qolganlar dispetcher savollariga javob beradi.

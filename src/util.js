@@ -2,6 +2,8 @@
 
 /** Telefon yoki planshetmi (barmoq bilan boshqariladigan ekran) */
 export const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+export const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+export const RELEASES_URL = 'https://github.com/xudikk/NeoFin/releases/latest';
 export const isMobileOS = typeof navigator !== 'undefined' && /Android|iPhone|iPad/i.test(navigator.userAgent);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

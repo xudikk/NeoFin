@@ -111,6 +111,13 @@ va workflow'ga sertifikatni import qiluvchi qadam qo'shiladi. Hozircha qilinmaga
 Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma → Open qiladi. Notarizatsiya uchun
 `APPLE_CERTIFICATE`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` secrets va tauri-action env'lari kerak.
 
+## 4.9 Sayt versiyasi (2026-12-19)
+
+- `netlify.toml` (build `npm run build`, publish `dist`, Node 22, xavfsizlik headerlari, `/assets/*` uzoq kesh).
+- Saytda (`!isTauri`, `src/util.js`) yon paneldagi versiya o'rniga va bosh sahifada relizlar sahifasiga havola chiqadi.
+- `public/manifest.webmanifest` + ikonkalar: telefonda bosh ekranga qo'shish mumkin. Service worker yo'q (oflayn uchun ilova bor).
+- Netlify'ga ulash foydalanuvchining o'zi tomonidan qilinadi (README "Sayt versiyasi").
+
 ## 5. Reliz jarayoni
 
 1. `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` dagi versiyani bir xil oshiring.

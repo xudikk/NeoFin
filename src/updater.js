@@ -1,13 +1,15 @@
 // Avtomatik yangilanish: GitHub Releases dagi latest.json ni tekshiradi.
 // Yangilanish fayllari Tauri imzo kaliti bilan imzolangan; ilova imzoni tauri.conf.json dagi
 // pubkey bilan tekshiradi — imzosiz yoki soxta fayl o'rnatilmaydi.
-import { esc, isMobileOS } from './util.js';
-
-const isTauri = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+import { esc, isMobileOS, isTauri, RELEASES_URL } from './util.js';
 
 export async function initUpdater() {
   const verEl = document.getElementById('app-version');
-  if (!isTauri()) { verEl.textContent = 'web-rejim'; return; }
+  if (!isTauri) {
+    // Sayt versiyasi: o'rnatiladigan ilovaga havola (oflayn ishlaydi, progress kompyuterda saqlanadi)
+    verEl.innerHTML = `<a href="${RELEASES_URL}" target="_blank" rel="noopener">📥 Ilovani yuklab olish</a>`;
+    return;
+  }
   try {
     const { getVersion } = await import('@tauri-apps/api/app');
     verEl.textContent = 'v' + (await getVersion());

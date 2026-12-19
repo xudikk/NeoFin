@@ -1,0 +1,14 @@
+{
+  "name": "NeoFin — Fintech qanday ishlaydi",
+  "short_name": "NeoFin",
+  "description": "Pul qanday harakatlanishini o'ynab o'rganing: 3D kuryer o'yini va fintech darsligi.",
+  "lang": "uz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070c17",
+  "theme_color": "#070c17",
+  "icons": [
+    { "src": "/icon-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

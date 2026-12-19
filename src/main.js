@@ -2,7 +2,7 @@
 import { MODULES, LESSONS, lessonById, XP_PER_LESSON, XP_PER_CORRECT } from './content/index.js';
 import { store, levelInfo } from './state.js';
 import { renderBlock, disposeActive } from './lesson.js';
-import { esc, toast, modal } from './util.js';
+import { esc, toast, modal, isTauri, RELEASES_URL } from './util.js';
 import { initUpdater } from './updater.js';
 import { MISSIONS, allCards } from './game/missions.js';
 
@@ -105,6 +105,7 @@ function renderHome() {
         <div><b>${lessonsDone}/${LESSONS.length}</b><span>dars</span></div>
         <div><b>${s.cards.length}/${allCards().length}</b><span>bilim kartasi</span></div>
       </div>
+      ${isTauri ? '' : `<p class="muted small">Natijalaringiz shu brauzerda saqlanadi. Internetsiz ishlatish uchun <a href="${RELEASES_URL}" target="_blank" rel="noopener">Windows, Mac, Linux yoki Android ilovasini</a> yuklab oling.</p>`}
 
       <h2>Darslik</h2>
       <p class="muted">Mavzular tartib bilan ochiladi. O'qituvchi ⚙ Sozlamalarda hammasini birdaniga ochishi mumkin · <a href="#" id="go-help">O'qituvchi uchun qo'llanma</a></p>
