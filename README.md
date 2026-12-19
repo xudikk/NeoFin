@@ -6,6 +6,8 @@
 
 **O'z fintech kompaniyangizni quring va "Pul yo'li" animatsiyasida orqada nima bo'layotganini ko'ring. Yana: 3D kuryer o'yini va to'liq darslik.**
 
+**▶ [Saytda o'ynash: neofin-uz.netlify.app](https://neofin-uz.netlify.app)**
+
 Fintechhub o'quv markazi uchun · Brauzer (sayt) · Windows · macOS · Linux · **Android** · Oflayn ishlaydi · Bepul (MIT)
 
 </div>
@@ -118,7 +120,7 @@ gh secret set ANDROID_KEY_ALIAS -R xudikk/NeoFin --body neofin
 
 ### Sayt versiyasi (Netlify)
 
-NeoFin brauzerda ham to'liq ishlaydi (o'rnatmasdan, telefonda ham). Netlify'ga joylash:
+NeoFin brauzerda ham to'liq ishlaydi (o'rnatmasdan, telefonda ham): **https://neofin-uz.netlify.app** (Netlify loyihasi `neofin-uz`, `main` ga har push'da o'zi yangilanadi). Yangidan joylash kerak bo'lsa:
 1. [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project** → GitHub → `xudikk/NeoFin`, branch `main`.
 2. Sozlamalar `netlify.toml` dan avtomatik olinadi (`npm run build`, papka `dist`, Node 22) — **Deploy** ni bosing.
 

@@ -126,7 +126,7 @@ Foydalanuvchi fikri: birinchi sinaganlar 3D kuryer o'yinini salbiy baholadi → 
 - `netlify.toml` (build `npm run build`, publish `dist`, Node 22, xavfsizlik headerlari, `/assets/*` uzoq kesh).
 - Saytda (`!isTauri`, `src/util.js`) yon paneldagi versiya o'rniga va bosh sahifada relizlar sahifasiga havola chiqadi.
 - `public/manifest.webmanifest` + ikonkalar: telefonda bosh ekranga qo'shish mumkin. Service worker yo'q (oflayn uchun ilova bor).
-- Netlify'ga ulash foydalanuvchining o'zi tomonidan qilinadi (README "Sayt versiyasi").
+- Jonli sayt: https://neofin-uz.netlify.app (Netlify loyihasi `neofin-uz`, xudik8284's team, GitHub xudikk/NeoFin `main` dan avtomatik). 2026-12-19 da ulandi.
 
 ## 5. Reliz jarayoni
 
