@@ -13,6 +13,8 @@ const defaults = () => ({
   // telefonda boshidan "past" grafika: batareya va tezlik uchun
   settings: { unlockAll: false, quality: isTouch ? 'low' : 'high' },
   lastLesson: null,
+  simLessons: [],    // "Fintech quruvchi" o'yinida ochilgan darslar (qulfsiz)
+  simBest: 0,        // o'yindagi eng yaxshi natija (mln so'm)
 });
 
 let state = load();
@@ -24,7 +26,7 @@ function load() {
     if (!raw) return defaults();
     const d = defaults();
     const s = JSON.parse(raw);
-    return { ...d, ...s, missions: s.missions || {}, cards: s.cards || [], settings: { ...d.settings, ...(s.settings || {}) } };
+    return { ...d, ...s, missions: s.missions || {}, cards: s.cards || [], simLessons: s.simLessons || [], settings: { ...d.settings, ...(s.settings || {}) } };
   } catch {
     return defaults();
   }
@@ -70,6 +72,11 @@ export const store = {
     if (state.cards.includes(term)) return false;
     state.cards.push(term); state.xp += 5; save(); return true;
   },
+  unlockLessons(ids) {
+    const add = ids.filter((id) => id && !state.simLessons.includes(id));
+    if (add.length) { state.simLessons.push(...add); save(); }
+  },
+  setSimBest(v) { state.simBest = v; save(); },
   setLast(id) { state.lastLesson = id; save(); },
   setSetting(k, v) { state.settings[k] = v; save(); },
   reset() { state = defaults(); save(); },

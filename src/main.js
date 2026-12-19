@@ -5,6 +5,8 @@ import { renderBlock, disposeActive } from './lesson.js';
 import { esc, toast, modal, isTauri, RELEASES_URL } from './util.js';
 import { initUpdater } from './updater.js';
 import { MISSIONS, allCards } from './game/missions.js';
+import { renderSim, disposeSim, simSummary, showFlow } from './sim/ui.js';
+import { flowList } from './sim/flows.js';
 
 let game = null; // faol o'yin (sahifa almashganda yo'q qilinadi)
 let routeSeq = 0; // tez almashganda eski (kech yuklangan) o'yin ochilib qolmasligi uchun
@@ -19,7 +21,7 @@ function isUnlocked(lesson) {
   const s = store.get();
   if (s.settings.unlockAll) return true;
   const idx = LESSONS.findIndex((l) => l.id === lesson.id);
-  return idx === 0 || !!s.done[LESSONS[idx - 1].id] || !!s.done[lesson.id];
+  return idx === 0 || !!s.done[LESSONS[idx - 1].id] || !!s.done[lesson.id] || s.simLessons.includes(lesson.id);
 }
 const moduleProgress = (m) => {
   const d = store.get().done;
@@ -43,7 +45,9 @@ function renderPlayer() {
 function renderNav(currentId) {
   const s = store.get();
   const stars = Object.values(s.missions).reduce((a, m) => a + m.stars, 0);
-  $nav.innerHTML = `<div class="nav-game ${currentId === 'game' ? 'active' : ''}" data-go="game">🎮 <span><b>O'yin: Pulning yo'li</b><br><small>${Object.keys(s.missions).length}/${MISSIONS.length} bob · ${stars}★</small></span></div>
+  const sim = simSummary();
+  $nav.innerHTML = `<div class="nav-game ${currentId === 'fintech' ? 'active' : ''}" data-go="fintech" style="background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45)">🏢 <span><b>Fintech quruvchi</b><br><small>${sim ? (sim.over ? 'O\'yin tugagan' : `${esc(sim.name)} · ${sim.month}-oy`) : 'Kompaniyangizni quring'}</small></span></div>
+    <div class="nav-game ${currentId === 'game' ? 'active' : ''}" data-go="game">🎮 <span><b>3D o'yin: Pulning yo'li</b><br><small>${Object.keys(s.missions).length}/${MISSIONS.length} bob · ${stars}★</small></span></div>
     <div class="nav-game ${currentId === 'cards' ? 'active' : ''}" data-go="cards" style="background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.4)">📘 <span><b>Bilim kitobi</b><br><small>${s.cards.length}/${allCards().length} karta</small></span></div>
     <div class="nav-sep">📖 Darslik</div>` + MODULES.map((m, mi) => {
     const pr = moduleProgress(m);
@@ -82,28 +86,24 @@ function renderHome() {
   const played = Object.keys(s.missions).length;
   const allPlayed = played >= MISSIONS.length;
   const lessonsDone = Object.keys(s.done).length;
+  const sim = simSummary();
   $main.innerHTML = `
     <div class="page">
       <section class="hero">
-        <h1>Pul qanday harakatlanadi? <span style="color:var(--accent)">O'ynab o'rganing.</span></h1>
-        <p>Siz 3D shahardagi kuryersiz: banklar, do'kon va Markaziy bank orasida pul va xabarlarni olib yurasiz va har qadamda nima bo'layotganini ko'rasiz.</p>
+        <h1>O'z fintech kompaniyangizni quring. <span style="color:var(--accent)">Pul qanday ishlashini ko'ring.</span></h1>
+        <p>Siz to'lov ilovasi asoschisisiz: komissiya, reklama, xavfsizlik va regulyator bo'yicha qaror qilasiz. Har qarordan keyin "Pul yo'li" animatsiyasi orqada aslida nima bo'layotganini ko'rsatadi.</p>
         <div class="hero-actions">
-          <button class="primary big" id="go-game">${allPlayed ? '🎮 Boblar ro\'yxati' : played ? `▶ Davom etish: ${mi + 1}-bob` : '🎮 O\'yinni boshlash'}</button>
-          <button id="go-resume">📖 ${lessonsDone || s.lastLesson ? 'Darsni davom ettirish' : 'Darslikni ochish'}</button>
+          <button class="primary big" id="go-sim">${sim && !sim.over ? `▶ Davom etish: ${esc(sim.name)}, ${sim.month}-oy` : '🚀 Kompaniyani boshlash'}</button>
+          <button id="go-flows">📽 Pul yo'lini ko'rish</button>
         </div>
-        <div class="muted small" style="margin-top:10px">${allPlayed ? '🏆 Barcha boblar o\'tilgan. Yulduzlarni oshirish uchun qayta o\'ynang.' : played ? `Keyingi bob: ${MISSIONS[mi].icon} ${esc(MISSIONS[mi].title)}` : 'Birinchi bob: 🪙 Pul qayerdan paydo bo\'ladi?'}</div>
+        <div class="muted small" style="margin-top:10px">24 oy · 10 ta tizim · 15 ta hodisa · har biri darslikdagi darsga bog'langan${s.simBest ? ` · eng yaxshi natijangiz: ${s.simBest >= 1000 ? (s.simBest / 1000).toFixed(1).replace('.', ',') + ' mlrd' : s.simBest + ' mln'} so'm` : ''}</div>
       </section>
 
+      <h2>Yana nimalar bor</h2>
       <div class="how">
-        <div><b>1. O'ynang</b><span>Yorug' ustun va strelka qayerga borishni ko'rsatadi. Binoga yetib boring.</span></div>
-        <div><b>2. Kartalar yig'ing</b><span>Har suhbat — yangi 📘 bilim kartasi. Hammasi Bilim kitobida turadi.</span></div>
-        <div><b>3. Chuqurlashing</b><span>Har bobdan keyin shu mavzudagi qisqa dars va test ochiladi.</span></div>
-      </div>
-
-      <div class="stats">
-        <div><b>${played}/${MISSIONS.length}</b><span>bob</span></div>
-        <div><b>${lessonsDone}/${LESSONS.length}</b><span>dars</span></div>
-        <div><b>${s.cards.length}/${allCards().length}</b><span>bilim kartasi</span></div>
+        <div class="how-link" id="go-game"><b>🎮 3D o'yin: Pulning yo'li</b><span>${allPlayed ? 'Barcha boblar o\'tilgan.' : played ? `Davom etish: ${MISSIONS[mi].icon} ${esc(MISSIONS[mi].title)}` : 'Kuryer bo\'lib banklar orasida pul olib yuring.'} (${played}/${MISSIONS.length} bob)</span></div>
+        <div class="how-link" id="go-resume"><b>📖 Darslik</b><span>${lessonsDone || s.lastLesson ? 'Darsni davom ettirish.' : '7 modul, 27 dars, 3D sxemalar va testlar.'} (${lessonsDone}/${LESSONS.length} dars)</span></div>
+        <div class="how-link" id="go-cards"><b>📘 Bilim kitobi</b><span>Yig'ilgan bilim kartalari: ${s.cards.length}/${allCards().length}.</span></div>
       </div>
       ${isTauri ? '' : `<p class="muted small">Natijalaringiz shu brauzerda saqlanadi. Internetsiz ishlatish uchun <a href="${RELEASES_URL}" target="_blank" rel="noopener">Windows, Mac, Linux yoki Android ilovasini</a> yuklab oling.</p>`}
 
@@ -126,12 +126,23 @@ function renderHome() {
     </div>`;
   document.getElementById('go-resume').onclick = () => { location.hash = `#/lesson/${resume.id}/${s.lastLesson === resume.id ? s.seenSteps[resume.id] ?? 0 : 0}`; };
   document.getElementById('go-game').onclick = () => { location.hash = allPlayed ? '#/game' : `#/play/${MISSIONS[mi].id}`; };
+  document.getElementById('go-sim').onclick = () => { location.hash = '#/fintech'; };
+  document.getElementById('go-cards').onclick = () => { location.hash = '#/cards'; };
+  document.getElementById('go-flows').onclick = () => showFlowPicker();
   document.getElementById('go-help').onclick = (e) => { e.preventDefault(); showHelp(); };
   $main.querySelectorAll('.mcard').forEach((c) => {
     c.onclick = () => {
       if (c.dataset.locked === 'true') toast('🔒 Avval oldingi modulni tugating');
       else location.hash = `#/lesson/${c.dataset.first}/0`;
     };
+  });
+}
+
+function showFlowPicker() {
+  const name = simSummary()?.name || 'MiniPay';
+  modal(`<h2>📽 Pul yo'li</h2><p class="muted">Pul va xabarlar qaysi yo'ldan yurishini qadam-baqadam ko'ring.</p>
+    <div class="flow-menu">${flowList(name).map((f) => `<button data-f="${f.id}">${f.icon} ${esc(f.title)}</button>`).join('')}</div>`, (m, close) => {
+    m.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { close(); showFlow({ name }, b.dataset.f); });
   });
 }
 
@@ -321,10 +332,14 @@ function route() {
   const seq = ++routeSeq;
   document.getElementById('app').classList.remove('nav-open');
   disposeActive();
+  disposeSim();
   if (game) { game.dispose(); game = null; }
   document.getElementById('app').classList.remove('game-mode');
   const parts = location.hash.replace(/^#\/?/, '').split('/');
-  if (parts[0] === 'play') {
+  if (parts[0] === 'fintech') {
+    renderNav('fintech');
+    renderSim($main);
+  } else if (parts[0] === 'play') {
     renderPlay(parts[1], seq);
   } else if (parts[0] === 'cards') {
     renderNav('cards');
@@ -343,6 +358,8 @@ function route() {
 }
 
 store.subscribe(() => renderPlayer());
+// O'yin holati o'zgarsa, yon paneldagi "Fintech quruvchi" yozuvi yangilansin
+window.addEventListener('neofin:sim', () => { if (location.hash.startsWith('#/fintech')) renderNav('fintech'); });
 window.addEventListener('hashchange', route);
 document.querySelectorAll('[data-go="home"]').forEach((el) => { el.onclick = () => { location.hash = '#/'; }; });
 // Telefon: yon panel chapdan chiqadigan menyu bo'ladi

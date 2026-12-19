@@ -1,6 +1,6 @@
 # HANDOFF — NeoFin
 
-Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-18** (v0.2.0).
+Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-19** (v0.3.0, reliz hali chiqarilmagan).
 
 ## 1. Loyiha maqsadi
 
@@ -110,6 +110,16 @@ va workflow'ga sertifikatni import qiluvchi qadam qo'shiladi. Hozircha qilinmaga
 
 Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma → Open qiladi. Notarizatsiya uchun
 `APPLE_CERTIFICATE`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` secrets va tauri-action env'lari kerak.
+
+## 4.8 Fintech quruvchi (v0.3.0, 2026-12-19)
+
+Foydalanuvchi fikri: birinchi sinaganlar 3D kuryer o'yinini salbiy baholadi → foydalanuvchi 3 g'oyadan "O'z fintechingni qur"ni tanladi va "Pul yo'li" animatsiyasini ham qo'shishni so'radi ("faqat o'yin bo'lib qolmasin").
+- `src/sim/engine.js` — sof mantiq (DOM'siz): 24 oy, birliklar mln so'm; `endMonth`, `applyChoice`, `build`, `valuation`. Seed'li tasodif (`rnd`).
+- `src/sim/events.js` — 15 hodisa: `cond`, `force`, `once`, `gap`, tanlovlar `do(c, r)` → `{text}`, `explain`, `lesson`, `flow`, `learn`.
+- `src/sim/flows.js` — "Pul yo'li" 2D animatsiyasi (HTML tugunlar + uchuvchi xabar, 3D'siz). Yangi jarayon qo'shish: `flowList` ga tugun va qadamlar.
+- `src/sim/ui.js` — ekran (`#/fintech`), saqlash `localStorage['neofin.sim.v1']`. O'yinda uchragan darslar `store.simLessons` orqali qulfsiz ochiladi.
+- `npm run check` → `scripts/check-sim.mjs`: barcha dars/flow havolalari, 20 seed bo'yicha muvozanat (o'ylab o'ynagan ≥14/20 yakunlaydi, passiv o'yinchi katta natija olmaydi).
+- Muvozanatni o'zgartirsangiz `check-sim` ni ishga tushiring.
 
 ## 4.9 Sayt versiyasi (2026-12-19)
 

@@ -40,9 +40,9 @@ export function toast(msg, kind = '') {
   setTimeout(() => d.remove(), 3800);
 }
 
-export function modal(html, onMount) {
+export function modal(html, onMount, opts = {}) {
   const back = el(`<div class="modal-back"><div class="modal">${html}</div></div>`);
-  back.addEventListener('click', (e) => { if (e.target === back) back.remove(); });
+  if (!opts.sticky) back.addEventListener('click', (e) => { if (e.target === back) back.remove(); });
   document.getElementById('modal-root').append(back);
   onMount?.(back.querySelector('.modal'), () => back.remove());
   return () => back.remove();

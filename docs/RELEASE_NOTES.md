@@ -1,27 +1,24 @@
-## NeoFin v0.2.0 — yengilroq, telefonda ham
+## NeoFin v0.3.0 — Fintech quruvchi
+
+Birinchi sinaganlarning fikriga ko'ra NeoFin yangi g'oya atrofida qayta qurildi: endi asosiy o'yin — **o'z fintech kompaniyangizni qurish**, tushuntirish esa **"Pul yo'li"** animatsiyalarida.
 
 ### Yangi
-- 📱 **Android ilovasi (APK)** — endi telefon va planshetda ham ishlaydi.
-- 🕹 **Telefon boshqaruvi**: chapda joystik, 🏃 yugurish tugmasi, ikki barmoq bilan yaqinlashtirish, ⏸ pauza tugmasi.
-- 📐 **Kichik ekranlarga moslashuv**: yon panel ☰ menyuga aylanadi, o'yin paneli ixcham, darsdagi 3D sahna tepada, tushuntirish pastda.
+- 🏢 **Fintech quruvchi**: 24 oy, 300 mln so'mdan boshlab to'lov xizmatini quring. Komissiya va marketing qarorlari, 10 ta tizim, 15 ta hodisa, oylik hisobot va yakuniy baholash.
+- 📽 **Pul yo'li**: 6 ta qadam-baqadam animatsiya (kartadan kartaga, QR to'lov, antifrod, chargeback, idempotency, mijoz puli). Hodisalardan keyin va istalgan vaqtda ochiladi.
+- 💡 Har qarordan keyin "Nega shunday?" izohi va o'yinda uchragan mavzu bo'yicha dars darslikda qulfsiz ochiladi.
+- 🌐 **Sayt versiyasi** (Netlify uchun tayyor): brauzerda o'rnatmasdan ishlaydi, telefonda bosh ekranga qo'shish mumkin.
 
-### Qulayroq va tushunarliroq
-- 🏠 Bosh sahifa soddalashtirildi: bitta asosiy tugma (**O'yinni boshlash / Davom etish**), "qanday ishlaydi" 3 qadami va progress (bob, dars, bilim kartalari).
-- ⏸ O'yinda pauza tugmasi (Esc ni bilmaganlar uchun ham).
-- 🐞 Tuzatildi: yashirin pauza oynasi ba'zan ekranni qoplab, tugmalarni bosishga xalaqit berardi.
-
-### Yengilroq
-- ⚡ Ilova 4 barobar tezroq ochiladi: boshlang'ich yuklama ~856 KB → ~195 KB. 3D dvigatel faqat o'yin yoki 3D dars ochilganda yuklanadi.
-- 🔋 Telefonda grafika boshidan "past" rejimda (soyasiz), batareyani kamroq yeydi.
+### Saqlanib qoldi
+- 🎮 3D o'yin "Pulning yo'li" (13 bob) va 📖 darslik (7 modul, 27 dars) — bosh sahifadan va menyudan ochiladi.
 
 ### Qaysi faylni yuklab olish kerak?
 | Tizim | Fayl |
 |---|---|
-| Windows 10/11 | `NeoFin_0.2.0_x64-setup.exe` (yoki `.msi`) |
-| macOS (M1/M2/M3…) | `NeoFin_0.2.0_aarch64.dmg` |
-| macOS (Intel) | `NeoFin_0.2.0_x64.dmg` |
+| Windows 10/11 | `NeoFin_0.3.0_x64-setup.exe` (yoki `.msi`) |
+| macOS (M1/M2/M3…) | `NeoFin_0.3.0_aarch64.dmg` |
+| macOS (Intel) | `NeoFin_0.3.0_x64.dmg` |
 | Linux | `.AppImage`, `.deb` yoki `.rpm` |
-| Android 7+ | `NeoFin_0.2.0_android.apk` |
+| Android 7+ | `NeoFin_0.3.0_android.apk` |
 
 **Android:** APK ni telefonda oching. "Noma'lum manbalardan o'rnatish" so'ralsa, brauzerga ruxsat bering.
 

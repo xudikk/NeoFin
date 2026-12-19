@@ -1,7 +1,7 @@
 {
   "name": "NeoFin — Fintech qanday ishlaydi",
   "short_name": "NeoFin",
-  "description": "Pul qanday harakatlanishini o'ynab o'rganing: 3D kuryer o'yini va fintech darsligi.",
+  "description": "O'z fintech kompaniyangizni quring va pul qanday harakatlanishini animatsiyada ko'ring.",
   "lang": "uz",
   "start_url": "/",
   "display": "standalone",

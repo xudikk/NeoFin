@@ -4,9 +4,9 @@
 
 # NeoFin — Fintech qanday ishlaydi
 
-**3D kuryer o'yini + darslik: pul kartadan kartaga qanday o'tishini o'zingiz olib borib o'rganasiz.**
+**O'z fintech kompaniyangizni quring va "Pul yo'li" animatsiyasida orqada nima bo'layotganini ko'ring. Yana: 3D kuryer o'yini va to'liq darslik.**
 
-Fintechhub o'quv markazi uchun · Windows · macOS · Linux · **Android** · Oflayn ishlaydi · Bepul (MIT)
+Fintechhub o'quv markazi uchun · Brauzer (sayt) · Windows · macOS · Linux · **Android** · Oflayn ishlaydi · Bepul (MIT)
 
 </div>
 
@@ -14,15 +14,23 @@ Fintechhub o'quv markazi uchun · Windows · macOS · Linux · **Android** · Of
 
 ## 30 soniyada
 
-1. [Releases](../../releases/latest) sahifasidan o'z qurilmangiz uchun faylni yuklab oling (pastdagi jadval).
-2. Ilovani oching va **🎮 O'yinni boshlash** ni bosing.
-3. Yorug' ustun va strelka qayerga borishni ko'rsatadi: binoga yetib boring, suhbatni o'qing, paketni keyingi binoga olib boring.
-4. Har bobdan keyin shu mavzudagi qisqa dars va test ochiladi.
+1. Saytni oching yoki [Releases](../../releases/latest) sahifasidan o'z qurilmangiz uchun ilovani yuklab oling.
+2. **🚀 Kompaniyani boshlash** ni bosing: sizda 300 mln so'm va to'lov ilovasi g'oyasi bor.
+3. Har oy komissiya va marketingni tanlang, kerakli tizimlarni quring (litsenziya, SMS-kod, antifrod, QR to'lov...) va **Oyni yakunlash** ni bosing.
+4. Hodisalarga javob bering. Har qarordan keyin **💡 Nega shunday?** izohi va **📽 Pul yo'li** animatsiyasi chiqadi, bog'liq dars esa darslikda ochiladi.
 
-**Boshqaruv.** Kompyuter: WASD yoki strelkalar — yurish, Shift — yugurish, sichqoncha — kamera, Esc yoki ⏸ — pauza.
-Telefon: chapdagi doira — yurish, 🏃 — yugurish, bir barmoq — kamera, ikki barmoq — yaqinlashtirish, ⏸ — pauza.
+## Fintech quruvchi (asosiy o'yin)
 
-## Bu nima?
+24 oy ichida to'lov xizmatini noldan quring. Kassa, mijozlar, **ishonch** va **regulyator** ko'rsatkichlarini muvozanatda ushlang:
+
+- **Qarorlar:** komissiya (0,3–3%) va oylik marketing. Kam komissiya ko'p mijoz olib keladi, lekin firibgarlik zararini qoplamasligi mumkin.
+- **10 ta tizim:** Markaziy bank litsenziyasi, KYC, SMS-kod va tokenizatsiya, antifrod, Humo/Uzcard, QR to'lov, ledger + idempotency, zaxira server, 24/7 qo'llab-quvvatlash, keshbek.
+- **15 ta hodisa:** firibgarlar hujumi, "bank xodimi" qo'ng'iroqlari, Markaziy bank tekshiruvi, server yiqilishi, pul ikki marta yechilishi, raqobatchi 0% komissiya, chargeback, investorlar...
+- **Oylik hisobot:** daromad, firibgarlik zarari, xarajatlar va foyda — unit-iqtisodiyotni o'z ko'zingiz bilan ko'rasiz.
+- **📽 Pul yo'li:** 6 ta qadam-baqadam animatsiya — kartadan kartaga o'tkazma, do'konda QR to'lov, antifrod firibgarni to'xtatadi, chargeback, idempotency, mijoz puli qayerda turadi.
+- **Yakun:** kompaniya bahosi, ulushingiz qiymati, o'rgangan atamalaringiz va siz uchun ochilgan darslar.
+
+## 3D o'yin: Pulning yo'li
 
 NeoFin — **"Pulning yo'li"** kampaniyasi: pul Markaziy bankda paydo bo'lishidan boshlab bank, karta, do'kon, chet el va oxirida aksiyalar bozorigacha qanday yo'l bosishini o'yinchi **o'zi yurib, ko'rib va tushunib** o'tadi. Bundan tashqari to'liq darslik ham bor.
 
