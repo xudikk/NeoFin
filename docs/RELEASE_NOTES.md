@@ -1,10 +1,10 @@
 ## NeoFin v0.4.0 — ko'rgazmali qo'llanma
 
-NeoFin endi o'yin emas, **ko'rsatib tushuntiradigan qo'llanma**: pul va xabar bir joydan ikkinchisiga ketma-ket boradi, ekranda bitta qisqa gap turadi.
+NeoFin endi o'yin emas, **ko'rsatib tushuntiradigan qo'llanma**: pul va xabar bir joydan ikkinchisiga ketma-ket boradi, yonida doim ochiq izoh turadi.
 
 ### Yangi
 - **15 ta bekat** yangi 3D maketda: pul qayerdan kelishidan aksiyagacha va server ichigacha.
-- **Batafsil** tugmasi: izoh, atama va dasturchilar uchun namuna.
+- **Doim ochiq Izoh oynasi**: oddiy tildagi tushuntirish, yangi atama va dasturchilar uchun namuna.
 - **O'zi davom etadigan namoyish**, to'liq ekran va katta yozuv: dars va proyektor uchun.
 - **Yangi darslik**: 27 dars slaydlarda, 3D rasmlar, bosiladigan kartochkalar, bo'lib tushuntiriladigan kod va laboratoriyalar.
 - **Lug'at**: 50 ta atama, har biri o'z qadamiga olib boradi.

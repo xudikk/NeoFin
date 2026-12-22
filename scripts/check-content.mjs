@@ -13,7 +13,8 @@ const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const src = read('src/guide/models.js');
 const KINDS = [...src.slice(src.indexOf('const BUILDERS'), src.indexOf('export const KINDS')).matchAll(/^ {2}(\w+)\(k, c\)/gm)].map((m) => m[1]);
 const CARGO = ['msg', 'money', 'no'];
-const MAX_SAY = 110, MAX_TITLE = 42, MAX_TAG = 28; // "kam yozuv" qoidasi
+const MAX_SAY = 110, MAX_TITLE = 42, MAX_TAG = 28, MIN_IZOH = 150; // sarlavha va asosiy gap qisqa, izoh esa yetarlicha to'liq
+const izoh = (x, w) => { const n = [...(x.izoh || []), ...(x.v === 'tiles' ? x.items.map((i) => i[2]) : [])].join(' ').replace(/<[^>]+>/g, '').length; if (n < MIN_IZOH) err(`${w}: izoh yo'q yoki qisqa (${n}): ${x.h}`); if (/\?/.test(x.h + x.say)) err(`${w}: so'roq belgisi faqat savolda bo'lsin: ${x.h}`); };
 
 // ---- bekatlar
 uniq(CHAPTERS.map((c) => c.id), 'bekat');
@@ -35,6 +36,7 @@ for (const c of CHAPTERS) {
     if (s.t === 'ask') { if (!s.opts[s.a] || !s.why) err(`${w}: savol noto'g'ri`); return; }
     if (!s.h || s.h.length > MAX_TITLE) err(`${w}: sarlavha yo'q yoki uzun: ${s.h}`);
     if (!s.say || s.say.length > MAX_SAY) err(`${w}: gap yo'q yoki uzun (${s.say?.length})`);
+    izoh(s, w);
     [].concat(s.at || []).forEach((id) => { has(id, w); used.add(id); });
     (s.t === 'move' ? [s] : s.moves || []).forEach((m) => {
       has(m.from, w); has(m.to, w); used.add(m.from); used.add(m.to);
@@ -57,6 +59,7 @@ for (const l of LESSONS) {
     const w = `${l.id}, ${i + 1}-slayd`;
     if (!c.h || c.h.length > MAX_TITLE) err(`${w}: sarlavha yo'q yoki uzun (${c.h?.length}): ${c.h}`);
     if (!c.say || c.say.length > MAX_SAY) err(`${w}: gap yo'q yoki uzun (${c.say?.length})`);
+    izoh(c, w);
     if (c.v === 'big') img(c.img, w);
     if (c.v === 'tiles') { if (c.items.length > 6) err(`${w}: kartochka ko'p`); c.items.forEach((x) => { img(x[0], w); if (x[2].replace(/<[^>]+>/g, '').length > 210) err(`${w}: "${x[1]}" izohi uzun`); }); }
     if (c.v === 'path') c.nodes.forEach((x) => img(x[0], w));

@@ -1,5 +1,5 @@
 // Darslik slaydlari uchun qisqa yordamchilar. Har slaydda BITTA fikr:
-//   h — sarlavha (42 belgigacha), say — ekrandagi bitta gap (110 belgigacha), o.more — "Batafsil" ichidagi HTML.
+//   h — sarlavha (42 belgigacha), say — ekrandagi bitta gap (110 belgigacha), to'liq izoh izoh.js da, o.more — uning ikkinchi xatboshisi (HTML).
 //   o.dev: true — slayd dasturchilar uchun ekanini bildiruvchi belgi.
 // Rasm nomlari: public/img/*.webp (scripts/thumbs.mjs yasaydi).
 

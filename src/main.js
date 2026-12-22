@@ -24,7 +24,7 @@ function renderHome() {
     <section class="hero">
       <div class="hero-t">
         <h1>Pul qanday yuradi?</h1>
-        <p>Pul bir joydan ikkinchisiga qanday borishini qadam-baqadam ko'ring. Kam yozuv, ko'p harakat.</p>
+        <p>Pul bir joydan ikkinchisiga qanday borishini qadam-baqadam ko'ring. Har qadamda oddiy tilda izoh bor.</p>
         <a class="btn primary big" href="#/bekat/${next.id}/${slide}">${seen === CHAPTERS.length ? "Boshidan ko'rish" : started ? `Davom etish: ${esc(next.title)}` : "Ko'rishni boshlash"}${icon('right')}</a>
         <p class="hero-n">${CHAPTERS.length} ta bekat, har biri 2–3 daqiqa${seen ? `. Ko'rilgani: ${seen}` : ''}</p>
       </div>
@@ -125,7 +125,7 @@ function showSettings() {
       <select id="st-q"><option value="high" ${settings.quality === 'high' ? 'selected' : ''}>Yuqori</option><option value="low" ${settings.quality === 'low' ? 'selected' : ''}>Past</option></select></label>
     <div class="switch"><span><b>Natijalarni tozalash</b><small>Ko'rilgan bekatlar va test natijalari o'chadi</small></span><button class="danger" id="st-reset">Tozalash</button></div>
     <h3>O'qituvchiga</h3>
-    <p>Ko'rgazmada <b>F</b> to'liq ekran, <b>← →</b> qadamlar, <b>Space</b> o'zi davom etadi, <b>R</b> qayta ko'rsatadi, <b>B</b> batafsil. Har qadamdan oldin so'rang: «Endi pul qayerga boradi?»</p>
+    <p>Ko'rgazmada <b>F</b> to'liq ekran, <b>← →</b> qadamlar, <b>Space</b> o'zi davom etadi, <b>R</b> qayta ko'rsatadi. Har qadamdan oldin so'rang: «Endi pul qayerga boradi?»</p>
     <div class="row end"><button class="primary" data-x>Yopish</button></div>`,
   (m, close) => {
     m.querySelector('#st-big').onchange = (e) => { store.setSetting('big', e.target.checked); applyBig(); };

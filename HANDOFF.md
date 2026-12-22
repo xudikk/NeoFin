@@ -18,7 +18,9 @@ Talablar (foydalanuvchidan):
 
 Foydalanuvchi: "o'zi o'ynab ko'rishi zerikarli va tushunarsiz"; "pul A nuqtadan B nuqtaga borayotgani ketma-ketlikda ko'rinsin, kamroq yozuv orqali ko'proq ma'lumot bersin, ko'proq bilish uchun Batafsil tugmasi bo'lsin".
 Qoidalar:
-- Ekranda bitta qisqa gap (110 belgigacha). Qolgani faqat **Batafsil** ichida.
+- **Izoh oynasi DOIM ochiq** (`src/panel.js`): o'ngda, telefonda pastda. Yashirin "Batafsil" tugmasi yo'q. Foydalanuvchi (2026-12-22): "yozuvlar haddan ziyod kamayib ketgani uchun tushunarsiz", "savol qayerda izoh qayerda bilib bo'lmayapti".
+- Muvozanat: sarlavha va asosiy gap qisqa, lekin har qadamda oddiy tilda 2–4 gaplik izoh bor (`izoh.js`, kamida 150 belgi, tekshiriladi).
+- So'roq belgisi faqat haqiqiy savolda. Savol sariq rangda, sahnada; javob izohi Izoh oynasida.
 - Yuklar birin-ketin yuradi. Xabar va pul doim ajratiladi: ko'k konvert / pul dastasi / qizil rad.
 - Kamera faqat qadamda qatnashayotgan binolarni ko'rsatadi. Balans ham faqat o'shalarda.
 - Qulf, XP, daraja, ball yo'q. Hamma narsa ochiq.
@@ -42,7 +44,7 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 - **Frontend**: sof JS + Vite (`index.html`, `src/`). Freymvork yo'q — oddiy saqlash uchun.
 - **3D**: Three.js. Modellar kodda yasaladi (`guide/models.js`, `Kit` detallarni 3 ta mesh'ga birlashtiradi), tashqi asset yo'q → oflayn ishlaydi. Yozuvlar `CSS2DRenderer`; `Stage.placeTags()` ularni kadr ichida va bir-biridan alohida ushlaydi.
 - **Bekat formati** (`src/guide/chapters.js`): fayl boshidagi izohga qarang. Balanslar `d` da **o'zgarish** (delta) sifatida yoziladi, `balancesAt()` hisoblaydi.
-- **Darslik** (`src/content/`): `m*.js` — slaydlar (yordamchilar `cards.js` da), `quiz.js` — savollar, `Deck.js` — ekran. Har slaydda bitta fikr, bitta gap. Eski uzun matn va jadvallar foydalanuvchi talabi bilan olib tashlandi (2026-12-22: "chalkash yozuvlardan iborat"), ularni qaytarmang.
+- **Darslik** (`src/content/`): `m*.js` — slaydlar (yordamchilar `cards.js` da), `quiz.js` — savollar, `Deck.js` — ekran. `izoh.js` — izohlar. Har slaydda bitta fikr. Eski uzun matn va jadvallar foydalanuvchi talabi bilan olib tashlandi (2026-12-22: "chalkash yozuvlardan iborat"), ularni qaytarmang.
 - **Rasmlar** (`public/img/*.webp`): 3D modellardan olinadi. `node scripts/thumbs.mjs`, keyin dev sahifa konsolida `(await import('/src/guide/thumbs.js')).run()`.
 - **Progress**: `localStorage['neofin.progress.v1']` (Tauri WebView'da diskda saqlanadi).
 - **Rust** (`src-tauri/src/lib.rs`): faqat oyna + plaginlar (opener, updater, process). Biznes mantiq yo'q.
@@ -107,7 +109,7 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 6. Tekshirish usuli
 
-- `npm run check` — matn uzunligi, balanslar, havolalar, versiyalar bir xilligi. `npm run build`.
+- `npm run check` — izohlar to'liqligi, balanslar, havolalar, versiyalar bir xilligi. `npm run build`.
 - Dev konsolda `__stage.advance(sekund)` vaqtni qo'lda yuritadi (yashirin oynada animatsiya to'xtaydi, bu ilova xatosi emas).
 
 ## 7. Ma'lum muammolar va eslatmalar

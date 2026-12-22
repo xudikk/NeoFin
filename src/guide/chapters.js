@@ -1,11 +1,11 @@
 // KO'RGAZMALI QO'LLANMA — 15 ta "bekat". Har bekat bitta savolga javob beradi.
 //
-// Asosiy qoida: ekranda KAM yozuv, ko'p harakat.
+// Asosiy qoida: sarlavha va gap qisqa, to'liq tushuntirish esa doim ochiq "Izoh" oynasida.
 //   h    — qadam sarlavhasi (bir necha so'z)
 //   say  — ekranda ko'rinadigan BITTA qisqa gap (110 belgigacha, `npm run check` tekshiradi)
-//   more — "Batafsil" tugmasi ichidagi izoh (HTML)
-//   term — ['Atama', 'izoh']: "Batafsil" ichida va Lug'at sahifasida chiqadi
-//   tech — dasturchilar uchun namuna (so'rov, SQL, xabar), "Batafsil" ichida
+//   more — izohning ikkinchi xatboshisi (HTML); birinchisi, asosiysi izoh.js da
+//   term — ['Atama', 'izoh']: Izoh oynasida va Lug'at sahifasida chiqadi
+//   tech — dasturchilar uchun namuna (so'rov, SQL, xabar), Izoh oynasida
 //
 // Qadam turlari:
 //   { t:'look',  at }                         — binoga yaqinlashish, tanishuv
@@ -16,6 +16,8 @@
 //   { t:'ask',   q, opts, a, why }            — o'zini tekshirish
 // d   — balans O'ZGARISHI: { bino: { 'nom': +100 } }; set — matnli holat: { bino: { 'Holat': 'OK' } }
 // Jarayonlar ta'lim uchun soddalashtirilgan, foiz va summalar — misol.
+
+import { IZOH } from './izoh.js';
 
 const C = { blue: 0x2f6fed, violet: 0x8a5cd6, green: 0x1f9d6b, gold: 0xe0a21a, orange: 0xf0785a, red: 0xe8472e, cyan: 0x1ba3b8, pink: 0xd9578c, lime: 0x7fae2e };
 const H = { blue: '#2f6fed', violet: '#8a5cd6', green: '#1f9d6b', gold: '#e0a21a', orange: '#f0785a', red: '#e8472e', cyan: '#1ba3b8', grey: '#8b9a94' };
@@ -70,7 +72,7 @@ const pul = {
     move('bank', 'cb', 'money', "30 mln so'm", 'Aylana yopildi', 'Ortiqcha naqd yana Markaziy bankka qaytadi.', {
       d: { bank: { 'Kassadagi naqd': -30 * M }, cb: { 'Chiqarilgan naqd': -30 * M } },
       more: "Naqdni saqlash va qo'riqlash qimmat. Shuning uchun bank keragidan ortig'ini qaytaradi va uning Markaziy bankdagi hisobi oshadi." }),
-    look('cb', "Nega ko'proq chiqarmaydi?", "Pul ko'payib, tovar ko'paymasa, narxlar oshadi.", {
+    look('cb', "Pulni ko'p chiqarish xavfli", "Pul ko'payib, tovar ko'paymasa, narxlar oshadi.", {
       more: "Markaziy bank buni <b>asosiy stavka</b> bilan boshqaradi. Stavka oshsa, kredit qimmatlashadi, odamlar kamroq sarflaydi va narx o'sishi sekinlashadi.",
       term: ['Inflyatsiya', "Narxlarning umumiy o'sishi. Yiliga 10% bo'lsa, 100 000 so'm bir yildan keyin bugungi 91 000 so'mchalik narsa oladi."] }),
     ask('Ali oylik olganda bankdan naqd pul chiqdimi?', ['Ha, 5 mln naqd', "Yo'q, faqat yozuvlar o'zgardi"], 1, "Oylik ikki yozuvning o'zgarishi bo'ldi. Naqd faqat Ali uni yechganda chiqdi."),
@@ -99,7 +101,7 @@ const bank = {
       more: "Misolda zaxira 10%. Haqiqiy foizni Markaziy bank belgilaydi va u o'zgarib turadi.",
       term: ['Majburiy zaxira', "Omonatlarning Markaziy bankda saqlanishi shart bo'lgan qismi."] }),
     move('biz', 'bank', 'msg', '9 mln kredit kerak', "Bekzod kredit so'raydi", 'Unga yangi pech kerak, lekin puli yetmaydi.'),
-    think('bank', 'Bank tekshiradi', 'Bekzod qarzni qaytara oladimi?', ['Daromadi yetarli', 'Oldingi qarzlarini vaqtida yopgan', 'Garovi bor'], {
+    think('bank', 'Bank tekshiradi', "Bekzod qarzni qaytara olishini aniqlaydi.", ['Daromadi yetarli', 'Oldingi qarzlarini vaqtida yopgan', 'Garovi bor'], {
       more: "Xavf qancha katta bo'lsa, foiz shuncha yuqori bo'ladi yoki bank umuman rad etadi.",
       term: ['Skoring', "Qarz oluvchining pulni qaytarish ehtimolini baholash: daromad, kredit tarixi, garov."] }),
     move('bank', 'biz', 'money', "9 mln so'm", 'Kredit berildi', "Bekzod yiliga 26% to'laydi.", {
@@ -111,7 +113,7 @@ const bank = {
     flow([mv('cb', 'bank', 'money', '1 mln zaxira qaytdi'), mv('bank', 'ali', 'money', "11,8 mln so'm")], 'Ali pulini oladi', "Ali 1 800 000 so'm foiz ishlab oldi.", {
       d: { cb: { 'Bank zaxirasi': -M }, bank: { 'Kassasida': M - 11800000 }, ali: { 'Omonati': -10 * M } },
       more: "10 000 000 × 18% = 1 800 000. Bank kassasida 540 000 so'm qoldi. Undan xarajat va soliq to'lanadi." }),
-    split("2 340 000 so'm foiz kimga ketdi?", "Eng katta qismini bank emas, Ali oldi.", 2340000, [
+    split("2 340 000 so'm foiz taqsimoti", "Eng katta qismini bank emas, Ali oldi.", 2340000, [
       ['Ali, omonat foizi', 1800000, H.cyan], ['Bank xarajatlari', 300000, H.grey, 'ish haqi, IT, ijara'], ['Soliq', 48000, H.red, 'foydaning 20 foizi'], ['Bankning sof foydasi', 192000, H.green]], {
       more: "26% va 18% orasidagi farq bankning asosiy daromadi. Bekzod qaytarmaganida ham bank Aliga to'lashi shart edi.",
       term: ['Foiz marjasi', 'Kredit foizi bilan omonat foizi orasidagi farq.'] }),
@@ -165,7 +167,7 @@ const kimlar = {
     move('iss', 'ali', 'msg', 'Yangi karta', 'Emitent karta beradi', "Kartani chiqargan bank. «Ha» yoki «yo'q» ni u aytadi.", {
       more: "Alining puli shu bankda. Shuning uchun to'lovga ruxsatni faqat u bera oladi.",
       term: ['Emitent', "Kartani chiqargan va mijoz hisobini yuritadigan bank. To'lovni tasdiqlaydi yoki rad etadi."] }),
-    look('ali', 'Karta raqamida nima yozilgan?', "Boshidagi 6–8 raqam qaysi bank kartasi ekanini aytadi.", {
+    look('ali', "Karta raqamining ma'nosi", "Boshidagi 6–8 raqam qaysi bank kartasi ekanini aytadi.", {
       more: "Masalan, 8600 bilan boshlansa Uzcard, 9860 bilan boshlansa Humo. Oxirgi raqam esa yozishdagi xatoni topish uchun: u <b>Luhn algoritmi</b> bilan hisoblanadi. <a href='#/dars/m2-l1/luhn'>Luhn laboratoriyasida o'zingiz sinab ko'ring</a>.",
       term: ['BIN', "Karta raqamining boshidagi 6–8 raqam. Unga qarab so'rov kerakli bankka yuboriladi."] }),
     move('acq', 'shop', 'msg', 'POS-terminal', "Ekvayer do'konga xizmat qiladi", "Terminalni beradi va do'kon pulini o'tkazadi.", {
@@ -219,13 +221,13 @@ const p2p = {
       d: { bankB: { 'Vali kartasi': 150000 } }, more: "Bank B protsessing kafolatiga ishonadi: Bank A bu pulni albatta to'laydi." }),
     flow([mv('bankB', 'vali', 'msg', '+150 000'), mv('app', 'ali', 'msg', 'Bajarildi')], 'Ali va Vali uchun tamom', "3 soniya o'tdi. Banklar orasida pul hali ko'chmadi!", {
       more: "Shu paytgacha faqat xabarlar yurdi. Haqiqiy pul keyin, banklar hisob-kitob qilganda ko'chadi." }),
-    move('hub', 'cb', 'msg', 'Kun yakuni', "Kun oxiri: kim kimga qarz?", "Protsessing kunlik o'tkazmalarni jamlab, hisobni yuboradi.", {
+    move('hub', 'cb', 'msg', 'Kun yakuni', 'Kun oxiri: qarzlar hisoblanadi', "Protsessing kunlik o'tkazmalarni jamlab, hisobni yuboradi.", {
       more: "A dan B ga 10 mln, B dan A ga 9 mln o'tgan bo'lsa, faqat farqi, 1 mln ko'chiriladi.",
       term: ['Kliring', "Kunlik o'tkazmalarni jamlab, har bir bank boshqalarga qancha qarzligini hisoblash."] }),
     flow([mv('bankA', 'cb', 'money', '150 750'), mv('cb', 'bankB', 'money', '150 000')], "Mana endi pul ko'chdi", "Bank A dan Bank B ga, Markaziy bankdagi hisoblarda.", {
       d: { bankA: { 'Bloklangan': -150750 }, cb: { 'Bank A hisobi': -150750, 'Bank B hisobi': 150000 }, app: { 'Komissiya': 750 } },
       term: ['Hisob-kitob (settlement)', "Banklar o'rtasida haqiqiy pulning ko'chishi. Markaziy bankdagi hisoblarda bajariladi."] }),
-    split("750 so'm komissiyani kim oldi?", "Zanjirdagi har bir tomon o'z ulushini oldi.", 750, [
+    split("750 so'm komissiya taqsimoti", "Zanjirdagi har bir tomon o'z ulushini oldi.", 750, [
       ["To'lov ilovasi", 400, '#d9578c'], ['Protsessing', 150, H.green], ['Bank A', 120, H.blue], ['Bank B', 80, H.violet]], { more: "Ulushlar misol uchun. Haqiqiy taqsimot shartnomaga bog'liq. Oldingi qadamda komissiya soddalik uchun butunlay ilovaga yozilgan edi." }),
     ask("Ali «Bajarildi»ni ko'rganda banklar orasida pul ko'chganmidi?", ['Ha, darhol', "Yo'q, bu keyinroq bo'ladi"], 1, "Avval xabarlar yuradi, pul esa hisob-kitobda ko'chadi."),
   ],
@@ -272,10 +274,10 @@ const pos = {
     flow([mv('iss', 'scheme', 'money', '$98.50'), mv('scheme', 'acq', 'money', '$98.40'), mv('acq', 'shop', 'money', '$98')], "Pul do'konga boradi", "Yo'lda har kim o'z haqini olib qoldi.", {
       d: { iss: { 'Bloklangan': -100, 'Daromadi': 1.5 }, scheme: { 'Daromadi': 0.1 }, acq: { 'Daromadi': 0.4 }, shop: { 'Tushum': 98 } },
       more: "Odatda pul ertasi kuni tushadi." }),
-    split("$100 qanday bo'lindi?", "Do'kon to'lagan $2 uch tomonga ketdi.", 100, [["Do'kon", 98, H.orange], ['Emitent', 1.5, H.blue, "keshbek shu puldan"], ['Ekvayer', 0.4, H.green, 'terminal va xizmat'], ["To'lov tizimi", 0.1, H.violet]], {
+    split('$100 ning taqsimoti', "Do'kon to'lagan $2 uch tomonga ketdi.", 100, [["Do'kon", 98, H.orange], ['Emitent', 1.5, H.blue, "keshbek shu puldan"], ['Ekvayer', 0.4, H.green, 'terminal va xizmat'], ["To'lov tizimi", 0.1, H.violet]], {
       more: "Kartangizdagi <b>keshbek</b> bankning sovg'asi emas: u do'kon to'lagan puldan qaytadi.",
       term: ['Interchange', "Karta to'lovidan emitent bankka tegadigan ulush. Keshbekning asosiy manbai."] }),
-    look('shop', "Do'kon nega rozi?", "Naqdni sanash, tashish va qo'riqlash ham pul turadi.", { term: ['MDR', "Do'kon har bir karta to'lovidan beradigan umumiy haq. Misolda 2%."] }),
+    look('shop', "Do'kon uchun baribir foydali", "Naqdni sanash, tashish va qo'riqlash ham pul turadi.", { term: ['MDR', "Do'kon har bir karta to'lovidan beradigan umumiy haq. Misolda 2%."] }),
     ask('Keshbek asosan qayerdan keladi?', ['Markaziy bankdan', "Do'kon to'lagan foizdan", "Bankning sovg'asi"], 1, 'Emitent interchange oladi va bir qismini mijozga qaytaradi.'),
   ],
   sum: ["Ruxsat bir soniyada, pul esa odatda ertasi kuni keladi.", "Do'kon har bir to'lovdan kichik foiz beradi.", 'Keshbek shu foizdan qaytadi.'],
@@ -297,7 +299,7 @@ const ecom = {
     move('buyer', 'psp', 'msg', 'Karta raqami', "Karta do'konga berilmaydi", "Raqam to'g'ridan-to'g'ri himoyalangan shlyuzga ketadi.", {
       more: "Do'kon sayti buzilsa ham, karta raqamlari o'g'irlanmaydi: ular u yerda yo'q.",
       term: ["To'lov shlyuzi (PSP)", "Do'konlar uchun internetda to'lov qabul qiladigan kompaniya. Karta ma'lumotini do'kon o'rniga o'zi himoya qiladi."] }),
-    flow([mv('psp', 'net', 'msg', 'Egasini tekshiring'), mv('net', 'iss', 'msg', 'Egasini tekshiring')], "Shlyuz bankdan so'raydi", 'Bu haqiqatan karta egasimi?', {
+    flow([mv('psp', 'net', 'msg', 'Egasini tekshiring'), mv('net', 'iss', 'msg', 'Egasini tekshiring')], "Shlyuz bankdan so'raydi", "To'layotgan odam karta egasi ekanini tekshirish kerak.", {
       more: "Kichik va odatiy xaridda bank kodsiz ham o'tkazib yuborishi mumkin.",
       term: ['3-D Secure', "Internet to'lovida karta egasini uning banki tekshirishi: SMS-kod yoki bank ilovasida tasdiqlash."] }),
     move('iss', 'buyer', 'msg', 'Kod: 7731', 'Bank kod yuboradi', "Kod faqat karta egasining telefoniga keladi."),
@@ -337,7 +339,7 @@ const atm = {
     flow([mv('iss', 'hub', 'msg', 'Ruxsat'), mv('hub', 'acq', 'msg', 'Ruxsat'), mv('acq', 'atm', 'msg', 'Pul bering')], 'Ruxsat qaytadi', "Valining balansidan 303 000 so'm yechildi.", {
       d: { iss: { 'Vali kartasi': -303000 } }, more: "300 000 naqd va 1% komissiya, chunki bankomat boshqa bankniki." }),
     move('atm', 'vali', 'money', "300 000 so'm", 'Naqd pul chiqdi', "Bank X o'z naqdini berdi, uni keyin Valining bankidan oladi.", { d: { atm: { 'Ichidagi naqd': -300000 } } }),
-    split("3 000 so'm komissiya kimga?", 'Asosiy qismi bankomat egasiga.', 3000, [['Bank X', 2400, H.green, 'bankomat va naqd pul'], ['Protsessing', 400, H.gold], ['Valining banki', 200, H.blue]], { more: "Ulushlar misol uchun. O'z bankingiz bankomatida ko'pincha komissiya bo'lmaydi." }),
+    split("3 000 so'm komissiya taqsimoti", 'Asosiy qismi bankomat egasiga.', 3000, [['Bank X', 2400, H.green, 'bankomat va naqd pul'], ['Protsessing', 400, H.gold], ['Valining banki', 200, H.blue]], { more: "Ulushlar misol uchun. O'z bankingiz bankomatida ko'pincha komissiya bo'lmaydi." }),
     ask("PIN kodni kim ko'ra oladi?", ['Bank xodimi', 'Bankomat egasi', 'Hech kim, faqat egasi biladi'], 2, "PIN butun yo'l shifrlangan holda yuradi."),
   ],
   sum: ['PIN klaviaturaning ichidayoq shifrlanadi.', 'Uni faqat maxsus seyf tekshiradi.', "Kimdir PIN so'rasa, u firibgar."],
@@ -390,7 +392,7 @@ const swift = {
       term: ['Nostro va vostro', "Bir bankning boshqa bankdagi hisobi. Egasi uchun nostro («bizniki»), yuritayotgan bank uchun vostro («sizniki»)."] }),
     move('corr', 'de', 'msg', '€9 985 sizga', 'Berlin bankiga xabar', 'Hisobingizga pul tushdi, egasiga bering.'),
     move('de', 'rcv', 'money', '€9 980', 'Hamkor pulini oldi', "Odatda 1–3 ish kuni ketadi.", { d: { de: { 'Hamkor hisobi': 9980 } }, more: 'Berlin banki ham 5 evro oldi.' }),
-    split("€10 030 qanday bo'lindi?", "Yo'ldagi har bir bank haq oldi.", 10030, [['Hamkor', 9980, H.violet], ["O'zbek bank", 30, H.blue], ['Vositachi bank', 15, H.green], ['Berlin banki', 5, H.gold]], { more: "Xarajatni kim to'lashi oldindan kelishiladi: hammasini yuboruvchi (OUR), bo'lishib (SHA) yoki oluvchi (BEN)." }),
+    split('€10 030 ning taqsimoti', "Yo'ldagi har bir bank haq oldi.", 10030, [['Hamkor', 9980, H.violet], ["O'zbek bank", 30, H.blue], ['Vositachi bank', 15, H.green], ['Berlin banki', 5, H.gold]], { more: "Xarajatni kim to'lashi oldindan kelishiladi: hammasini yuboruvchi (OUR), bo'lishib (SHA) yoki oluvchi (BEN)." }),
     ask('SWIFT nima qiladi?', ['Pulni samolyotda tashiydi', 'Banklar orasida xabar yetkazadi', 'Valyuta almashtiradi'], 1, "Pul esa vositachi bankdagi hisoblarda ko'chadi."),
   ],
   sum: ['SWIFT xabar yuboradi, pul emas.', "Pul vositachi bankdagi yozuvlarda ko'chadi.", "Har bir bank haq oladi, shuning uchun qimmat va sekin."],
@@ -412,10 +414,10 @@ const foyda = {
     move('ppl', 'bank', 'money', '290 mlrd', 'Komissiya va valyuta', "O'tkazma, SMS, hisob yuritish, dollar almashtirish.", { d: { bank: { 'Kassasida': 290 } }, more: "200 mlrd komissiya va 90 mlrd valyuta farqi. Bank dollarni arzonroq olib, qimmatroq sotadi.", term: ['Spred', 'Sotib olish va sotish narxi orasidagi farq. Valyuta ayirboshlashda bankning daromadi.'] }),
     move('shops', 'bank', 'money', '120 mlrd', "Karta to'lovlari", "Do'konlar har bir to'lovdan foiz beradi.", { d: { bank: { 'Kassasida': 120 } } }),
     split('Bir yillik daromad', "Yana 40 mlrd boshqa manbalardan. Jami 1 000 mlrd.", 1000, [['Kredit foizlari', 550, H.orange], ['Komissiyalar', 200, H.cyan], ['Kartalar', 120, '#7fae2e'], ['Valyuta', 90, H.gold], ['Boshqa', 40, H.grey]], { d: { bank: { 'Kassasida': 40 } } }),
-    split('Bu pul qayerga ketdi?', "Foyda atigi 220 mlrd. Eng katta xarajat omonat foizi.", 1000, [['Omonatchilarga foiz', 400, H.cyan], ['Xodimlar va IT', 220, H.grey], ['Qaytmaydigan kreditlar', 100, H.red], ['Soliq', 60, H.orange], ['Sof foyda', 220, H.green]], {
+    split('Bir yillik xarajat', "Foyda atigi 220 mlrd. Eng katta xarajat omonat foizi.", 1000, [['Omonatchilarga foiz', 400, H.cyan], ['Xodimlar va IT', 220, H.grey], ['Qaytmaydigan kreditlar', 100, H.red], ['Soliq', 60, H.orange], ['Sof foyda', 220, H.green]], {
       d: { bank: { 'Kassasida': -780 } }, more: "Ba'zi kreditlar qaytmaydi. Bank buning uchun oldindan pul ajratib qo'yadi." }),
     move('bank', 'own', 'money', '88 mlrd', 'Egalariga dividend', "Foydaning 40 foizi. Qolgani bankda qoldi.", { d: { bank: { 'Kassasida': -88 }, own: { 'Dividend': 88 } } }),
-    look('bank', 'Nega hammasini tarqatmaydi?', "Qolgan 132 mlrd qiyin kunlar uchun yostiq.", { more: "Markaziy bank har bir bankdan yetarli kapital talab qiladi. Kapital kam bo'lsa, dividend to'lashni cheklashi mumkin.", term: ['Kapital', "Bank egalarining o'z puli va to'plangan foyda. Zararni birinchi bo'lib shu qoplaydi."] }),
+    look('bank', 'Qolgani himoya uchun', "Qolgan 132 mlrd qiyin kunlar uchun yostiq.", { more: "Markaziy bank har bir bankdan yetarli kapital talab qiladi. Kapital kam bo'lsa, dividend to'lashni cheklashi mumkin.", term: ['Kapital', "Bank egalarining o'z puli va to'plangan foyda. Zararni birinchi bo'lib shu qoplaydi."] }),
     ask('Bankning eng katta xarajati nima edi?', ['Bankomatlar', 'Omonatchilarga foiz', 'Soliq'], 1, "Omonat bankning «xom ashyosi», u uchun haq to'laydi."),
   ],
   sum: ['Asosiy daromad kredit foizidan.', 'Eng katta xarajat omonat foizi.', 'Foydaning bir qismi himoya uchun bankda qoladi.'],
@@ -466,7 +468,7 @@ const backend = {
   steps: [
     move('mob', 'gw', 'msg', 'POST /v1/transfers', "So'rov keldi", "Har bir so'rovning o'z kaliti bor.", { tech: { method: 'POST', url: '/v1/transfers', headers: { Authorization: 'Bearer eyJhbGciOi…', 'Idempotency-Key': 'c1a7-…-9e2' }, body: { from_card_token: 'tok_8f21', to_pan: '8600****3456', amount: 150000 } } }),
     think('gw', 'Eshikda tekshiruv', "Yomon so'rov ichkariga kirmaydi.", ['Foydalanuvchi tanildi (JWT)', "So'rovlar soni limitda", "Ma'lumot to'g'ri formatda"], { term: ['API Gateway', "Barcha so'rovlar kiradigan yagona eshik: kimligini va limitni tekshiradi, keyin kerakli servisga uzatadi."] }),
-    flow([mv('gw', 'svc', 'msg', 'user_id=42'), mv('svc', 'redis', 'msg', 'Kalit yangimi?')], 'Avval kelganmi?', "Servis kalitni tekshiradi va yozib qo'yadi.", { set: { redis: { 'Kalit': 'c1a7, jarayonda' } }, term: ['Idempotency-Key', "So'rovning takrorlanmas kaliti. Bir xil kalitli so'rov qayta kelsa, amal ikkinchi marta bajarilmaydi."], tech: 'SET idem:c1a7 "processing" NX EX 86400' }),
+    flow([mv('gw', 'svc', 'msg', 'user_id=42'), mv('svc', 'redis', 'msg', 'Kalit yangimi?')], 'Kalit tekshiriladi', "Servis kalitni tekshiradi va yozib qo'yadi.", { set: { redis: { 'Kalit': 'c1a7, jarayonda' } }, term: ['Idempotency-Key', "So'rovning takrorlanmas kaliti. Bir xil kalitli so'rov qayta kelsa, amal ikkinchi marta bajarilmaydi."], tech: 'SET idem:c1a7 "processing" NX EX 86400' }),
     move('svc', 'pg', 'msg', 'PENDING', "Oldin yozib qo'yamiz", "Server shu yerda o'chsa ham, iz qoladi.", { set: { pg: { 'Holat': 'PENDING' } }, tech: "INSERT INTO transfers (id, user_id, amount, status, idem_key)\nVALUES ('tr_901', 42, 150000, 'PENDING', 'c1a7…');" }),
     flow([mv('svc', 'hub', 'msg', "Pulni o'tkazing"), mv('hub', 'svc', 'msg', 'Kod 00')], 'Tashqi tizimga chiqish', "Javob kelmasa, natija «yo'q» emas, «noma'lum».", { more: "Kutish vaqtini doim cheklang (timeout). Vaqt tugasa, qayta yechmang: avval protsessingdan holatni so'rang." }),
     move('svc', 'pg', 'msg', 'SUCCESS', 'Hammasi bitta yozuvda', "Holat, daftar va hodisa birga saqlanadi.", { set: { pg: { 'Holat': 'SUCCESS' }, redis: { 'Kalit': 'c1a7, javob saqlandi' } }, term: ['Outbox', "Hodisani asosiy yozuv bilan bitta tranzaksiyada bazaga saqlash. Keyin alohida jarayon uni navbatga chiqaradi va xabar yo'qolmaydi."],
@@ -494,6 +496,8 @@ const retry = {
 };
 
 export const CHAPTERS = [pul, bank, sameBank, kimlar, p2p, declined, pos, ecom, atm, scam, swift, foyda, aksiya, backend, retry];
+// to'liq tushuntirish: izoh.js dagi matn + qadamning o'z `more` xatboshisi
+CHAPTERS.forEach((c) => c.steps.forEach((s) => { if (s.t !== 'ask') s.izoh = [IZOH[c.id]?.[s.h], s.more].filter(Boolean); }));
 export const PARTS = [P1, P2, P3, P4, P5];
 export const chapterById = (id) => CHAPTERS.find((c) => c.id === id);
 

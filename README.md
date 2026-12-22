@@ -4,7 +4,7 @@
 
 # NeoFin — Fintech qanday ishlaydi
 
-**Pul bank, karta va do'konlar orasida qanday yurishini 3D maketda qadam-baqadam ko'rsatadigan o'quv qo'llanma. Kam yozuv, ko'p harakat.**
+**Pul bank, karta va do'konlar orasida qanday yurishini 3D maketda qadam-baqadam ko'rsatadigan o'quv qo'llanma. Har qadamda harakat va oddiy tildagi izoh.**
 
 **▶ [Saytda ko'rish: neofin-uz.netlify.app](https://neofin-uz.netlify.app)**
 
@@ -17,8 +17,9 @@ Fintechhub o'quv markazi uchun · Brauzer (sayt) · Windows · macOS · Linux ·
 ## Qanday ishlaydi?
 
 1. Saytni oching yoki [Releases](../../releases/latest) sahifasidan ilovani yuklab oling.
-2. **Ko'rishni boshlash** ni bosing. Yuk (xabar yoki pul) bir binodan ikkinchisiga ketma-ket boradi, ekranda bitta qisqa gap turadi.
-3. Ko'proq bilmoqchi bo'lsangiz, **Batafsil** ni bosing: izoh, yangi atama va dasturchilar uchun namuna shu yerda.
+2. **Ko'rishni boshlash** ni bosing. Maketda yuk (xabar yoki pul) bir binodan ikkinchisiga ketma-ket boradi.
+3. Yonidagi **Izoh** oynasi doim ochiq: nima bo'layotgani oddiy tilda, yangi atama va dasturchilar uchun namuna shu yerda.
+4. **Savol** sariq rangda chiqadi. Javobdan keyin izohi o'sha Izoh oynasida ko'rinadi.
 
 Ranglar doim bir xil ma'noda: **ko'k konvert** — xabar, **oltin yozuvli pul dastasi** — haqiqiy pul, **qizil** — rad javobi.
 
@@ -36,7 +37,7 @@ Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'
 
 ## Darslik: 27 dars, slaydlarda
 
-Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba va bitta qisqa gap. Izohlar **Batafsil** ichida, savollar bittadan chiqadi.
+Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq **Izoh**. Savollar bittadan, boshqa rangda chiqadi.
 
 | Bo'lim | Darslar |
 |---|---|
@@ -98,7 +99,7 @@ Sayt bilan ilovaning yagona farqi: saytda avto-yangilanish o'rniga "📥 Ilovani
 
 ## O'qituvchi uchun
 
-- **F** — to'liq ekran, **← →** — qadamlar, **Space** — o'zi davom etadi, **R** — qadamni qayta ko'rsatish, **B** — batafsil.
+- **F** — to'liq ekran, **← →** — qadamlar, **Space** — o'zi davom etadi, **R** — qadamni qayta ko'rsatish.
 - Har qadamdan oldin so'rang: "Endi pul qayerga boradi?"
 - Orqa qatorlar uchun: Sozlamalar → **Katta yozuv**. Kompyuter sekin bo'lsa: **Grafika sifati → Past**.
 - 6.5-darsda o'quvchilar uchun **"MiniPay"** amaliy loyihasi bor (ledger, idempotency, race condition, reconciliation).
@@ -127,10 +128,12 @@ Android APK ni lokal yig'ish (ixtiyoriy, odatda buni GitHub Actions qiladi): And
 src/
   main.js              sahifalar: bosh sahifa, bekat, darslik, lug'at, sozlamalar
   guide/chapters.js    KO'RGAZMA MATNI: 15 bekat, qadamlar, atamalar, balanslar
-  guide/Player.js      ko'rgazma ekrani: matn, tugmalar, Batafsil, savol, avtomatik namoyish
+  guide/izoh.js        ko'rgazma qadamlarining to'liq izohlari
+  guide/Player.js      ko'rgazma ekrani: qadamlar, savol, avtomatik namoyish
+  panel.js             umumiy qolip: doim ochiq Izoh oynasi va savol ko'rinishi
   guide/Stage.js       3D sahna: maket, kamera, yuklar harakati, yozuvlar
   guide/models.js      3D modellar (hammasi kodda yasaladi)
-  content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), savollar: content/quiz.js
+  content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), izohlar: content/izoh.js, savollar: content/quiz.js
   content/Deck.js      dars ekrani: slayd turlari, savollar, natija
   widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, kalkulyatorlar)
   state.js             natijalar (localStorage)
@@ -141,11 +144,11 @@ src-tauri/             ilova qobig'i (Rust)
 
 ### Yangi dars qo'shish
 
-`src/content/m*.js` dagi `lessons` ga slaydlar bilan dars qo'shing, savollarini `quiz.js` ga yozing:
+`src/content/m*.js` dagi `lessons` ga slaydlar bilan dars qo'shing, izohlarini `izoh.js` ga, savollarini `quiz.js` ga yozing:
 
 ```js
 { id: 'm1-l4', title: 'Yangi dars', img: 'coins', cards: [
-  big('cash', 'Sarlavha', 'Bitta qisqa gap.', { more: 'Batafsil ichidagi izoh' }),
+  big('cash', 'Sarlavha', 'Bitta qisqa gap.'),
   tiles('Uchta narsa', 'Bosib ko\'ring.', [['bank', 'Bank', 'izoh'], ['card', 'Karta', 'izoh']]),
   lab('luhn', 'Sinab ko\'ring', 'Raqamni o\'zgartiring.'),
 ] }
@@ -155,7 +158,7 @@ Slayd turlari `src/content/cards.js` da: `big`, `tiles`, `vs`, `path`, `parts`, 
 
 ### Yangi bekat qo'shish
 
-`src/guide/chapters.js` da binolar (`nodes`) va qadamlarni (`steps`) yozing, `CHAPTERS` ro'yxatiga qo'shing. Format fayl boshida izohlangan. Keyin `npm run check`: u gap uzunligini (110 belgigacha), balanslar manfiy bo'lmasligini, taqsimot yig'indisini va binolar orasidagi masofani tekshiradi.
+`src/guide/chapters.js` da binolar (`nodes`) va qadamlarni (`steps`) yozing, `CHAPTERS` ro'yxatiga qo'shing. Format fayl boshida izohlangan. Keyin `npm run check`: u har qadamda to'liq izoh borligini, so'roq belgisi faqat savolda ishlatilganini, balanslar manfiy bo'lmasligini, taqsimot yig'indisini va binolar orasidagi masofani tekshiradi.
 
 ## Litsenziya
 

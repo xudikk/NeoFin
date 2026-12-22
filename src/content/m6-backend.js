@@ -4,7 +4,7 @@ export default {
   id: 'm6', title: 'Backend dasturchi uchun',
   lessons: [
     { id: 'm6-l1', title: 'Pulni kodda saqlash', img: 'db', cards: [
-      code('0.1 + 0.2 nechchi?', 'Kompyuterda 0.3 chiqmaydi. Pul uchun bu xavfli.', `>>> 0.1 + 0.2
+      code("0.1 + 0.2 aniq 0.3 emas", 'Kompyuterda 0.3 chiqmaydi. Pul uchun bu xavfli.', `>>> 0.1 + 0.2
 0.30000000000000004
 
 >>> from decimal import Decimal
@@ -14,7 +14,7 @@ Decimal('0.3')
 # 150 750,00 so'm, tiyinda
 amount_tiyin = 15_075_000`, [[1, 2, "<b>float</b> o'nlik kasrni aniq saqlay olmaydi. Millionlab amalda tiyinlar yo'qoladi."], [4, 6, '<b>Decimal</b> aniq hisoblaydi.'], [8, 9, "Eng ishonchlisi: eng kichik birlikda butun son. So'm emas, tiyin."]]),
       tiles('Pul uchun 4 qoida', "Bularni boshidan qiling, keyin o'zgartirish qiyin.", [['coins', 'Butun son', '<code>BIGINT</code> (tiyin) yoki <code>NUMERIC(19,4)</code>.'], ['globe', 'Valyutasi yonida', "<code>amount</code> va <code>currency</code> doim birga: 100 so'm 100 dollar emas."], ['scales', 'Yaxlitlash qoidasi', 'Yarim tiyin qayerga ketishini oldindan belgilang.'], ['letter', 'JSONda matn', "JavaScript juda katta sonlarda adashadi. Summani string qilib bering."]], { dev: true }),
-      vs("Balansni o'zgartirmang, yozuv qo'shing", '«Bu pul qayerdan keldi?» degan savolga javob bo\'lsin.', ['no', 'UPDATE balance', ["Tarix yo'q", 'Xatoni topib bo\'lmaydi']], ['ledger', 'INSERT entries', ["Har o'zgarish yozilgan", "Balans = yozuvlar yig'indisi"]], { dev: true }),
+      vs("Balansni o'zgartirmang, yozuv qo'shing", "Shunda har bir so'm qayerdan kelganini ko'rsatish mumkin.", ['no', 'UPDATE balance', ["Tarix yo'q", 'Xatoni topib bo\'lmaydi']], ['ledger', 'INSERT entries', ["Har o'zgarish yozilgan", "Balans = yozuvlar yig'indisi"]], { dev: true }),
       code('Uchta jadval yetarli', 'Hisob, amal va uning yozuvlari.', `CREATE TABLE accounts (
   id       BIGSERIAL PRIMARY KEY,
   type     TEXT NOT NULL,
@@ -34,11 +34,11 @@ CREATE TABLE entries (
   account_id BIGINT REFERENCES accounts(id),
   amount     BIGINT NOT NULL
 );`, [[1, 6, "<b>Hisoblar.</b> balance tez o'qish uchun nusxa, asl manba entries."], [8, 12, "<b>Amal:</b> bitta o'tkazma yoki qaytarish. reference takrorlanmaydi."], [14, 19, "<b>Yozuvlar:</b> + yoki −. Bitta amalning yozuvlari yig'indisi doim 0. O'chirish va o'zgartirish yo'q."]]),
-      lab('ledger', "Muvozanat buzilsa nima bo'ladi?", '«Xatoli kod»ni bosing va raqamlarni solishtiring.'),
-      big('scales', 'Har kecha solishtirish', "Bizning yozuvlar bank va protsessing ro'yxatiga mosmi?", { dev: true, more: "Bu <b>reconciliation</b>. Skript uch narsani tekshiradi: har amal yig'indisi 0; balans yozuvlar yig'indisiga teng; tashqi reyestr bilan farq yo'q. Farq topilsa, darhol ogohlantiradi." }),
+      lab('ledger', "Muvozanat buzilganda", '«Xatoli kod»ni bosing va raqamlarni solishtiring.'),
+      big('scales', 'Har kecha solishtirish', "Bizning yozuvlar bank va protsessing ro'yxatiga mos bo'lsin.", { dev: true, more: "Bu <b>reconciliation</b>. Skript uch narsani tekshiradi: har amal yig'indisi 0; balans yozuvlar yig'indisiga teng; tashqi reyestr bilan farq yo'q. Farq topilsa, darhol ogohlantiradi." }),
     ] },
     { id: 'm6-l2', title: 'Pulni ikki marta yechmaslik', img: 'swap', cards: [
-      show('backend-retry', "Javob yo'lda yo'qoldi", "Ilova qayta yubordi. Pul ikki marta yechiladimi?"),
+      show('backend-retry', "Javob yo'lda yo'qoldi", "Ilova qayta yubordi, lekin pul bir marta yechiladi."),
       lab('idempotency', "Kalitsiz to'lab ko'ring", "Bir necha marta to'lang, keyin kalitni yoqib solishtiring."),
       path('Kalitni ilova yaratadi', "Qayta urinishda kalit o'sha. Yangi to'lovda yangi kalit.", 'msg', [['phone', 'Ilova', 'kalit: c1a7'], ['server', 'Server', "c1a7 ko'rilganmi?"], ['safe', 'Redis', 'javobi saqlangan']], { dev: true, more: "GET, PUT, DELETE o'zi idempotent. POST esa yo'q, shuning uchun unga <code>Idempotency-Key</code> kerak." }),
       code('Server tomoni', "Kalitni tekshir, ishni qil, javobni saqla.", `@app.post("/v1/transfers", status_code=201)
@@ -57,7 +57,7 @@ async def create_transfer(body: TransferIn, idem_key: str = Header(alias="Idempo
     return result`, [[3, 7, "Kalit avval ko'rilgan: ishni qilmaymiz, eski javobni qaytaramiz. So'rov boshqacha bo'lsa, xato."], [9, 10, "Kalitni band qilamiz: bir vaqtda ikkita so'rov kelsa, faqat bittasi o'tadi."], [12, 14, "Ishni bajaramiz va javobni kalit ostida saqlaymiz."]]),
     ] },
     { id: 'm6-l3', title: "Ikki so'rov bir vaqtda", img: 'clock', cards: [
-      lab('race', "100 000 dan ikki kishi 80 000 oladi", "Uchala usulni ishga tushiring: qaysi biri pulni saqlab qoladi?"),
+      lab('race', "100 000 dan ikki kishi 80 000 oladi", "Uchala usulni ishga tushirib, natijasini solishtiring."),
       vs('Qulflashning ikki yo\'li', "Kutdirish yoki qayta urinish.", ['lock', 'Oldindan qulflash', ['SELECT … FOR UPDATE', 'Boshqalar kutadi']], ['swap', 'Versiyani tekshirish', ['WHERE version = 7', "O'zgargan bo'lsa, qaytadan"]], { dev: true, more: "Birinchisi pessimistik, ikkinchisi optimistik qulf deyiladi." }),
       tiles('ACID: bazaning 4 va\'dasi', "Pul bilan ishlashda to'rttalasi ham kerak.", [['=A', 'Hammasi yoki hech narsa', "Pul bir hisobdan ayrilib, ikkinchisiga qo'shilmay qolmaydi."], ['=C', 'Qoidalar buzilmaydi', 'Masalan, balans manfiy bo\'lmaydi.'], ['=I', "Bir-biriga xalaqit bermaydi", "Yarim bajarilgan ish boshqalarga ko'rinmaydi."], ['=D', "Saqlandi, demak saqlandi", "Server o'chsa ham yo'qolmaydi."]], { dev: true }),
       code('Bazadagi ikki himoya', "Kod xato qilsa ham, baza to'xtatadi.", `ALTER TABLE accounts
