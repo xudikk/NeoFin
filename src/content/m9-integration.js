@@ -1,5 +1,6 @@
 // Payme: rasmiy hujjatdan (developer.help.paycom.uz, 2026-12). Click: docs.click.uz avtomatik o'qishni rad etdi, qidiruvdagi parchalar va ochiq PHP kutubxona bilan tekshirilgan.
 import { big, tiles, vs, path, parts, lab, code } from './cards.js';
+import { instant, uzqr, wallet } from './m9-fast.js';
 
 export default {
   id: 'm9', title: "O'tkazma va integratsiya",
@@ -35,6 +36,8 @@ INSERT INTO refunds (payment_id, amount, reference)
 VALUES (:id, :sum, :key);`, [[1, 2, "To'lovni qulflaymiz: ikki operator birga qaytarishi mumkin."], [4, 8, "100 000 dan 60 000 qaytgan bo'lsa, yana faqat 40 000 qaytadi. 0 qator o'zgarsa, rad etamiz."], [10, 11, "Har qaytarish alohida yozuv. reference takrorlanmas, shunda tugma ikki marta bosilsa ham bitta qaytarish bo'ladi."]]),
       path('Saga: orqaga qadamlar', "Uchinchi qadam yiqildi. Bajarilganlari teskari tartibda bekor qilinadi.", null, [['yes', '1. Pul band', 'bajarildi'], ['yes', '2. Chipta band', 'bajarildi'], ['no', '3. Sug\'urta', 'xato'], ['swap', 'Chipta bekor', '2 ni qaytarish'], ['swap', "Pul bo'shaydi", '1 ni qaytarish']], { dev: true, more: "Orqaga qadam <b>kompensatsiya</b> deyiladi. U ham yiqilishi mumkin, shuning uchun u takrorga chidamli bo'lsin va oxirigacha qayta urinilsin. Qaytarib bo'lmaydigan ishni, masalan SMS yuborishni, eng oxiriga qo'ying." }),
     ] },
+    instant,
+    uzqr,
     { id: 'm9-l3', title: 'ISO 8583: karta tili', img: 'pos', cards: [
       parts('Xabarning tuzilishi', "Terminal va banklar JSON emas, shunday ixcham xabar yuboradi.", [['0100', 'Xabar turi', 'MTI: bu xabar nima haqida ekanini aytadi.'], ['7020…8000', "Maydonlar ro'yxati", "Bitmap: qaysi maydonlar borligini ko'rsatadigan belgilar."], ['8600… 000000 …', 'Maydonlar', "Qiymatlar raqam tartibida ketma-ket keladi: karta, amal turi, summa va hokazo."]], { dev: true }),
       tiles("Xabar turi to'rt raqamda", "Uchinchi raqam 0 bo'lsa so'rov, 1 bo'lsa javob.", [['=01', '0100 → 0110', "Ruxsat so'rash va javobi. Pul band qilinadi."], ['=02', '0200 → 0210', "Moliyaviy amal: ruxsat va yechish birga. Masalan, bankomat."], ['=04', '0400 → 0410', "Bekor qilish (reversal). Javob kelmaganda yuboriladi."], ['=08', '0800 → 0810', "Aloqani tekshirish: «eshityapsanmi» degan xabar, pulga aloqasi yo'q."]], { dev: true }),
@@ -97,5 +100,6 @@ if not hmac.compare_digest(click_sign(p, SECRET), p["sign_string"]):
       tiles("Dasturchi uchun qoidalar", "Fiskal chek to'lovni to'xtatib qo'ymasin, lekin unutilmasin ham.", [['queue', 'Navbat orqali', "Fiskal tizim javob bermasa, to'lov bekor bo'lmaydi. Chekni navbatga qo'yib, qayta yuborasiz."], ['swap', 'Qaytarishda ikkinchi chek', "Birinchi chek o'chirilmaydi. Qaytarish uchun alohida chek chiqadi, ikkalasi ham saqlanadi."], ['scales', 'Har kuni solishtirish', "To'langan buyurtmalar soni va fiskal cheklar soni mos bo'lsin. Cheksiz qolgan to'lovni darhol toping."]], { dev: true }),
       big('warning', "Qoidani buxgalter bilan tekshiring", "Talablar va stavkalar o'zgarib turadi.", { more: "Kim, qachon va qanday chek berishi kerakligi faoliyat turiga bog'liq. Bu dars texnik tomonini tushuntiradi, soliq maslahati emas. Amaldagi talabni soliq.uz va lex.uz dan ko'ring." }),
     ] },
+    wallet,
   ],
 };

@@ -93,3 +93,45 @@ export function mountBitmap(host) {
   host.querySelectorAll('input').forEach((x) => { x.onchange = () => { on[x.checked ? 'add' : 'delete'](+x.value); upd(); }; });
   upd();
 }
+
+/** CRC-16/CCITT-FALSE: EMV QR kodining oxirgi maydoni (63) */
+export function crc16(text) {
+  let c = 0xffff;
+  for (const b of new TextEncoder().encode(text)) { c ^= b << 8; for (let i = 0; i < 8; i++) c = (c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1) & 0xffff; }
+  return c.toString(16).toUpperCase().padStart(4, '0');
+}
+const tlv = (id, v) => id + String(v.length).padStart(2, '0') + v;
+/** Xalqaro EMV tuzilishidagi namuna; do'kon identifikatori o'ylab topilgan */
+export function qrFields(name, som) {
+  const f = [['00', '01', 'Format'], ['01', som ? '12' : '11', som ? 'Dinamik kod' : 'Statik kod'], ['26', tlv('00', 'uz.misol') + tlv('01', '100200'), "Do'kon identifikatori"], ['52', '5812', "Do'kon turi (MCC)"], ['53', '860', "Valyuta: so'm"]];
+  if (som) f.push(['54', String(som), 'Summa']);
+  return [...f, ['58', 'UZ', 'Davlat'], ['59', name, "Do'kon nomi"], ['60', 'TASHKENT', 'Shahar']];
+}
+export const qrText = (fields) => { const s = `${fields.map(([id, v]) => tlv(id, v)).join('')}6304`; return s + crc16(s); };
+export const qrValid = (s) => crc16(s.slice(0, -4)) === s.slice(-4);
+
+export function mountQr(host) {
+  host.innerHTML = `
+    <div class="widget">
+      <div class="row">
+        <label class="row">Do'kon <input type="text" class="name" maxlength="25" value="CHOYXONA" style="width:150px"></label>
+        <label class="row">Summa, so'm <input type="number" class="sum" min="0" max="99999999" step="1" value="45000" style="width:150px"></label>
+        <button class="small danger b-break">1 ta raqamni buzish</button>
+      </div>
+      <div class="log fields" style="margin-top:12px;max-height:none"></div>
+      <div class="stat" style="margin-top:12px"><div class="l">QR ichidagi yozuv</div><code class="raw" style="overflow-wrap:anywhere"></code></div>
+      <p class="res" role="status"></p>
+    </div>`;
+  const $ = (s) => host.querySelector(s);
+  const verdict = (s) => { const ok = qrValid(s); $('.raw').textContent = s; $('.res').className = `res ${ok ? 'ok' : 'bad'}`; $('.res').textContent = ok ? "Nazorat kodi to'g'ri: yozuv buzilmagan." : `Nazorat kodi mos emas: ${s.slice(-4)} turibdi, ${crc16(s.slice(0, -4))} bo'lishi kerak. Ilova bu kodni rad etadi.`; };
+  let text = '';
+  const upd = () => {
+    const name = $('.name').value.toUpperCase().replace(/[^A-Z0-9 .-]/g, '').trim() || 'DOKON', som = Math.max(0, Math.min(99999999, Math.floor(+$('.sum').value) || 0));
+    const f = qrFields(name, som); text = qrText(f);
+    $('.fields').innerHTML = [...f, ['63', text.slice(-4), 'Nazorat kodi']].map(([id, v, t]) => `<div><b>${id}</b> · ${String(v.length).padStart(2, '0')} · ${v} <span class="muted">${t}</span></div>`).join('');
+    verdict(text);
+  };
+  $('.name').oninput = upd; $('.sum').oninput = upd;
+  $('.b-break').onclick = () => { const i = text.indexOf('5303860') + 6; verdict(`${text.slice(0, i)}1${text.slice(i + 1)}`); };
+  upd();
+}

@@ -167,6 +167,21 @@ export const QUIZ = {
     { q: "Fiskal tizim vaqtincha ishlamayapti. To'lov bilan nima qilamiz?", opts: ["Bekor qilamiz", "Qabul qilib, chekni navbatga qo'yamiz", "Cheksiz qoldiramiz", "Mijozdan kutishni so'raymiz"], a: 1, why: "Chek keyinroq qayta yuboriladi va har kuni cheksiz qolgan to'lovlar qidiriladi." },
     { q: "Tovar qaytarildi. Birinchi fiskal chek nima bo'ladi?", opts: ["O'chiriladi", "Summasi o'zgartiriladi", "Qoladi, qaytarish uchun alohida chek chiqadi", "Xaridorga qaytariladi"], a: 2, why: "Payme ham bekor qilish uchun alohida fiskal ma'lumot yuboradi, ikkalasi ham saqlanadi." },
   ],
+  'm9-l7': [
+    { q: "Tezkor to'lovlar tizimida telefon raqami nima vazifani bajaradi?", opts: ["Pulni saqlaydi", "Oluvchining hisobini topishga yordam beradi", "Parol o'rnini bosadi", "Komissiyani belgilaydi"], a: 1, why: "Raqam hisobga bog'langan. Pul telefonda emas, bankdagi hisobda." },
+    { q: "Yakshanba kechasi Ali mobil ilovadan tezkor o'tkazma yubordi. Nima bo'ladi?", opts: ["Dushanbani kutadi", "Darhol yetib boradi", "Rad etiladi", "Naqd qilib beriladi"], a: 1, why: "Mobil ilova orqali tizim haftasiga 7 kun, kechasi ham ishlaydi." },
+    { q: "Belgilangan vaqtda javob kelmadi. Bank nima qiladi?", opts: ["Pulni darhol qayta yuboradi", "Pulni band holda qoldirib, holatini so'raydi", "Rad etildi deb yozadi", "Mijoz hisobini yopadi"], a: 1, why: "Pul yetib borgan bo'lishi mumkin. Qayta yuborilsa, ikki marta ketadi." },
+  ],
+  'm9-l8': [
+    { q: "Xaridor «to'landi» deb telefon ekranini ko'rsatdi. Kassir nimaga ishonadi?", opts: ["Ekrandagi suratga", "O'z banki yoki kassasiga kelgan xabarga", "Xaridorning so'ziga", "QR kodning rangiga"], a: 1, why: "Ekranni soxtalashtirish oson. Pul tushganini do'konning o'z tizimi tasdiqlaydi." },
+    { q: "Dinamik QR kodning statikdan farqi nima?", opts: ["U rangli", "Bitta xarid uchun yasaladi va ichida summasi bor", "Faqat kechasi ishlaydi", "Uni faqat bitta bank o'qiydi"], a: 1, why: "Shuning uchun xaridor summani termaydi va to'lov aniq buyurtmaga bog'lanadi." },
+    { q: "QR oxiridagi nazorat kodi nimadan himoya qiladi?", opts: ["Firibgar yasagan koddan", "Yozuv tasodifan buzilishidan", "Pul yetmasligidan", "Ikki marta to'lashdan"], a: 1, why: "U imzo emas: firibgar ham to'g'ri nazorat kodli yozuv yasay oladi. Do'kon nomini tekshirish shart." },
+  ],
+  'm9-l9': [
+    { q: "Ali hamyonidan Vali hamyoniga 50 000 so'm o'tdi. Bankdagi haqiqiy pul nima bo'ladi?", opts: ["50 000 ga kamayadi", "50 000 ga oshadi", "O'zgarmaydi", "Ikki barobar bo'ladi"], a: 2, why: "Faqat kompaniya daftarida ikki yozuv o'zgaradi, jami qarz o'sha." },
+    { q: "Hamyonga pulni qachon yozish to'g'ri?", opts: ["Mijoz tugmani bosganda", "Pul haqiqatan tushgani tasdiqlanganda", "Ertasi kuni", "Karta raqami kiritilganda"], a: 1, why: "Aks holda karta rad etilsa ham, mijozda yo'q pul paydo bo'ladi." },
+    { q: "Hamyonlar jami 10 mln, bankda 9 mln. Bu nimani bildiradi?", opts: ["Hammasi joyida", "Mijozlar pulini to'liq qaytarib bo'lmaydi, darhol sababini topish kerak", "Kompaniya 1 mln foyda ko'rdi", "Komissiya kam"], a: 1, why: "Mijozlar oldidagi qarz haqiqiy puldan oshib ketgan, bu eng jiddiy xato." },
+  ],
   'm7-l1': [
     { q: "Annuitet kreditda to'lov tarkibi vaqt o'tishi bilan qanday o'zgaradi?", opts: ["O'zgarmaydi","Foiz ulushi kamayib, asosiy qarz ulushi oshadi","Foiz ulushi oshadi","To'lov kamayadi"], a: 1, why: "Oylik to'lov bir xil, lekin qarz kamaygani sari foiz qismi kichrayadi." },
     { q: "Depozit foizi 20%, inflyatsiya 9%. Real daromad taxminan?", opts: ["29%","20%","~10%","0%"], a: 2, why: "Real stavka ≈ (1,20 / 1,09) − 1 ≈ 10%." },

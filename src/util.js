@@ -14,6 +14,7 @@ export function fmtNum(n, frac = 0) {
 }
 
 export function fmtMoney(n, currency = 'so\'m') {
+  if (currency === '%') return fmtNum(n, 2) + '%';
   if (currency === '$' || currency === '€') return (n < 0 ? '−' : '') + currency + fmtNum(Math.abs(n), 2);
   return fmtNum(n) + ' ' + currency;
 }

@@ -35,7 +35,7 @@ Ranglar doim bir xil ma'noda: **ko'k konvert** — xabar, **oltin yozuvli pul da
 
 Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'at** sahifasida 50 ta atama bor: bosilsa, u uchragan qadam ochiladi.
 
-## Darslik: 42 dars, slaydlarda
+## Darslik: 45 dars, slaydlarda
 
 Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq **Izoh**. Savollar bittadan, boshqa rangda chiqadi.
 
@@ -48,10 +48,10 @@ Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq *
 | Xavfsizlik | PIN va shifrlash · Karta ma'lumotini himoyalash · Firibgarlik va antifrod · Mijozni tanish |
 | Backend dasturchi uchun | Pulni kodda saqlash · Hisoblar modeli · Balans va invariantlar · Pulni ikki marta yechmaslik · Ikki so'rov bir vaqtda · Arxitektura · Asinxron navbat · Pul oqimini testlash · MiniPay loyihasi |
 | Bank hisob-kitobi chuqurroq | Tiyinni yo'qotmaslik · Izolyatsiya darajalari · T-hisob va aylanma · Valyuta daftarda · Bank kuni va muntazam to'lov |
-| O'tkazma va integratsiya | Narx, limit, chek · Qaytarib olish va saga · ISO 8583 · Payme ulash · Click ulash · Fiskal chek |
+| O'tkazma va integratsiya | Narx, limit, chek · Qaytarib olish va saga · Tezkor to'lovlar (IPS) · UzQR · ISO 8583 · Payme ulash · Click ulash · Fiskal chek · Elektron hamyon |
 | Kredit va zamonaviy fintech | Kredit va omonat hisobi · Zamonaviy xizmatlar · Blokcheyn · Aksiyalar · Yakuniy imtihon |
 
-118 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
+127 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
 
 ## Yuklab olish
 
@@ -137,7 +137,7 @@ src/
   guide/models.js      3D modellar (hammasi kodda yasaladi)
   content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), izohlar: content/izoh.js, savollar: content/quiz.js
   content/Deck.js      dars ekrani: slayd turlari, savollar, natija
-  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, navbat, testlar, aylanma, bitmap, kalkulyatorlar)
+  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, navbat, testlar, aylanma, bitmap, QR, kalkulyatorlar)
   state.js             natijalar (localStorage)
   updater.js           ilovaning avtomatik yangilanishi
 scripts/check-content.mjs   kontent tekshiruvi (npm run check)

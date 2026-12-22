@@ -6,7 +6,7 @@ NeoFin endi o'yin emas, **ko'rsatib tushuntiradigan qo'llanma**: pul va xabar bi
 - **15 ta bekat** yangi 3D maketda: pul qayerdan kelishidan aksiyagacha va server ichigacha.
 - **Doim ochiq Izoh oynasi**: oddiy tildagi tushuntirish, yangi atama va dasturchilar uchun namuna.
 - **O'zi davom etadigan namoyish**, to'liq ekran va katta yozuv: dars va proyektor uchun.
-- **Yangi darslik**: 42 dars slaydlarda, 3D rasmlar, bosiladigan kartochkalar, bo'lib tushuntiriladigan kod va laboratoriyalar.
+- **Yangi darslik**: 45 dars slaydlarda, 3D rasmlar, bosiladigan kartochkalar, bo'lib tushuntiriladigan kod va laboratoriyalar.
 - **Lug'at**: 50 ta atama, har biri o'z qadamiga olib boradi.
 - "Firibgarni qanday tanish mumkin?" bekati.
 

@@ -38,8 +38,8 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 | Qism | Holat |
 |---|---|
 | Ko'rgazma: 15 bekat, 122 qadam, 50 atama (`src/guide/`) | ✅ 152 slayd avtomatik o'tkazildi: 1360×820, 1080×680 (oddiy va katta yozuv), 375×760 |
-| Darslik: 9 modul, 42 dars, 181 slayd + 118 savol, 15 laboratoriya (`src/content/`) | ✅ hamma slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
-| Doim ochiq Izoh oynasi: 107 qadam va 181 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
+| Darslik: 9 modul, 45 dars, 198 slayd + 127 savol, 16 laboratoriya (`src/content/`) | ✅ hamma slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
+| Doim ochiq Izoh oynasi: 107 qadam va 198 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
 | Jonli sayt https://neofin-uz.netlify.app | ✅ v0.4.0 kodi (`main` ga push qilinsa, o'zi yangilanadi) |
 | Ovoz | ⏳ ravon matn tayyor (`src/guide/ovoz.js`), namuna yozuvi kutilmoqda (5.1) |
 | Lug'at, sozlamalar, katta yozuv | ✅ |
@@ -56,6 +56,7 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 - **Darslik** (`src/content/`): `m*.js` — slaydlar (yordamchilar `cards.js` da), `quiz.js` — savollar, `Deck.js` — ekran. `izoh.js` — izohlar. Har slaydda bitta fikr. Eski uzun matn va jadvallar foydalanuvchi talabi bilan olib tashlandi (2026-12-22: "chalkash yozuvlardan iborat"), ularni qaytarmang.
 - **6-modul** (2026-12-22): to'rt yangi dars `m6-ledger.js` da (`m6-l6` hisoblar, `m6-l7` balans, `m6-l8` navbat, `m6-l9` testlash). Ekrandagi tartib `m6-backend.js` dagi ro'yxatdan olinadi, id raqamidan emas: progress id bilan saqlanadi, eski id larni o'zgartirmang. Mavzular fintechhubuz-courses.netlify.app rejasi bilan solishtirib tanlangan, matn o'zimizniki. Payme/Click ulash, fiskal chek, ISO 8583, recall, izolyatsiya, T-hisob ham qo'shildi (keyingi band).
 - **8- va 9-modul** (2026-12-22): `m8-bank.js` (yaxlitlash, izolyatsiya, T-hisob, valyuta, bank kuni) va `m9-integration.js` (quote/limit, recall/saga, ISO 8583, Payme, Click, fiskal chek). Ekranda 6- va 7-modul orasida turadi, yakuniy imtihon oxirida qoladi. ⚠️ Payme ma'lumoti rasmiy hujjatdan, Click niki bilvosita manbalardan tekshirilgan (docs.click.uz avtomatik o'qishni rad etadi): darsdan oldin rasmiy sahifa bilan solishtiring. Slaydlardagi SQL/Python haqiqiy bazada ishga tushirilmagan.
+- **IPS, UzQR, elektron hamyon** (2026-12-22): `m9-fast.js`. Qoidalar tez o'zgaradi (AV 3930, 3817, 3231; 0,65% taqsimoti matbuotdan, manbalar fayl boshida). QR laboratoriyasi xalqaro EMV tuzilishida, UzQR ning aniq formati tasdiqlanmagan. BHM limitlari ataylab raqamsiz yozilgan.
 - **Rasmlar** (`public/img/*.webp`): 3D modellardan olinadi. `node scripts/thumbs.mjs`, keyin dev sahifa konsolida `(await import('/src/guide/thumbs.js')).run()`.
 - **Progress**: `localStorage['neofin.progress.v1']` (Tauri WebView'da diskda saqlanadi).
 - **Rust** (`src-tauri/src/lib.rs`): faqat oyna + plaginlar (opener, updater, process). Biznes mantiq yo'q.
