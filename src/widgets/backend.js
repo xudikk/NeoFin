@@ -120,3 +120,140 @@ export function mountRace(host) {
     $('.b-run').disabled = false;
   };
 }
+
+/** Navbat: ikki worker 6 ta to'lovni bajaradi. Takror ish pulni ikki marta yechishini ko'rsatadi. */
+export function mountQueue(host) {
+  host.innerHTML = `
+    <div class="widget">
+      <div class="row">
+        <select class="mode" aria-label="Ish olish usuli">
+          <option value="naive">1) Oddiy SELECT … LIMIT 1</option>
+          <option value="skip">2) FOR UPDATE SKIP LOCKED</option>
+        </select>
+        <label class="row"><input type="checkbox" class="cb-crash"> A yiqilsin</label>
+        <label class="row"><input type="checkbox" class="cb-dedupe"> Takrorni tekshirish</label>
+        <button class="primary b-run">▶ Ishga tushirish</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="stat"><div class="l">Tugagan ishlar</div><div class="v done">0 / 6</div></div>
+        <div class="stat"><div class="l">Yechilishi kerak</div><div class="v">60 000</div></div>
+        <div class="stat"><div class="l">Aslida yechildi</div><div class="v paid">0</div></div>
+      </div>
+      <div class="col2" style="margin-top:12px">
+        <div><b>Worker A</b><div class="log la" style="min-height:150px"></div></div>
+        <div><b>Worker B</b><div class="log lb" style="min-height:150px"></div></div>
+      </div>
+      <div class="res" role="status"></div>
+    </div>`;
+  const $ = (s) => host.querySelector(s);
+  const controls = [...host.querySelectorAll('select, input, button')];
+  $('.b-run').onclick = async () => {
+    const skip = $('.mode').value === 'skip', crash = $('.cb-crash').checked, dedupe = $('.cb-dedupe').checked;
+    const jobs = Array.from({ length: 6 }, (_, i) => ({ id: i + 1, s: 'QUEUED' })), charged = new Set();
+    let paid = 0, alive = true;
+    const log = (w, t, cls = '') => { const d = document.createElement('div'); d.className = cls; d.textContent = t; $(w === 'A' ? '.la' : '.lb').append(d); };
+    const upd = () => { $('.done').textContent = `${jobs.filter((j) => j.s === 'DONE').length} / 6`; $('.paid').textContent = fmtNum(paid); $('.paid').className = `v paid ${paid > 60000 ? 'bad' : ''}`; };
+    const charge = (w, j) => {
+      if (dedupe && charged.has(j.id)) { log(w, `#${j.id}: avval yechilgan, o'tkazib yuborildi`, 'ok'); return; }
+      const again = charged.has(j.id);
+      charged.add(j.id); paid += 10000;
+      log(w, `#${j.id}: −10 000 so'm${again ? ' (ikkinchi marta!)' : ''}`, again ? 'bad' : '');
+    };
+    controls.forEach((x) => { x.disabled = true; });
+    $('.la').textContent = ''; $('.lb').textContent = ''; $('.res').textContent = ''; upd();
+    while (jobs.some((j) => j.s === 'QUEUED')) {
+      const free = jobs.filter((j) => j.s === 'QUEUED');
+      const take = [alive && ['A', free[0]], ['B', skip && alive ? free[1] : free[0]]].filter((x) => x && x[1]);
+      take.forEach(([w, j]) => { j.s = 'RUNNING'; log(w, `#${j.id} ishni oldi`); });
+      await sleep(550);
+      if (!host.isConnected) return;
+      for (const [w, j] of take) {
+        charge(w, j);
+        if (w === 'A' && crash && j.id >= 3) { alive = false; j.lost = true; log('A', "Yiqildi: «tugadi» deb yozishga ulgurmadi", 'bad'); } else { j.s = 'DONE'; j.lost = false; }
+      }
+      upd();
+      await sleep(450);
+      if (!host.isConnected) return;
+      // navbat tugagach, yiqilgan workerning muddati o'tgan ishi qayta ochiladi
+      const lost = jobs.find((j) => j.lost && j.s === 'RUNNING');
+      if (lost && !jobs.some((j) => j.s === 'QUEUED')) { lost.s = 'QUEUED'; lost.lost = false; log('B', `#${lost.id}: A ning muddati tugadi, ish yana ochiq`, 'warnc'); }
+      else jobs.forEach((j) => { if (j.s === 'DONE') j.lost = false; });
+    }
+    const extra = paid - 60000;
+    $('.res').innerHTML = extra ? `<p class="bad"><b>Ortiqcha ${fmtNum(extra)} so'm yechildi.</b> ${extra / 10000} ta ish ikki marta bajarildi.</p>` : "<p class=\"ok\"><b>To'g'ri: 60 000 so'm yechildi.</b> Har to'lov bir marta hisoblandi.</p>";
+    controls.forEach((x) => { x.disabled = false; });
+  };
+}
+
+// ---- testlar laboratoriyasi: kichik bank va haqiqatan ishlaydigan to'rtta test
+function miniBank(bug) {
+  const acc = { ali: 100, vali: 50, fee: 0 }, keys = new Set();
+  let n = 0;
+  return {
+    acc, total: () => acc.ali + acc.vali + acc.fee,
+    /** Generator: yield joyida boshqa so'rov aralashishi mumkin (faqat qulf unutilganda) */
+    * transfer(from, to, sum, key = `k${n++}`) {
+      if (bug !== 'key' && keys.has(key)) return 'takror';
+      keys.add(key);
+      const seen = acc[from];
+      if (bug !== 'neg' && seen < sum + 1) return 'rad';
+      if (bug === 'lock') yield;
+      acc[from] = (bug === 'lock' ? seen : acc[from]) - sum - 1;
+      acc[to] += sum;
+      if (bug !== 'fee') acc.fee += 1;
+      return 'ok';
+    },
+  };
+}
+const finish = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; };
+const TESTS = [
+  ["Oddiy: Ali Valiga 30 yubordi", (b) => { finish(b.transfer('ali', 'vali', 30)); return b.acc.ali === 69 && b.acc.vali === 80 ? '' : `Ali ${b.acc.ali}, Vali ${b.acc.vali}`; }],
+  ['Invariant: 300 ta tasodifiy amal', (b) => {
+    const t = b.total();
+    for (let i = 1; i <= 300; i++) {
+      const [f, to] = Math.random() < 0.5 ? ['ali', 'vali'] : ['vali', 'ali'];
+      finish(b.transfer(f, to, 1 + Math.floor(Math.random() * 80)));
+      if (b.total() !== t) return `${i}-amalda jami pul ${t} emas, ${b.total()} bo'ldi`;
+      if (b.acc.ali < 0 || b.acc.vali < 0) return `${i}-amalda balans manfiy: ${Math.min(b.acc.ali, b.acc.vali)}`;
+    }
+    return '';
+  }],
+  ["Parallel: birga ikki marta 80 so'raldi", (b) => {
+    const a = b.transfer('ali', 'vali', 80), c = b.transfer('ali', 'vali', 80);
+    const rs = [a.next(), c.next()].map((r, i) => (r.done ? r.value : finish([a, c][i])));
+    const ok = rs.filter((r) => r === 'ok').length;
+    return ok === 1 ? '' : `100 dan ${ok} ta 80 lik o'tkazma o'tdi`;
+  }],
+  ["Takror: bitta kalit ikki marta keldi", (b) => { finish(b.transfer('ali', 'vali', 30, 'c1a7')); finish(b.transfer('ali', 'vali', 30, 'c1a7')); return b.acc.ali === 69 ? '' : `Ali 69 emas, ${b.acc.ali} bo'lib qoldi`; }],
+];
+/** Tanlangan xatoda har bir test natijasi: '' — o'tdi, matn — nega yiqildi */
+export const runTests = (bug) => TESTS.map(([name, f]) => [name, f(miniBank(bug))]);
+
+export function mountMutants(host) {
+  host.innerHTML = `
+    <div class="widget">
+      <div class="row">
+        <select class="mode" aria-label="Kod turi">
+          <option value="">To'g'ri kod</option>
+          <option value="fee">Xato: komissiya hisobiga yozilmaydi</option>
+          <option value="neg">Xato: pul yetishi tekshirilmaydi</option>
+          <option value="lock">Xato: qulf unutilgan</option>
+          <option value="key">Xato: takroriy kalit tekshirilmaydi</option>
+        </select>
+        <button class="primary b-run">▶ Testlarni ishga tushirish</button>
+      </div>
+      <p>Boshida Alida 100, Valida 50 so'm bor. Har o'tkazma uchun 1 so'm komissiya.</p>
+      <div class="log out" style="min-height:190px"></div>
+      <div class="res" role="status"></div>
+    </div>`;
+  const $ = (s) => host.querySelector(s);
+  const clear = () => { $('.out').textContent = ''; $('.res').textContent = ''; };
+  $('.mode').onchange = clear;
+  $('.b-run').onclick = () => {
+    clear();
+    const bug = $('.mode').value, rs = runTests(bug);
+    rs.forEach(([name, why]) => { const d = document.createElement('div'); d.className = why ? 'bad' : 'ok'; d.textContent = `${why ? "✗ Yiqildi" : "✓ O'tdi"} · ${name}${why ? ` → ${why}` : ''}`; $('.out').append(d); });
+    const n = rs.filter((r) => r[1]).length;
+    $('.res').innerHTML = !bug ? "<p class=\"ok\"><b>Hamma test yashil.</b> Endi kodga xato qo'shib ko'ring.</p>" : `<p class="ok"><b>Xato topildi: ${n} ta test yiqildi.</b> Oddiy testning o'zi buni sezmagan bo'lardi.</p>`;
+  };
+}

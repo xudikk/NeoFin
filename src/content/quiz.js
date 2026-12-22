@@ -86,6 +86,16 @@ export const QUIZ = {
     { q: "Ledgerdagi har bir operatsiya (journal) uchun qaysi shart doim bajarilishi kerak?", opts: ["Yozuvlar soni 2 ta","Yozuvlar summalari yig'indisi 0","Summa musbat","Faqat bitta hisob"], a: 1, why: "Double-entry: debetlar va kreditlar bir-birini muvozanatlaydi." },
     { q: "Reconciliation nima?", opts: ["Kodni refaktor qilish","O'z yozuvlarimizni boshqa manbalar (bank, protsessing) va ichki invariantlar bilan solishtirish","Backup","Deploy"], a: 1, why: "Fintechda har kungi solishtirish — majburiy jarayon." },
   ],
+  'm6-l6': [
+    { q: "Hisobda 500 000 so'm bor, 150 000 band qilingan. 400 000 lik to'lov o'tadimi?", opts: ["Ha, qoldiq yetadi","Yo'q, mavjud pul 350 000","Ha, band qilingan pul hisobga olinmaydi","Faqat komissiyasiz"], a: 1, why: "To'lovda qoldiq emas, mavjud pul tekshiriladi: 500 000 − 150 000 = 350 000." },
+    { q: "Ali pulni yubordi, Valining banki hali tasdiqlamadi. Pul qaysi hisobda turadi?", opts: ["Hech qaysi hisobda","Komissiya hisobida","Tranzit hisobda","Kassada"], a: 2, why: "Yo'ldagi pul tranzit hisobda kutadi. Shunda jami pul doim to'g'ri chiqadi." },
+    { q: "Yopilgan hisobni bazada nima qilamiz?", opts: ["Qatorini o'chiramiz","Holatini «yopilgan» qilamiz, tarixi qoladi","Raqamini yangi mijozga beramiz","Balansini manfiy qilamiz"], a: 1, why: "Eski amallar shu hisobga bog'langan, shuning uchun qator o'chirilmaydi." },
+  ],
+  'm6-l7': [
+    { q: "balance ustuni 90 000, yozuvlar yig'indisi 100 000. Qaysi biriga ishonamiz?", opts: ["Ustunga","Yozuvlarga","O'rtachasiga","Kattasiga"], a: 1, why: "Yozuvlar asl manba, ustun esa tez o'qish uchun nusxa. Endi farqning sababini topish kerak." },
+    { q: "Snapshot nima uchun kerak?", opts: ["Yozuvlarni o'chirib, joy ochish uchun","Balansni butun tarixni qo'shmasdan, tez hisoblash uchun","Parollarni saqlash uchun","Valyutani almashtirish uchun"], a: 1, why: "Oxirgi snapshotga faqat undan keyingi yozuvlar qo'shiladi. Eski yozuvlar baribir saqlanadi." },
+    { q: "Tekshiruv 500 so'm farq topdi. Birinchi navbatda nima qilamiz?", opts: ["Balansni qo'lda to'g'rilaymiz","Eski yozuvni o'chiramiz","Farqni qaysi amal keltirib chiqarganini topamiz","Kichik summa, e'tibor bermaymiz"], a: 2, why: "Sabab topilmasa, xato takrorlanadi. Keyin tuzatuvchi yozuv qo'shiladi." },
+  ],
   'm6-l2': [
     { q: "Idempotency-Key ni kim yaratadi?", opts: ["Server","Mijoz (ilova), har bir yangi operatsiya uchun","Ma'lumotlar bazasi","Protsessing"], a: 1, why: "Mijoz kalitni yaratib, qayta urinishlarda aynan shu kalitni yuboradi." },
     { q: "Takroriy so'rov kelganda server nima qilishi kerak?", opts: ["Operatsiyani yana bajarish","Xato qaytarish","Birinchi natijani qayta qaytarish","So'rovni e'tiborsiz qoldirish"], a: 2, why: "Mijoz natijani bilishi kerak; operatsiya esa qayta bajarilmaydi." },
@@ -94,6 +104,16 @@ export const QUIZ = {
   'm6-l3': [
     { q: "Ikki parallel yechish so'rovidan himoyaning eng sodda va ishonchli usuli?", opts: ["Kodda if tekshiruvi","Atomar UPDATE … WHERE balance >= summa yoki qator qulfi","Sleep qo'shish","Frontendda tugmani o'chirish"], a: 1, why: "Himoya ma'lumotlar bazasi darajasida bo'lishi kerak." },
     { q: "Deadlock'ning oldini olish uchun?", opts: ["Qulflarni doim bir xil tartibda olish","Ko'proq server","Indekslarni o'chirish","Tranzaksiyasiz ishlash"], a: 0, why: "Bir xil tartib aylana kutishni (cycle) yo'q qiladi." },
+  ],
+  'm6-l8': [
+    { q: "Server 202 Accepted qaytardi. Bu nimani bildiradi?", opts: ["To'lov bajarildi","So'rov qabul qilindi, natija keyin ma'lum bo'ladi","To'lov rad etildi","So'rovni qayta yuborish kerak"], a: 1, why: "Ish navbatga yozildi. Natijani holat so'rovi yoki xabar orqali bilasiz." },
+    { q: "SKIP LOCKED nima qiladi?", opts: ["Qulflangan qatorni o'chiradi","Qulf ochilguncha kutadi","Boshqa worker qulflagan qatorni tashlab o'tadi","Jadvalni to'liq qulflaydi"], a: 2, why: "Shunda workerlar bir-birini kutmaydi va har biri boshqa ishni oladi." },
+    { q: "Worker pulni yechdi, lekin «tugadi» deb yozolmay yiqildi. Ikkinchi marta yechilishidan nima saqlaydi?", opts: ["Ko'proq worker","Operatsiya raqami avval bajarilganini tekshirish","Tezroq internet","Navbatni tozalash"], a: 1, why: "Navbat ishni qayta beradi. Bajaruvchi shu raqamli operatsiya borligini ko'rib, pulni qayta yechmaydi." },
+  ],
+  'm6-l9': [
+    { q: "Kodda qator qulfi unutilgan. Buni qaysi test topadi?", opts: ["Bitta o'tkazma testi","Bir vaqtda ko'p so'rov yuboradigan test","Tugma rangi testi","Takroriy kalit testi"], a: 1, why: "Qulf xatosi faqat so'rovlar to'qnashganda bilinadi." },
+    { q: "Invariant testi nimani tekshiradi?", opts: ["Faqat bitta aniq javobni","Har qanday amaldan keyin ham rost turadigan qoidani","Sahifa tezligini","Kod uzunligini"], a: 1, why: "Masalan: jami pul o'zgarmadi, mijoz balansi manfiy emas." },
+    { q: "Kodga ataylab xato qo'shdingiz, lekin hamma test yashil. Bu nimani bildiradi?", opts: ["Kod juda yaxshi","Testlar bu xatoni ushlay olmaydi","Xato zararsiz","Kompyuter sekin"], a: 1, why: "Demak, shu xatoni topadigan yangi test yozish kerak." },
   ],
   'm6-l4': [
     { q: "Protsessing 30 soniyada javob bermadi. Transfer holati?", opts: ["FAILED","SUCCESS","UNKNOWN — keyin status-so'rov bilan aniqlanadi","O'chirib yuborish"], a: 2, why: "Timeout — natija noma'lum degani. Pul yechilgan bo'lishi ham mumkin." },

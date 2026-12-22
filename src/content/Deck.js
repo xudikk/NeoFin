@@ -19,7 +19,7 @@ const PLASTIC = [
   ['cvv', 'CVV', "Faqat internet to'lovlari uchun. Hech kimga aytmang, hech kim uni saqlamasligi kerak."],
 ];
 
-const KW = /\b(SELECT|FROM|WHERE|UPDATE|INSERT|INTO|VALUES|CREATE|TABLE|ALTER|ADD|CONSTRAINT|CHECK|REFERENCES|PRIMARY|KEY|NOT|NULL|DEFAULT|UNIQUE|IN|ORDER|BY|FOR|async|await|def|return|if|raise|const|let|from|import|function|POST|GET)\b/g;
+const KW = /\b(SELECT|FROM|WHERE|UPDATE|INSERT|INTO|VALUES|CREATE|TABLE|ALTER|ADD|CONSTRAINT|CHECK|REFERENCES|PRIMARY|KEY|NOT|NULL|DEFAULT|UNIQUE|IN|ORDER|BY|FOR|SET|AND|OR|JOIN|LEFT|ON|GROUP|HAVING|LIMIT|SKIP|LOCKED|RETURNING|assert|async|await|def|return|if|raise|const|let|from|import|function|POST|GET)\b/g;
 const paint = (line) => esc(line).replace(/(^|\s)(#\s.*|\/\/\s.*)$/, '$1<span class="c">$2</span>').replace(KW, '<span class="k">$1</span>') || ' ';
 
 export class Deck {

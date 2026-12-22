@@ -38,8 +38,8 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 | Qism | Holat |
 |---|---|
 | Ko'rgazma: 15 bekat, 122 qadam, 50 atama (`src/guide/`) | ✅ 152 slayd avtomatik o'tkazildi: 1360×820, 1080×680 (oddiy va katta yozuv), 375×760 |
-| Darslik: 7 modul, 27 dars, 109 slayd + 80 savol, 10 laboratoriya (`src/content/`) | ✅ 216 slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
-| Doim ochiq Izoh oynasi: 107 qadam va 109 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
+| Darslik: 7 modul, 31 dars, 132 slayd + 92 savol, 12 laboratoriya (`src/content/`) | ✅ hamma slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
+| Doim ochiq Izoh oynasi: 107 qadam va 132 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
 | Jonli sayt https://neofin-uz.netlify.app | ✅ v0.4.0 kodi (`main` ga push qilinsa, o'zi yangilanadi) |
 | Ovoz | ⏳ ravon matn tayyor (`src/guide/ovoz.js`), namuna yozuvi kutilmoqda (5.1) |
 | Lug'at, sozlamalar, katta yozuv | ✅ |
@@ -54,6 +54,7 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 - **3D**: Three.js. Modellar kodda yasaladi (`guide/models.js`, `Kit` detallarni 3 ta mesh'ga birlashtiradi), tashqi asset yo'q → oflayn ishlaydi. Yozuvlar `CSS2DRenderer`; `Stage.placeTags()` ularni kadr ichida va bir-biridan alohida ushlaydi.
 - **Bekat formati** (`src/guide/chapters.js`): fayl boshidagi izohga qarang. Balanslar `d` da **o'zgarish** (delta) sifatida yoziladi, `balancesAt()` hisoblaydi.
 - **Darslik** (`src/content/`): `m*.js` — slaydlar (yordamchilar `cards.js` da), `quiz.js` — savollar, `Deck.js` — ekran. `izoh.js` — izohlar. Har slaydda bitta fikr. Eski uzun matn va jadvallar foydalanuvchi talabi bilan olib tashlandi (2026-12-22: "chalkash yozuvlardan iborat"), ularni qaytarmang.
+- **6-modul** (2026-12-22): to'rt yangi dars `m6-ledger.js` da (`m6-l6` hisoblar, `m6-l7` balans, `m6-l8` navbat, `m6-l9` testlash). Ekrandagi tartib `m6-backend.js` dagi ro'yxatdan olinadi, id raqamidan emas: progress id bilan saqlanadi, eski id larni o'zgartirmang. Mavzular fintechhubuz-courses.netlify.app rejasi bilan solishtirib tanlangan, matn o'zimizniki. U yerda bor, bizda hali yo'q: izolyatsiya darajalari, T-hisob, recall, ISO 8583, fiskal chek, Payme/Click integratsiyasi.
 - **Rasmlar** (`public/img/*.webp`): 3D modellardan olinadi. `node scripts/thumbs.mjs`, keyin dev sahifa konsolida `(await import('/src/guide/thumbs.js')).run()`.
 - **Progress**: `localStorage['neofin.progress.v1']` (Tauri WebView'da diskda saqlanadi).
 - **Rust** (`src-tauri/src/lib.rs`): faqat oyna + plaginlar (opener, updater, process). Biznes mantiq yo'q.

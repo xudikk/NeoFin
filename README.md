@@ -35,7 +35,7 @@ Ranglar doim bir xil ma'noda: **ko'k konvert** — xabar, **oltin yozuvli pul da
 
 Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'at** sahifasida 50 ta atama bor: bosilsa, u uchragan qadam ochiladi.
 
-## Darslik: 27 dars, slaydlarda
+## Darslik: 31 dars, slaydlarda
 
 Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq **Izoh**. Savollar bittadan, boshqa rangda chiqadi.
 
@@ -49,7 +49,7 @@ Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq *
 | Backend dasturchi uchun | Pulni kodda saqlash · Pulni ikki marta yechmaslik · Ikki so'rov bir vaqtda · Arxitektura · MiniPay loyihasi |
 | Kredit va zamonaviy fintech | Kredit va omonat hisobi · Zamonaviy xizmatlar · Blokcheyn · Aksiyalar · Yakuniy imtihon |
 
-80 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
+92 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
 
 ## Yuklab olish
 
@@ -102,7 +102,7 @@ Sayt bilan ilovaning yagona farqi: saytda avto-yangilanish o'rniga "📥 Ilovani
 - **F** — to'liq ekran, **← →** — qadamlar, **Space** — o'zi davom etadi, **R** — qadamni qayta ko'rsatish.
 - Har qadamdan oldin so'rang: "Endi pul qayerga boradi?"
 - Orqa qatorlar uchun: Sozlamalar → **Katta yozuv**. Kompyuter sekin bo'lsa: **Grafika sifati → Past**.
-- 6.5-darsda o'quvchilar uchun **"MiniPay"** amaliy loyihasi bor (ledger, idempotency, race condition, reconciliation).
+- 6.9-darsda o'quvchilar uchun **"MiniPay"** amaliy loyihasi bor (ledger, idempotency, race condition, reconciliation).
 
 ## Dasturchilar uchun
 
@@ -135,7 +135,7 @@ src/
   guide/models.js      3D modellar (hammasi kodda yasaladi)
   content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), izohlar: content/izoh.js, savollar: content/quiz.js
   content/Deck.js      dars ekrani: slayd turlari, savollar, natija
-  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, kalkulyatorlar)
+  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, navbat, testlar, kalkulyatorlar)
   state.js             natijalar (localStorage)
   updater.js           ilovaning avtomatik yangilanishi
 scripts/check-content.mjs   kontent tekshiruvi (npm run check)

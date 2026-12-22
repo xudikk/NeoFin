@@ -1,7 +1,7 @@
 // Vidjetlar ro'yxati: darslik bloklarida { type: 'widget', name: '...' } shu nomlar bilan chaqiriladi.
 import { mountLuhn } from './cards.js';
 import { mountLedger } from './ledger.js';
-import { mountIdempotency, mountRace } from './backend.js';
+import { mountIdempotency, mountRace, mountQueue, mountMutants } from './backend.js';
 import { mountLoan, mountDeposit, mountMultiplier, mountFx } from './finance.js';
 import { mountFraud, mountNetting } from './games.js';
 
@@ -10,6 +10,8 @@ export const WIDGETS = {
   ledger: mountLedger,
   idempotency: mountIdempotency,
   race: mountRace,
+  queue: mountQueue,
+  mutants: mountMutants,
   loan: mountLoan,
   deposit: mountDeposit,
   multiplier: mountMultiplier,

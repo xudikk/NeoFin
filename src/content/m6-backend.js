@@ -1,4 +1,5 @@
 import { big, tiles, vs, path, lab, show, code } from './cards.js';
+import { accounts, balance, queue, testing } from './m6-ledger.js';
 
 export default {
   id: 'm6', title: 'Backend dasturchi uchun',
@@ -37,6 +38,8 @@ CREATE TABLE entries (
       lab('ledger', "Muvozanat buzilganda", '«Xatoli kod»ni bosing va raqamlarni solishtiring.'),
       big('scales', 'Har kecha solishtirish', "Bizning yozuvlar bank va protsessing ro'yxatiga mos bo'lsin.", { dev: true, more: "Bu <b>reconciliation</b>. Skript uch narsani tekshiradi: har amal yig'indisi 0; balans yozuvlar yig'indisiga teng; tashqi reyestr bilan farq yo'q. Farq topilsa, darhol ogohlantiradi." }),
     ] },
+    accounts,
+    balance,
     { id: 'm6-l2', title: 'Pulni ikki marta yechmaslik', img: 'swap', cards: [
       show('backend-retry', "Javob yo'lda yo'qoldi", "Ilova qayta yubordi, lekin pul bir marta yechiladi."),
       lab('idempotency', "Kalitsiz to'lab ko'ring", "Bir necha marta to'lang, keyin kalitni yoqib solishtiring."),
@@ -74,6 +77,8 @@ SELECT * FROM accounts
       path("O'tkazmaning holatlari", "Orqaga qaytish yo'q: SUCCESS hech qachon PENDING bo'lmaydi.", null, [['=🆕', 'CREATED'], ['=⏳', 'PENDING'], ['=❓', 'UNKNOWN', "javob yo'q"], ['=✅', 'SUCCESS', 'yoki FAILED']], { dev: true, more: "SUCCESS dan keyin faqat <code>REVERSED</code> bo'lishi mumkin. Har bir o'zgarish <code>transfer_events</code> jadvaliga yoziladi." }),
       tiles('Oltita foydali usul', 'Har biri bitta muammoni yechadi.', [['letter', 'Outbox', "Bazaga yozildi, lekin xabar ketmay qoldi. Yechim: xabarni ham o'sha tranzaksiyada yozish."], ['swap', 'Saga', "Bir necha servisdan biri yiqildi. Yechim: oldingilarini teskari amal bilan qaytarish."], ['clock', "Holatni so'rash", "Javob kelmadi. Yechim: keyinroq natijani so'rab aniqlash."], ['no', 'Circuit breaker', "Tashqi tizim o'chib qoldi. Yechim: unga so'rov yuborishni vaqtincha to'xtatish."], ['shield', 'Rate limit', "Kodni taxmin qilib terishyapti. Yechim: urinishlar sonini cheklash."], ['doc', 'Audit log', "Kim, qachon, nimani o'zgartirdi? Hammasi yozib boriladi."]], { dev: true }),
     ] },
+    queue,
+    testing,
     { id: 'm6-l5', title: "O'z to'lov tizimingizni yozing", img: 'chart', cards: [
       code("Yaxshi to'lov so'rovi", 'Kalit, token va butun son.', `POST /v1/transfers
 Idempotency-Key: 4b1d8c1e-3c1f-4f7e-9b0a-2f0c6f7d9a11
