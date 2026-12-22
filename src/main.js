@@ -2,16 +2,15 @@
 import { MODULES, LESSONS, lessonById } from './content/index.js';
 import { CHAPTERS, PARTS, chapterById, glossary } from './guide/chapters.js';
 import { Player } from './guide/Player.js';
-import { renderBlock, disposeActive } from './lesson.js';
+import { Deck } from './content/Deck.js';
 import { store } from './state.js';
 import { icon } from './icons.js';
-import { esc, toast, modal, isTauri, RELEASES_URL } from './util.js';
+import { esc, modal, isTauri, RELEASES_URL } from './util.js';
 import { initUpdater } from './updater.js';
 
-const EXAM = 'm7-l4', PASS = 0.8;
 const LINE = ['#2f6fed', '#8a5cd6', '#f0785a', '#e0a21a', '#1f9d6b']; // har bir qismning yo'l rangi
 const $main = document.getElementById('main');
-let player = null, hero = null, seq = 0;
+let player = null, deck = null, hero = null, seq = 0;
 
 // ---------------------------------------------------------------- Bosh sahifa: yo'l xaritasi
 function renderHome() {
@@ -75,71 +74,25 @@ function renderChapter(id, slide) {
 function renderBook() {
   const s = store.get();
   const n = LESSONS.filter((l) => s.done[l.id]).length;
+  const next = LESSONS.find((l) => !s.done[l.id]);
   $main.innerHTML = `
-    <div class="page">
-      <h1>Darslik</h1>
-      <p class="lead">Ko'rgazmadan keyin chuqurroq o'rganish uchun: ${LESSONS.length} dars, laboratoriyalar va testlar. Tugatilgani: ${n}.</p>
+    <div class="page book">
+      <div class="book-h"><div><h1>Darslik</h1><p class="lead">Rasm, tajriba va savollar. Har dars 3–5 daqiqa.${n ? ` Tugatilgani: ${n}/${LESSONS.length}.` : ''}</p></div>
+        ${next ? `<a class="btn primary big" href="#/dars/${next.id}/0">${n ? 'Davom etish' : 'Birinchi dars'}: ${esc(next.title)}${icon('right')}</a>` : ''}</div>
       ${s.badges.includes('architect') ? `<p class="badge">${icon('check')} Yakuniy imtihondan o'tdingiz: Fintech arxitektori</p>` : ''}
-      ${MODULES.map((m, i) => `
-        <section class="mod"><div><h2>${i + 1}. ${esc(m.title)}</h2><p>${esc(m.desc)}</p></div>
-          <ul>${m.lessons.map((l) => { const d = s.done[l.id]; return `<li><a href="#/dars/${l.id}/0"><b>${esc(l.title.replace(/ \((3D|o'yin)\)$/, ''))}</b><span>${d ? `${icon('check')} ${Math.round(d.score * 100)}%` : `${l.minutes} daqiqa`}</span></a></li>`; }).join('')}</ul></section>`).join('')}
+      ${MODULES.map((m) => `
+        <section><h2>${esc(m.title)}</h2>
+          <ul class="shelf">${m.lessons.map((l) => { const d = s.done[l.id]; return `<li><a href="#/dars/${l.id}/0"><img src="/img/${l.img}.webp" alt="" width="384" height="384"><b>${esc(l.title)}</b>${d ? `<span>${icon('check')}${Math.round(d.score * 100)}%</span>` : ''}</a></li>`; }).join('')}</ul></section>`).join('')}
     </div>`;
 }
 
-function renderLesson(id, i) {
+function renderLesson(id, start) {
   const lesson = lessonById(id);
   if (!lesson) { location.hash = '#/darslik'; return; }
-  const { steps } = lesson;
-  i = Math.max(0, Math.min(steps.length - 1, i || 0));
   store.setLastLesson(id);
-  const d = store.get().done[id], isLast = i === steps.length - 1;
-  const nextLesson = LESSONS[LESSONS.findIndex((l) => l.id === id) + 1];
-  const nextHash = nextLesson ? `#/dars/${nextLesson.id}/0` : '#/darslik';
-  $main.innerHTML = `
-    <div class="page read">
-      <p class="crumb"><a href="#/darslik">Darslik</a> / ${esc(lesson.module.title)}</p>
-      <h1>${esc(lesson.title.replace(/ \(3D\)$/, ''))}</h1>
-      <nav class="tabs" aria-label="Dars bosqichlari">${steps.map((st, k) => `<a href="#/dars/${id}/${k}" ${k === i ? 'aria-current="page"' : ''}>${esc(st.title)}</a>`).join('')}</nav>
-      <div class="lesson-body"></div>
-      <div class="lesson-foot">
-        <a class="btn" ${i ? `href="#/dars/${id}/${i - 1}"` : 'aria-disabled="true"'}>${icon('left')}Oldingi</a>
-        <span id="quiz-status" aria-live="polite"></span>
-        ${isLast ? `<button class="primary" id="b-finish"></button>` : `<a class="btn primary" href="#/dars/${id}/${i + 1}">Keyingi${icon('right')}</a>`}
-      </div>
-    </div>`;
-  const quiz = { answers: {}, total: new Set() };
-  const body = $main.querySelector('.lesson-body');
-  steps[i].blocks.forEach((b) => body.append(renderBlock(b, quiz)));
-
-  const fin = document.getElementById('b-finish'), status = document.getElementById('quiz-status');
-  const total = quiz.total.size;
-  const upd = () => {
-    const a = Object.values(quiz.answers), ok = a.filter(Boolean).length;
-    status.textContent = !total ? '' : a.length ? `${a.length}/${total} javob, ${ok} tasi to'g'ri` : d ? `Eng yaxshi natija: ${Math.round(d.score * 100)}%` : `${total} ta savol`;
-    // tugatilgan darsni testsiz o'tkazib yuborish yoki qaytadan topshirish mumkin
-    if (fin) fin.textContent = d && !a.length ? (nextLesson ? 'Keyingi dars' : 'Darslikka qaytish') : 'Yakunlash';
-  };
-  body.addEventListener('quiz-answer', upd);
-  upd();
-  if (fin) fin.onclick = () => {
-    const a = Object.values(quiz.answers), ok = a.filter(Boolean).length;
-    if (d && !a.length) { location.hash = nextHash; return; }
-    if (a.length < total) { toast(`Avval hamma savolga javob bering (${a.length}/${total})`); return; }
-    const score = total ? ok / total : 1;
-    store.completeLesson(id, score);
-    if (id === EXAM) { examResult(score, ok, total); return; }
-    toast(total ? `Dars tugadi. To'g'ri javob: ${ok}/${total}` : 'Dars tugadi.');
-    location.hash = nextHash;
-  };
-}
-
-function examResult(score, ok, total) {
-  const pass = score >= PASS;
-  if (pass) store.addBadge('architect');
-  modal(`<h2>${pass ? "Tabriklaymiz, o'tdingiz!" : "Hozircha yetmadi"}</h2>
-    <p>${ok}/${total} to'g'ri, ya'ni ${Math.round(score * 100)}%. ${pass ? 'Siz endi Fintech arxitektorisiz. Nishon Darslik sahifasida turadi.' : `O'tish uchun ${PASS * 100}% kerak. Izohlarni o'qib, qaytadan urinib ko'ring.`}</p>
-    <div class="row end"><button data-x="again">Qayta topshirish</button><button class="primary" data-x="book">Darslikka qaytish</button></div>`,
-  (m, close) => m.querySelectorAll('button').forEach((b) => { b.onclick = () => { close(); if (b.dataset.x === 'again') route(); else location.hash = '#/darslik'; }; }));
+  document.title = `${lesson.title} · NeoFin`;
+  $main.innerHTML = '';
+  deck = new Deck($main, lesson, { start, next: LESSONS[LESSONS.indexOf(lesson) + 1], onSlide: (i) => history.replaceState(null, '', `#/dars/${id}/${i}`) });
 }
 
 // ---------------------------------------------------------------- Lug'at
@@ -186,13 +139,13 @@ const applyBig = () => document.documentElement.classList.toggle('big', store.ge
 // ---------------------------------------------------------------- Marshrutlash
 function route() {
   seq++;
-  disposeActive();
+  deck?.dispose(); deck = null;
   player?.dispose(); player = null;
   hero?.dispose(); hero = null;
   document.body.classList.remove('show');
   document.title = 'NeoFin';
   const [page = '', a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const pages = { bekat: () => renderChapter(a, +b || 0), darslik: renderBook, dars: () => renderLesson(a, +b), lesson: () => renderLesson(a, +b), lugat: renderGlossary };
+  const pages = { bekat: () => renderChapter(a, +b || 0), darslik: renderBook, dars: () => renderLesson(a, b), lesson: () => renderLesson(a, 0), lugat: renderGlossary };
   (pages[page] || renderHome)();
   const tab = { bekat: '', dars: 'darslik', lesson: 'darslik' }[page] ?? (pages[page] ? page : '');
   document.querySelectorAll('#top nav a').forEach((x) => { if (x.dataset.p === tab) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });

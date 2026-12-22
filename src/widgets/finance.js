@@ -13,7 +13,7 @@ export function mountLoan(host) {
       </div>
       <div class="col2" style="margin-top:14px">
         <div><b>Annuitet</b> — har oy bir xil to'lov<div class="o1"></div></div>
-        <div><b>Differensial</b> — asosiy qarz teng bo'linadi, to'lov kamayib boradi<div class="o2"></div></div>
+        <div><b>Differensial</b> — to'lov kamayib boradi<div class="o2"></div></div>
       </div>
       <div class="small muted" style="margin-top:6px">Grafik: ko'k — foizga ketadigan qism, yashil — asosiy qarzni yopadigan qism (har oy).</div>
     </div>`;
@@ -83,8 +83,8 @@ export function mountMultiplier(host) {
       <div class="widget-sub">Mijoz bankka 1 000 000 so'm qo'ydi. Bank majburiy zaxirani Markaziy bankda qoldirib, qolganini kredit qilib beradi. Kredit olgan odam pulni boshqa bankka qo'yadi... va zanjir davom etadi.</div>
       <div class="row">
         <label>Majburiy zaxira normasi <input type="range" class="rr" min="2" max="50" value="10" style="width:160px"> <b class="rv">10%</b></label>
-        <button class="small b-step">➕ Keyingi bank</button>
-        <button class="small b-all">⏩ Oxirigacha</button>
+        <button class="small b-step">Keyingi bank</button>
+        <button class="small b-all">Oxirigacha</button>
         <button class="small ghost b-reset">↺</button>
       </div>
       <div class="log chain" style="margin-top:12px;max-height:200px"></div>
@@ -98,8 +98,8 @@ export function mountMultiplier(host) {
     const totDep = rows.reduce((a, x) => a + x.dep, 0);
     $('.tot').innerHTML = `
       <div class="stat"><div class="l">Boshlang'ich naqd pul</div><div class="v">1 000 000</div></div>
-      <div class="stat"><div class="l">Tizimdagi jami depozitlar (pul massasi)</div><div class="v ok">${fmtNum(totDep)}</div></div>
-      <div class="stat"><div class="l">Nazariy chegara = 1 / norma</div><div class="v gold" style="color:var(--gold)">${fmtNum(1000000 / rr())} (×${(1 / rr()).toFixed(1)})</div></div>`;
+      <div class="stat"><div class="l">Jami omonatlar</div><div class="v ok">${fmtNum(totDep)}</div></div>
+      <div class="stat"><div class="l">Eng ko'pi</div><div class="v gold" style="color:var(--gold)">${fmtNum(1000000 / rr())} (×${(1 / rr()).toFixed(1)})</div></div>`;
   };
   const step = () => { const dep = rows.length ? rows[rows.length - 1].loan : 1000000; if (dep < 1) return; rows.push({ dep, res: dep * rr(), loan: dep * (1 - rr()) }); render(); };
   $('.b-step').onclick = step;
@@ -128,11 +128,10 @@ export function mountFx(host) {
     const buy = cb * (1 - sp / 2), sell = cb * (1 + sp / 2);
     $('.out').innerHTML = `
       <div class="row">
-        <div class="stat"><div class="l">Bank sotib oladi (siz dollar sotasiz)</div><div class="v">${fmtNum(buy)}</div></div>
-        <div class="stat"><div class="l">Bank sotadi (siz dollar olasiz)</div><div class="v">${fmtNum(sell)}</div></div>
-        <div class="stat"><div class="l">$${fmtNum(amt)} ni sotib, darhol qaytarib olsangiz yo'qotasiz</div><div class="v bad">${fmtNum(amt * (sell - buy))} so'm</div></div>
-      </div>
-      <p class="small muted" style="margin-top:8px">Backend uchun: valyuta summalarini <b>hech qachon float</b> bilan saqlamang. 0.1 + 0.2 = ${0.1 + 0.2} (!). Pul doim butun sonda eng kichik birlikda saqlanadi: so'm → tiyin, dollar → sent (<code>BIGINT</code> yoki <code>DECIMAL(19,4)</code>).</p>`;
+        <div class="stat"><div class="l">Bank sizdan oladi</div><div class="v">${fmtNum(buy)}</div></div>
+        <div class="stat"><div class="l">Bank sizga sotadi</div><div class="v">${fmtNum(sell)}</div></div>
+        <div class="stat"><div class="l">$${fmtNum(amt)} ni olib, qaytarib sotsangiz yo'qotasiz</div><div class="v bad">${fmtNum(amt * (sell - buy))} so'm</div></div>
+      </div>`;
   }
   host.querySelectorAll('input').forEach((i) => { i.oninput = calc; });
   calc();

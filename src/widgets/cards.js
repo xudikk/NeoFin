@@ -27,22 +27,18 @@ export function mountLuhn(host) {
   host.innerHTML = `
     <div class="widget">
       <div class="widget-title">💳 Karta raqami laboratoriyasi</div>
-      <div class="widget-sub">Istalgan karta raqamini kiriting (o'zingizning haqiqiy kartangizni emas — namunadan foydalaning). Raqamning har bir qismi nimani anglatishini va Luhn tekshiruvini ko'ring.</div>
+      <div class="widget-sub">Ko'k kataklardagi raqam ikkiga ko'paytirilgan (9 dan oshsa, 9 ayirilgan). Pastdagi kichik raqamlar yig'indisi 10 ga bo'linsa, karta raqami to'g'ri yozilgan. O'z kartangizni emas, namunani ishlating.</div>
       <div class="row">
         <input class="inp" maxlength="23" style="font-family:var(--mono);font-size:18px;width:300px;letter-spacing:2px" value="8600 4954 1234 5678">
-        <button class="small b-gen">🎲 Tasodifiy to'g'ri raqam</button>
+        <button class="small b-gen">Tasodifiy raqam</button>
         <button class="small b-gen2">Humo namunasi</button>
         <button class="small b-gen3">Visa namunasi</button>
       </div>
       <div class="digits"></div>
-      <div class="col2">
-        <div class="anat"></div>
-        <div class="res"></div>
-      </div>
+      <div class="res"></div>
     </div>`;
   const inp = host.querySelector('.inp');
   const digitsEl = host.querySelector('.digits');
-  const anat = host.querySelector('.anat');
   const res = host.querySelector('.res');
   const gen = (prefix) => {
     let s = prefix; while (s.length < 15) s += Math.floor(Math.random() * 10);
@@ -68,18 +64,12 @@ export function mountLuhn(host) {
     digitsEl.innerHTML = cells.map((c, i) => `${i && i % 4 === 0 ? '<div class="digit gap"></div>' : ''}<div class="digit ${c.dbl ? 'dbl' : ''}">${c.ch}<small>${c.val}</small></div>`).join('');
     const bin = BINS.find((b) => b.re.test(raw));
     const valid = raw.length >= 13 && luhnValid(raw);
-    anat.innerHTML = raw.length < 6 ? '<span class="muted">Kamida 6 raqam kiriting…</span>' : `
-      <table>
-        <tr><th>Qism</th><th>Qiymat</th><th>Ma'nosi</th></tr>
-        <tr><td>1-raqam (MII)</td><td><code>${raw[0]}</code></td><td>Soha: 4/5 — bank kartalari, 8/9 — milliy tizimlar va boshqalar</td></tr>
-        <tr><td>BIN / IIN (6–8)</td><td><code>${raw.slice(0, 8)}</code></td><td>Kartani chiqargan <b>bank</b> va to'lov tizimi. Protsessing aynan shunga qarab so'rovni yo'naltiradi.${bin ? `<br><b>${esc(bin.name)}</b> ${bin.note ? '· ' + esc(bin.note) : ''}` : ''}</td></tr>
-        <tr><td>Hisob qismi</td><td><code>${raw.slice(8, -1) || '—'}</code></td><td>Bank ichidagi karta tartib raqami</td></tr>
-        <tr><td>Oxirgi raqam</td><td><code>${raw.slice(-1)}</code></td><td>Nazorat raqami (Luhn)</td></tr>
-      </table>`;
-    res.innerHTML = raw.length < 13 ? '' : `
-      <div class="stat"><div class="l">Luhn yig'indisi (ko'k kataklar ikkilantirilgan, 9 dan oshsa −9)</div><div class="v">${sum} ${sum % 10 === 0 ? '→ 10 ga bo\'linadi' : '→ 10 ga bo\'linmaydi'}</div></div>
-      <div class="stat" style="margin-top:10px"><div class="l">Natija</div><div class="v ${valid ? 'ok' : 'bad'}">${valid ? '✅ Raqam formati to\'g\'ri' : '❌ Xato raqam (yozishda adashilgan)'}</div></div>
-      <p class="small muted" style="margin-top:10px">Luhn faqat <b>tasodifiy xatolarni</b> (bitta raqam noto'g'ri, ikki raqam o'rni almashgan) ushlaydi. U xavfsizlik vositasi emas: to'g'ri formatdagi raqamni istalgan odam yasashi mumkin. Shu sababli ilovalar so'rovni serverga yubormasdan oldin xatoni darhol ko'rsatadi.</p>`;
+    res.innerHTML = raw.length < 13 ? `<div class="stat"><div class="v">Yana ${13 - raw.length} ta raqam kiriting</div></div>` : `
+      <div class="row" style="justify-content:center">
+        <div class="stat"><div class="l">Pastki raqamlar yig'indisi</div><div class="v">${sum}</div></div>
+        <div class="stat"><div class="l">10 ga bo'linadimi?</div><div class="v ${valid ? 'ok' : 'bad'}">${valid ? "Ha, raqam to'g'ri" : "Yo'q, xato bor"}</div></div>
+        ${bin ? `<div class="stat"><div class="l">To'lov tizimi</div><div class="v">${esc(bin.name)}</div></div>` : ''}
+      </div>`;
   }
   render();
 }

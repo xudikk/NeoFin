@@ -1,0 +1,135 @@
+// Test savollari: dars id -> savollar. a — to'g'ri javob indeksi (ekranda javoblar aralashtiriladi).
+export const QUIZ = {
+  'm1-l1': [
+    { q: "Kartangizdagi 500 000 so'm aslida nima?", opts: ["Bank seyfidagi naqd pul","Bankning sizga bo'lgan qarzi (yozuv)","Markaziy bankdagi pul","Telefoningizdagi fayl"], a: 1, why: "Bank hisobidagi pul — bu bank ledgeridagi yozuv, ya'ni bankning sizga bo'lgan majburiyati." },
+    { q: "Fiat pul nima uchun qiymatga ega?", opts: ["Tilla bilan ta'minlangani uchun","Qog'ozi qimmat bo'lgani uchun","Davlat va jamiyat unga ishongani uchun","Raqamli bo'lgani uchun"], a: 2, why: "Zamonaviy pul ishonchga asoslangan; uni Markaziy bank chiqaradi va himoya qiladi." },
+    { q: "Naqdsiz o'tkazmada nima o'zgaradi?", opts: ["Banklar o'rtasida naqd pul tashiladi","Faqat hisoblardagi yozuvlar","Karta chipi ichidagi summa","Hech narsa"], a: 1, why: "O'tkazma — bir hisobda kamaytirish va boshqasida ko'paytirish yozuvi." },
+  ],
+  'm1-l2': [
+    { q: "Bankning asosiy daromad manbai odatda nima?", opts: ["Kassadagi naqd pul","Kredit va depozit foizlari farqi","Davlat subsidiyasi","Bankomatlar"], a: 1, why: "Foiz marjasi — klassik bankning asosiy daromadi." },
+    { q: "Bank kredit berganda nima bo'ladi?", opts: ["Boshqa mijozning hisobidan pul olinadi","Markaziy bankdan naqd olib kelinadi","Qarz oluvchi hisobida yangi pul yozuvi paydo bo'ladi","Hech narsa"], a: 2, why: "Kredit — yangi aktiv (qarz) va yangi majburiyat (mijoz hisobi) yaratadi. Pul massasi oshadi." },
+    { q: "Banklar bir-biriga haqiqiy pulni qayerda o'tkazadi?", opts: ["SWIFTda","Markaziy bankdagi korrespondent hisoblarda","Protsessing markazida","Mijoz kartalarida"], a: 1, why: "Banklararo hisob-kitob Markaziy bankdagi korrespondent hisoblar orqali bo'ladi." },
+  ],
+  'm1-l3': [
+    { q: "Ali → Vali 200 000 (bir bank ichida). Qaysi yozuv to'g'ri?", opts: ["Dt Kassa / Kt Vali","Dt Ali hisobi / Kt Vali hisobi","Faqat Kt Vali hisobi","Dt Vali / Kt Ali"], a: 1, why: "Ali hisobi (majburiyat) kamayadi — debet; Vali hisobi ko'payadi — kredit." },
+    { q: "Ledgerdagi asosiy tenglama qaysi?", opts: ["Daromad = Xarajat","Aktivlar = Majburiyatlar + Kapital","Debet > Kredit","Kassa = Depozitlar"], a: 1, why: "Bu buxgalteriya balansi tenglamasi; to'g'ri yozuvlar uni hech qachon buzmaydi." },
+    { q: "Ledger yozuvi xato bo'lsa, uni qanday tuzatish to'g'ri?", opts: ["Eski yozuvni o'chirish","Eski yozuvni tahrirlash","Teskari (storno) yozuv qo'shish","Bazani qayta tiklash"], a: 2, why: "Ledger \"faqat qo'shiladigan\" (append-only) bo'ladi: tarix o'chirilmaydi, tuzatish yangi teskari yozuv bilan qilinadi. Audit uchun bu juda muhim." },
+  ],
+  'm2-l1': [
+    { q: "Karta raqamining BIN qismi nimani bildiradi?", opts: ["Karta egasining ismini","Kartani chiqargan bank va to'lov tizimini","Balansni","PIN kodni"], a: 1, why: "BIN (Bank Identification Number) bo'yicha protsessing so'rovni qaysi bankka yo'naltirishni biladi." },
+    { q: "Qaysi ma'lumotni do'kon yoki ilova saqlashi qat'iyan man etiladi?", opts: ["Karta egasining ismi","Karta raqamining oxirgi 4 raqami","CVV kodi","Amal qilish muddati"], a: 2, why: "PCI DSS standarti CVV ni avtorizatsiyadan keyin saqlashni taqiqlaydi." },
+    { q: "Luhn tekshiruvi nimadan himoya qiladi?", opts: ["Firibgarlardan","Raqamni yozishdagi tasodifiy xatolardan","Karta o'g'irlanishidan","Viruslardan"], a: 1, why: "Luhn — xavfsizlik emas, faqat yozuv xatolarini aniqlash vositasi." },
+  ],
+  'm2-l2': [
+    { q: "Karta to'lovini tasdiqlash yoki rad etish qarorini kim qabul qiladi?", opts: ["Do'kon","Ekvayer","Emitent bank","To'lov ilovasi"], a: 2, why: "Faqat emitent mijoz hisobi va balansini biladi, shuning uchun qarorni u beradi." },
+    { q: "Ekvayer kimga xizmat ko'rsatadi?", opts: ["Karta egasiga","Do'kon (merchant)ga","Markaziy bankka","Protsessingga"], a: 1, why: "Ekvayer — do'konning banki: terminal beradi va to'lovlarni do'kon hisobiga tushiradi." },
+  ],
+  'm2-l3': [
+    { q: "Ali \"Bajarildi\" xabarini ko'rgan paytda Bank A dan Bank B ga haqiqiy pul o'tganmi?", opts: ["Ha, darhol","Yo'q, bu kliring va hisob-kitobda (keyinroq) bo'ladi","Ha, SWIFT orqali","Faqat komissiya o'tgan"], a: 1, why: "Foydalanuvchi faqat avtorizatsiya natijasini ko'radi. Banklararo pul kliring va settlementda ko'chadi." },
+    { q: "Protsessing so'rovni qaysi bankka yuborishni qanday biladi?", opts: ["Karta egasining ismidan","Karta raqamining BIN qismidan","Telefon raqamidan","Tasodifiy"], a: 1, why: "BIN jadvali bo'yicha marshrutlash (routing) qilinadi." },
+    { q: "Mablag' yetarli bo'lmaganda qaysi qadamda to'xtaydi?", opts: ["Bank B da","Markaziy bankda","Bank A (emitent) avtorizatsiyasida","Ilovada"], a: 2, why: "Balansni faqat emitent biladi; u 51 kodini qaytaradi va Bank B ga so'rov ketmaydi." },
+    { q: "Nima uchun ilova karta raqami o'rniga token saqlaydi?", opts: ["Tezroq ishlashi uchun","Agar ilova bazasi o'g'irlansa, haqiqiy karta raqamlari oshkor bo'lmasligi uchun","Chiroyli ko'rinishi uchun","Qonun shuni talab qilmaydi"], a: 1, why: "Token boshqa joyda ishlamaydi; haqiqiy PAN faqat himoyalangan \"token vault\"da saqlanadi." },
+  ],
+  'm2-l4': [
+    { q: "A banki B ga 100, B banki A ga 70 o'tkazdi. Netting natijasi?", opts: ["A → B 170","A → B 30","B → A 30","Hech narsa"], a: 1, why: "100 − 70 = 30. Faqat A dan B ga 30 ko'chiriladi." },
+    { q: "Hold (bloklangan summa) nima?", opts: ["Yechib olingan pul","Ishlatib bo'lmaydigan, lekin hali yakuniy yechilmagan summa","Bank komissiyasi","Kredit limiti"], a: 1, why: "Hold — avtorizatsiya natijasi; yakuniy yechim kliringda bo'ladi." },
+    { q: "Qaysi bosqichda banklar o'rtasida haqiqiy pul ko'chadi?", opts: ["Avtorizatsiya","Kliring","Hisob-kitob (settlement)","OTP tasdiqlash"], a: 2, why: "Settlement — Markaziy bankdagi hisoblar orqali haqiqiy pul harakati." },
+  ],
+  'm3-l1': [
+    { q: "Interchange to'lovi kimga tushadi?", opts: ["Do'konga","Ekvayerga","Emitent bankka","Xaridorga"], a: 2, why: "Interchange ekvayerdan emitentga to'lanadi." },
+    { q: "POS terminal so'rovni birinchi navbatda kimga yuboradi?", opts: ["Emitentga","Ekvayerga","Markaziy bankka","To'g'ridan-to'g'ri to'lov tizimiga"], a: 1, why: "Terminal ekvayer bankniki, xabar avval unga boradi." },
+    { q: "Chip kartaning magnit tasmadan asosiy afzalligi?", opts: ["Tezroq","Har bir to'lov uchun yangi kriptogramma yaratadi","Arzonroq","Ko'proq pul sig'adi"], a: 1, why: "Dinamik kriptogramma (ARQC) tufayli ma'lumotni nusxalab qayta ishlatib bo'lmaydi." },
+  ],
+  'm3-l2': [
+    { q: "3-D Secure tasdiqlash kodini kim tekshiradi?", opts: ["Internet-do'kon","PSP","Emitent bank (ACS)","Ekvayer"], a: 2, why: "Kod emitentning ACS serveriga yuboriladi; boshqalar uni ko'rmaydi." },
+    { q: "Do'kon buyurtmani qachon \"to'langan\" deb belgilashi kerak?", opts: ["Foydalanuvchi \"To'lash\"ni bosganda","Success sahifasi ochilganda","PSP dan imzolangan webhook kelib, imzo tekshirilganda","Karta raqami kiritilganda"], a: 2, why: "Faqat ishonchli server-to-server tasdiq haqiqiy hisoblanadi." },
+    { q: "Nima uchun do'kon karta formasini PSP sahifasida ko'rsatadi?", opts: ["Dizayn uchun","Do'kon karta ma'lumotlariga tegmasligi va PCI DSS yukidan qutulishi uchun","Tezroq bo'lishi uchun","Majburiy emas"], a: 1, why: "Karta ma'lumotlari bilan ishlash juda qattiq sertifikatlash talab qiladi." },
+    { q: "\"Liability shift\" nimani anglatadi?", opts: ["Komissiya oshishi","3DS dan o'tgan to'lovda firibgarlik bo'lsa, javobgarlik emitentga o'tishi","Pulni qaytarish","Valyuta konvertatsiyasi"], a: 1, why: "3DS orqali tasdiqlangan to'lov uchun do'kon himoyalangan bo'ladi." },
+  ],
+  'm3-l3': [
+    { q: "To'lov o'sha kuni, kliringdan oldin bekor qilinsa, bu nima deyiladi?", opts: ["Chargeback","Refund","Void (bekor qilish)","Settlement"], a: 2, why: "Kliringgacha avtorizatsiyani bekor qilish mumkin — pul umuman yechilmaydi." },
+    { q: "Chargeback'ni kim boshlaydi?", opts: ["Do'kon","Karta egasi o'z banki (emitent) orqali","Ekvayer","Markaziy bank"], a: 1, why: "Mijoz o'z bankiga nizo arizasi beradi; emitent pulni ekvayer/do'kondan qaytarishni talab qiladi." },
+    { q: "Refundni ledgerda qanday aks ettirish to'g'ri?", opts: ["Original yozuvni o'chirish","Original summani o'zgartirish","Yangi teskari yozuv qo'shish","Hech narsa yozmaslik"], a: 2, why: "Append-only ledger: tarix saqlanadi, tuzatish yangi yozuv bilan." },
+  ],
+  'm4-l1': [
+    { q: "RTGS ning kliring tizimidan asosiy farqi?", opts: ["Arzonroq","Har bir to'lovni darhol va alohida, to'liq summada hisoblaydi","Faqat kartalar uchun","Faqat xalqaro"], a: 1, why: "Gross = to'liq (netting'siz), Real-time = darhol." },
+    { q: "Hisob raqamidagi \"000\" qismi odatda nimani bildirishi mumkin?", opts: ["Bankni","Valyutani (so'm)","Mijoz yoshini","Filialni"], a: 1, why: "Hisob raqamida valyuta kodi bor: 000 — so'm, 840 — USD, 978 — EUR." },
+  ],
+  'm4-l2': [
+    { q: "SWIFT nima o'tkazadi?", opts: ["Pulni","Faqat xabarlarni (to'lov ko'rsatmalarini)","Naqd pulni samolyotda","Kriptovalyutani"], a: 1, why: "SWIFT — xabar tarmog'i. Pul korrespondent hisoblar orqali yozuv sifatida ko'chadi." },
+    { q: "O'zbek bankning Frankfurt bankidagi evro hisobi o'zbek bank uchun qanday ataladi?", opts: ["Vostro","Nostro","Loro","Escrow"], a: 1, why: "Nostro — \"bizning sizdagi hisobimiz\"." },
+    { q: "Nima uchun xalqaro o'tkazma ba'zan bir necha kun oladi?", opts: ["SWIFT sekin","Zanjirda bir necha bank, compliance tekshiruvlari va vaqt zonalari bor","Pul samolyotda tashiladi","Hech qachon kechikmaydi"], a: 1, why: "Har bir korrespondent AML/sanksiya tekshiruvi qiladi, ish vaqtlari farq qiladi." },
+  ],
+  'm4-l3': [
+    { q: "Bank valyuta ayirboshlashda asosan nimadan daromad oladi?", opts: ["Spred (sotish va sotib olish kursi farqi)","Soliqdan","Markaziy bankdan","Hech narsadan"], a: 0, why: "Spred — bankning valyuta operatsiyalaridan asosiy daromadi." },
+    { q: "Valyuta summasini kodda qanday saqlash to'g'ri?", opts: ["float","double","Eng kichik birlikda butun son (sent/tiyin) yoki DECIMAL","String"], a: 2, why: "Float yaxlitlash xatolariga olib keladi; pul uchun butun son yoki aniq DECIMAL ishlatiladi." },
+  ],
+  'm5-l1': [
+    { q: "HSM ning asosiy vazifasi?", opts: ["Tezroq hisoblash","Kriptografik kalitlarni xavfsiz saqlash va ular bilan ichkarida ishlash","Ma'lumotlar bazasi","Zaxira nusxa"], a: 1, why: "HSM kalitlarni tashqariga chiqarmasdan shifrlash/tekshirish amallarini bajaradi." },
+    { q: "Bank bazasida PIN qanday saqlanadi?", opts: ["Ochiq holda","Base64 da","Saqlanmaydi; undan hisoblangan tekshiruv qiymati (PVV/offset) saqlanadi","Excel faylda"], a: 2, why: "PIN ni tiklab bo'lmaydi; faqat HSM ichida tekshiriladi." },
+    { q: "Parollarni saqlash uchun to'g'ri usul?", opts: ["AES bilan shifrlash","MD5","bcrypt / argon2 bilan xeshlash","Ochiq matn"], a: 2, why: "Maxsus sekin xesh funksiyalari brute-force hujumini qiyinlashtiradi." },
+  ],
+  'm5-l2': [
+    { q: "Do'kon CVV kodini saqlashi mumkinmi?", opts: ["Ha, shifrlangan holda","Ha, 30 kunga","Yo'q, hech qachon","Faqat VIP mijozlar uchun"], a: 2, why: "PCI DSS CVV ni avtorizatsiyadan keyin saqlashni taqiqlaydi." },
+    { q: "Eng zaif ikkinchi omil qaysi?", opts: ["Apparat kalit","TOTP ilova","SMS kod","Biometriya"], a: 2, why: "SMS ni SIM-swap va ijtimoiy muhandislik orqali qo'lga kiritish mumkin." },
+  ],
+  'm5-l3': [
+    { q: "Bir daqiqada bir xil kartadan 5 ta $1 lik to'lov — bu nimaning belgisi?", opts: ["Sodiq mijoz","Card testing","Texnik xato","Chegirma"], a: 1, why: "Firibgarlar o'g'irlangan kartalar ishlashini kichik summalar bilan tekshiradi." },
+    { q: "Antifrod tizimining ikki xil xatosi qaysilar?", opts: ["Tez va sekin","Firibgarlikni o'tkazib yuborish va halol mijozni bloklash","Qimmat va arzon","Faqat bitta xato bor"], a: 1, why: "False negative (zarar) va false positive (mijoz noroziligi) o'rtasida muvozanat izlanadi." },
+  ],
+  'm5-l4': [
+    { q: "KYC nima?", opts: ["Kredit kalkulyatori","Mijozni identifikatsiya qilish jarayoni","Karta turi","Shifrlash algoritmi"], a: 1, why: "Know Your Customer — mijozni bilish va tasdiqlash." },
+    { q: "9 900 000 so'mdan 10 ta o'tkazma ketma-ket — bu nima bo'lishi mumkin?", opts: ["Oddiy holat","Structuring — limitdan qochishga urinish","Texnik xato","Keshbek"], a: 1, why: "Chegaradan biroz pastdagi takroriy summalar AML tizimlari uchun qizil bayroq." },
+  ],
+  'm6-l1': [
+    { q: "150 750,50 so'mni bazada saqlashning eng yaxshi usuli?", opts: ["FLOAT 150750.5","BIGINT 15075050 (tiyinda)","VARCHAR \"150 750,50\"","DOUBLE"], a: 1, why: "Butun son eng kichik birlikda — aniq va tez." },
+    { q: "Ledgerdagi har bir operatsiya (journal) uchun qaysi shart doim bajarilishi kerak?", opts: ["Yozuvlar soni 2 ta","Yozuvlar summalari yig'indisi 0","Summa musbat","Faqat bitta hisob"], a: 1, why: "Double-entry: debetlar va kreditlar bir-birini muvozanatlaydi." },
+    { q: "Reconciliation nima?", opts: ["Kodni refaktor qilish","O'z yozuvlarimizni boshqa manbalar (bank, protsessing) va ichki invariantlar bilan solishtirish","Backup","Deploy"], a: 1, why: "Fintechda har kungi solishtirish — majburiy jarayon." },
+  ],
+  'm6-l2': [
+    { q: "Idempotency-Key ni kim yaratadi?", opts: ["Server","Mijoz (ilova), har bir yangi operatsiya uchun","Ma'lumotlar bazasi","Protsessing"], a: 1, why: "Mijoz kalitni yaratib, qayta urinishlarda aynan shu kalitni yuboradi." },
+    { q: "Takroriy so'rov kelganda server nima qilishi kerak?", opts: ["Operatsiyani yana bajarish","Xato qaytarish","Birinchi natijani qayta qaytarish","So'rovni e'tiborsiz qoldirish"], a: 2, why: "Mijoz natijani bilishi kerak; operatsiya esa qayta bajarilmaydi." },
+    { q: "Qaysi HTTP metodlar tabiatan idempotent?", opts: ["POST","GET, PUT, DELETE","Faqat PATCH","Hech biri"], a: 1, why: "GET/PUT/DELETE spetsifikatsiya bo'yicha idempotent; POST emas — shuning uchun unga kalit kerak." },
+  ],
+  'm6-l3': [
+    { q: "Ikki parallel yechish so'rovidan himoyaning eng sodda va ishonchli usuli?", opts: ["Kodda if tekshiruvi","Atomar UPDATE … WHERE balance >= summa yoki qator qulfi","Sleep qo'shish","Frontendda tugmani o'chirish"], a: 1, why: "Himoya ma'lumotlar bazasi darajasida bo'lishi kerak." },
+    { q: "Deadlock'ning oldini olish uchun?", opts: ["Qulflarni doim bir xil tartibda olish","Ko'proq server","Indekslarni o'chirish","Tranzaksiyasiz ishlash"], a: 0, why: "Bir xil tartib aylana kutishni (cycle) yo'q qiladi." },
+  ],
+  'm6-l4': [
+    { q: "Protsessing 30 soniyada javob bermadi. Transfer holati?", opts: ["FAILED","SUCCESS","UNKNOWN — keyin status-so'rov bilan aniqlanadi","O'chirib yuborish"], a: 2, why: "Timeout — natija noma'lum degani. Pul yechilgan bo'lishi ham mumkin." },
+    { q: "Transactional Outbox nima uchun kerak?", opts: ["Tezlik uchun","DB yozuvi va hodisa nashri birga, atomar bo'lishi uchun","Logging uchun","Kesh uchun"], a: 1, why: "Hodisa DB tranzaksiyasining bir qismi sifatida yoziladi, keyin alohida jarayon uni navbatga chiqaradi." },
+  ],
+  'm7-l1': [
+    { q: "Annuitet kreditda to'lov tarkibi vaqt o'tishi bilan qanday o'zgaradi?", opts: ["O'zgarmaydi","Foiz ulushi kamayib, asosiy qarz ulushi oshadi","Foiz ulushi oshadi","To'lov kamayadi"], a: 1, why: "Oylik to'lov bir xil, lekin qarz kamaygani sari foiz qismi kichrayadi." },
+    { q: "Depozit foizi 20%, inflyatsiya 9%. Real daromad taxminan?", opts: ["29%","20%","~10%","0%"], a: 2, why: "Real stavka ≈ (1,20 / 1,09) − 1 ≈ 10%." },
+    { q: "Kreditlarni solishtirishda qaysi ko'rsatkich muhimroq?", opts: ["Nominal stavka","Samarali stavka (barcha xarajatlar bilan)","Bank logotipi","Oylik to'lov"], a: 1, why: "Yashirin komissiyalar nominal stavkada ko'rinmaydi." },
+  ],
+  'm7-l2': [
+    { q: "Elektron hamyondagi pul aslida qayerda turadi?", opts: ["Telefoningizda","Hamyon kompaniyasining bankdagi hisobida; ilovada esa uning ichki ledger yozuvi","Blokcheynda","Markaziy bankda"], a: 1, why: "Hamyon balansi — kompaniyaning sizga majburiyati; real pul bank hisobida saqlanadi." },
+    { q: "Open Banking qaysi texnologiyaga asoslanadi?", opts: ["FTP","OAuth 2.0 rozilik va standart API lar","Email","SWIFT"], a: 1, why: "Mijoz roziligi OAuth orqali, ma'lumot almashinuvi standart API orqali." },
+  ],
+  'm7-l3': [
+    { q: "Bank ledgeri va blokcheyn o'rtasidagi asosiy farq?", opts: ["Biri raqamli, biri yo'q","Kim daftarni yuritishi va unga qanday ishonilishi","Blokcheynda pul yo'q","Farqi yo'q"], a: 1, why: "Markazlashgan (bitta ishonchli tashkilot) va taqsimlangan (konsensus) model." },
+    { q: "CBDC nima?", opts: ["Kriptobirja","Markaziy bankning raqamli valyutasi","Karta turi","Bank kartasi standarti"], a: 1, why: "Central Bank Digital Currency." },
+  ],
+  'm7-l5': [
+    { q: "Aksiya sotib olgan investor nimaga ega bo'ladi?", opts: ["Kompaniyaga bergan qarzga","Kompaniyaning bir ulushiga","Bank depozitiga"], a: 1, why: "Aksiya — egalik; qarz — obligatsiya yoki kredit." },
+    { q: "Imtiyozli aksiyaning asosiy afzalligi?", opts: ["Ovoz berish huquqi","Belgilangan dividend va to'lovda birinchi navbat","Narxi doim o'sadi"], a: 1, why: "Imtiyozli aksiyador kamroq risk oladi, lekin odatda ovozi bo'lmaydi." },
+    { q: "Ikkilamchi bozorda aksiya sotilganda pul kimga tushadi?", opts: ["Kompaniyaga","Aksiyani sotgan investorga","Birjaga"], a: 1, why: "Kompaniya pulni faqat aksiya chiqarganda (IPO / qo'shimcha emissiya) oladi." },
+    { q: "Bugun aksiyaga egalik qayerda qayd etiladi?", opts: ["Qog'oz sertifikatda","Depozitariy reyestrida","Broker ilovasida"], a: 1, why: "Depozitariy — aksiyalar \"ledger\"i." },
+  ],
+  'm7-l4': [
+    { q: "Naqdsiz pul aslida nima?", opts: ["Bank seyfidagi pul","Bank ledgeridagi yozuv — bankning mijozga majburiyati","Markaziy bank qog'ozi","Kriptovalyuta"], a: 1, why: "Bankning sizga qarzi: daftaridagi yozuv." },
+    { q: "Ali (Bank A) → Vali (Bank B) karta o'tkazmasida \"ha/yo'q\" qarorini kim beradi?", opts: ["Protsessing","Bank A — emitent","Bank B","Ilova"], a: 1, why: "Debet qismida balansni Ali kartasini chiqargan bank tekshiradi." },
+    { q: "Avtorizatsiyadan keyin Ali hisobida nima bo'ladi?", opts: ["Pul Bank B ga ketdi","Summa bloklandi (hold)","Hech narsa","Hisob yopildi"], a: 1, why: "Pul hali ketmadi, faqat band qilindi. Yakuniy yechim kliringda bo'ladi." },
+    { q: "Banklararo haqiqiy pul qayerda ko'chadi?", opts: ["SWIFT da","Protsessingda","Markaziy bankdagi korrespondent hisoblarda","Mobil ilovada"], a: 2, why: "Har bir bankning Markaziy bankda hisobi bor, pul shu hisoblar orasida ko'chadi." },
+    { q: "Interchange kimga to'lanadi?", opts: ["Do'konga","Emitentga","Ekvayerga","Xaridorga"], a: 1, why: "Do'kon to'lagan haqdan kartani chiqargan bankka tegadigan ulush." },
+    { q: "Online do'kon buyurtmani qachon \"to'langan\" deb belgilaydi?", opts: ["Success sahifasi ochilganda","Imzolangan webhook tekshirilgandan keyin","Karta kiritilganda","Darhol"], a: 1, why: "Brauzerdagi sahifani soxtalashtirish oson, imzolangan xabarni esa yo'q." },
+    { q: "SWIFT nima tashiydi?", opts: ["Pul","Xabarlar","Kartalar","Kriptovalyuta"], a: 1, why: "Pul vositachi bankdagi hisoblarda ko'chadi." },
+    { q: "Nostro hisob — bu…", opts: ["Bankning chet el bankidagi o'z hisobi","Mijozning depoziti","Kredit turi","Soliq hisobi"], a: 0, why: "Nostro: «bizning sizdagi hisobimiz»." },
+    { q: "Qaysi ma'lumotni saqlash taqiqlanadi?", opts: ["Karta egasining ismi","Maskalangan PAN","CVV","Tranzaksiya summasi"], a: 2, why: "PCI DSS CVV ni to'lovdan keyin saqlashni taqiqlaydi." },
+    { q: "Pulni bazada qanday saqlash kerak?", opts: ["FLOAT","Eng kichik birlikda butun son yoki DECIMAL","String","JSON"], a: 1, why: "Float yaxlitlash xatosi beradi." },
+    { q: "Takroriy POST so'rovdan qanday himoyalanamiz?", opts: ["Idempotency-Key","CAPTCHA","HTTPS","CORS"], a: 0, why: "Bir xil kalitli so'rov qayta kelsa, amal ikkinchi marta bajarilmaydi." },
+    { q: "Protsessing timeout qaytardi. Transfer holati qanday bo'lishi kerak?", opts: ["FAILED","SUCCESS","UNKNOWN — status-so'rov / reconciliation bilan aniqlanadi","O'chiriladi"], a: 2, why: "Pul yechilgan ham, yechilmagan ham bo'lishi mumkin, avval aniqlash kerak." },
+  ],
+};

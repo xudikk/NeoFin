@@ -166,7 +166,7 @@ const kimlar = {
       more: "Alining puli shu bankda. Shuning uchun to'lovga ruxsatni faqat u bera oladi.",
       term: ['Emitent', "Kartani chiqargan va mijoz hisobini yuritadigan bank. To'lovni tasdiqlaydi yoki rad etadi."] }),
     look('ali', 'Karta raqamida nima yozilgan?', "Boshidagi 6–8 raqam qaysi bank kartasi ekanini aytadi.", {
-      more: "Masalan, 8600 bilan boshlansa Uzcard, 9860 bilan boshlansa Humo. Oxirgi raqam esa yozishdagi xatoni topish uchun: u <b>Luhn algoritmi</b> bilan hisoblanadi. <a href='#/dars/m2-l1/1'>Luhn laboratoriyasida o'zingiz sinab ko'ring</a>.",
+      more: "Masalan, 8600 bilan boshlansa Uzcard, 9860 bilan boshlansa Humo. Oxirgi raqam esa yozishdagi xatoni topish uchun: u <b>Luhn algoritmi</b> bilan hisoblanadi. <a href='#/dars/m2-l1/luhn'>Luhn laboratoriyasida o'zingiz sinab ko'ring</a>.",
       term: ['BIN', "Karta raqamining boshidagi 6–8 raqam. Unga qarab so'rov kerakli bankka yuboriladi."] }),
     move('acq', 'shop', 'msg', 'POS-terminal', "Ekvayer do'konga xizmat qiladi", "Terminalni beradi va do'kon pulini o'tkazadi.", {
       more: "Buning uchun do'kon har bir to'lovdan kichik foiz to'laydi.",

@@ -34,19 +34,21 @@ Ranglar doim bir xil ma'noda: **ko'k konvert** — xabar, **oltin yozuvli pul da
 
 Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'at** sahifasida 50 ta atama bor: bosilsa, u uchragan qadam ochiladi.
 
-## Darslik (7 modul, 27 dars)
+## Darslik: 27 dars, slaydlarda
 
-| # | Modul | Darslar | Interaktiv |
-|---|---|---|---|
-| 1 | 💰 Pul va bank asoslari | Pul nima · Bank qanday pul topadi · Ledger | 3D: bir bank ichida o'tkazma · ledger simulyatori · pul multiplikatori · valyuta spredi |
-| 2 | 💳 Kartalar va kartadan kartaga o'tkazma | Karta anatomiyasi · Ekotizim · **P2P (3D)** · Avtorizatsiya/kliring/settlement | 3D: P2P (muvaffaqiyatli + rad etilgan) · Luhn laboratoriyasi · netting o'yini |
-| 3 | 🛒 Do'kon va internet to'lovlari | POS 4 tomonlama model · Online + 3-D Secure · Refund/chargeback | 3D: POS · 3DS · webhook kod namunasi |
-| 4 | 🌍 Banklararo va xalqaro to'lovlar | RTGS va hisob raqamlar · SWIFT, nostro/vostro · Valyuta | 3D: SWIFT · valyuta kalkulyatori |
-| 5 | 🔐 Xavfsizlik va qonunchilik | Shifrlash, PIN, HSM · PCI DSS, token, 2FA · Antifrod · KYC/AML | 3D: bankomat + HSM · antifrod o'yini |
-| 6 | ⚙️ Backend dasturchi uchun fintech | Pul va ledger dizayni · Idempotency · Konkurentlik · Arxitektura · API + amaliy loyiha | 3D: backend ichki oqimi + takroriy so'rov · idempotency va race condition laboratoriyalari |
-| 7 | 🚀 Kredit, depozit, zamonaviy fintech | Kredit/depozit matematikasi · Open Banking, BNPL · Blokcheyn · **Aksiyalar va fond bozori** · Yakuniy imtihon | kredit va depozit kalkulyatorlari |
+Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba va bitta qisqa gap. Izohlar **Batafsil** ichida, savollar bittadan chiqadi.
 
-80 ta test savoli bor. Hamma dars ochiq, testni qayta topshirish mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
+| Bo'lim | Darslar |
+|---|---|
+| Pul va bank | Pul nima? · Bank qanday pul topadi? · Bankning daftari |
+| Karta va o'tkazmalar | Karta nimadan iborat? (Luhn) · To'lovda kim nima qiladi? · Kartadan kartaga · Banklar qanday hisoblashadi? |
+| Do'kon va internet to'lovlari | Do'konda to'lash · Internetda to'lash · Pulni qaytarish |
+| Banklararo va xalqaro to'lovlar | Kompaniyalar qanday to'laydi? · SWIFT · Valyuta |
+| Xavfsizlik | PIN va shifrlash · Karta ma'lumotini himoyalash · Firibgarlik va antifrod · Mijozni tanish |
+| Backend dasturchi uchun | Pulni kodda saqlash · Pulni ikki marta yechmaslik · Ikki so'rov bir vaqtda · Arxitektura · MiniPay loyihasi |
+| Kredit va zamonaviy fintech | Kredit va omonat hisobi · Zamonaviy xizmatlar · Blokcheyn · Aksiyalar · Yakuniy imtihon |
+
+80 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
 
 ## Yuklab olish
 
@@ -128,8 +130,8 @@ src/
   guide/Player.js      ko'rgazma ekrani: matn, tugmalar, Batafsil, savol, avtomatik namoyish
   guide/Stage.js       3D sahna: maket, kamera, yuklar harakati, yozuvlar
   guide/models.js      3D modellar (hammasi kodda yasaladi)
-  content/             darslik: 7 modul
-  lesson.js            dars bloklari
+  content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), savollar: content/quiz.js
+  content/Deck.js      dars ekrani: slayd turlari, savollar, natija
   widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, kalkulyatorlar)
   state.js             natijalar (localStorage)
   updater.js           ilovaning avtomatik yangilanishi
@@ -139,21 +141,17 @@ src-tauri/             ilova qobig'i (Rust)
 
 ### Yangi dars qo'shish
 
+`src/content/m*.js` dagi `lessons` ga slaydlar bilan dars qo'shing, savollarini `quiz.js` ga yozing:
+
 ```js
-// src/content/m2-cards.js → lessons massiviga:
-{
-  id: 'm2-l5', title: 'Yangi dars', icon: '🧾', minutes: 10,
-  steps: [
-    { title: 'Kirish', blocks: [
-      p('<h2>Sarlavha</h2><p>Matn…</p>'),
-      callout('tip', '<p>Maslahat</p>'),
-      scene('p2p'),                      // guide/chapters.js dagi bekat id si
-      widget('luhn'),                    // widgets/index.js dagi nom
-      quiz([{ q: 'Savol?', opts: ['A', 'B'], a: 1, why: 'Izoh' }]),
-    ] },
-  ],
-}
+{ id: 'm1-l4', title: 'Yangi dars', img: 'coins', cards: [
+  big('cash', 'Sarlavha', 'Bitta qisqa gap.', { more: 'Batafsil ichidagi izoh' }),
+  tiles('Uchta narsa', 'Bosib ko\'ring.', [['bank', 'Bank', 'izoh'], ['card', 'Karta', 'izoh']]),
+  lab('luhn', 'Sinab ko\'ring', 'Raqamni o\'zgartiring.'),
+] }
 ```
+
+Slayd turlari `src/content/cards.js` da: `big`, `tiles`, `vs`, `path`, `parts`, `share`, `code`, `lab`, `show`. Rasmlar `public/img` da, ular 3D modellardan `scripts/thumbs.mjs` bilan yasaladi.
 
 ### Yangi bekat qo'shish
 

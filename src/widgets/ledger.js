@@ -28,7 +28,7 @@ export function mountLedger(host) {
       <div class="row ops"></div>
       <div class="acct-grid accts" style="margin-top:14px"></div>
       <div class="col2" style="margin-top:14px">
-        <div><div class="small muted">Jurnal (har bir yozuv o'chirilmaydi, faqat qo'shiladi)</div><div class="log journal"></div></div>
+        <div><div class="small muted">Yozuvlar</div><div class="log journal"></div></div>
         <div class="check"></div>
       </div>
     </div>`;
@@ -70,8 +70,8 @@ export function mountLedger(host) {
       <div class="stat"><div class="l">Jami debet / jami kredit</div><div class="v ${dr === cr ? 'ok' : 'bad'}">${fmtNum(dr)} / ${fmtNum(cr)}</div></div>
       <div class="stat" style="margin-top:10px"><div class="l">Aktivlar = Majburiyatlar + Kapital</div><div class="v ${ok ? 'ok' : 'bad'}">${fmtNum(assets)} ${ok ? '=' : '≠'} ${fmtNum(liab + eq)}</div></div>
       <p class="small" style="margin-top:10px">${ok
-        ? (b.loans > 0 ? '💡 E\'tibor bering: kredit berilganda bank kassasidagi naqd o\'zgarmadi, lekin mijoz hisobida yangi pul paydo bo\'ldi. Banklar kredit berib <b>pul yaratadi</b>.' : '✅ Daftar muvozanatda.')
-        : '🚨 <b>Daftar buzildi!</b> 50 000 so\'m "yo\'qoldi": u hech qayerga yozilmadi. Real bankda bu kun oxirida <b>reconciliation</b> (solishtirish) xatosi bo\'lib chiqadi va tergov boshlanadi. Shuning uchun ledger kodi doim juft yozuv qiladi va bitta DB tranzaksiyasida bajariladi.'}</p>`;
+        ? (b.loans > 0 ? 'Kassadagi naqd o\'zgarmadi, lekin Ali hisobida yangi pul paydo bo\'ldi.' : 'Daftar muvozanatda.')
+        : '<b>Daftar buzildi!</b> 50 000 so\'m yo\'qoldi: ikkinchi yozuv qilinmadi.'}</p>`;
   }
   render();
 }

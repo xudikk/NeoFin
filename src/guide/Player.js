@@ -21,7 +21,7 @@ export function routeText(ch, s) {
 }
 
 export class Player {
-  /** @param {{embed?:boolean, variants?:string[], start?:number, onSlide?:Function}} opts */
+  /** @param {{start?:number, onSlide?:Function}} opts */
   constructor(host, chapterId, opts = {}) {
     this.host = host; this.opts = opts; this.i = opts.start || 0; this.auto = false; this.more = false;
     this.ch = chapterById(chapterId);
@@ -38,11 +38,9 @@ export class Player {
   get step() { return this.ch.steps[this.i - 1]; }
 
   build() {
-    const v = this.opts.variants || [];
     this.host.innerHTML = `
-      <section class="player ${this.opts.embed ? 'embed' : ''}" tabindex="-1">
+      <section class="player" tabindex="-1">
         <div class="pl-stage"><div class="pl-3d"></div><div class="pl-wait">Maket yig'ilmoqda…</div><div class="pl-over" hidden></div>
-          ${v.length > 1 ? `<div class="pl-variants">${v.map((id) => `<button data-v="${id}">${esc(chapterById(id).title)}</button>`).join('')}</div>` : ''}
           <aside class="pl-more" hidden aria-label="Batafsil"></aside>
         </div>
         <div class="pl-dots" role="group" aria-label="Qadamlar"></div>
@@ -71,7 +69,6 @@ export class Player {
     this.el.auto.onclick = () => this.toggleAuto();
     this.el.full.onclick = () => this.toggleFull();
     this.el.bMore.onclick = () => { this.more = !this.more; this.renderMore(); };
-    this.host.querySelectorAll('[data-v]').forEach((b) => { b.onclick = () => { this.setAuto(false); this.ch = chapterById(b.dataset.v); this.stage?.load(this.ch); this.renderDots(); this.go(0); }; });
     this.renderDots();
   }
 
@@ -88,7 +85,6 @@ export class Player {
       const { Stage } = await import('./Stage.js');
       if (this.dead) return;
       this.stage = new Stage(this.el.d3, { quality: store.get().settings.quality });
-      if (this.opts.embed) this.stage.controls.enableZoom = false; // sahifani aylantirishga xalaqit bermasin
       this.stage.load(this.ch);
       this.el.wait.hidden = true;
       if (import.meta.env.DEV) window.__stage = this.stage;
@@ -101,7 +97,6 @@ export class Player {
 
   next() {
     if (this.i < this.count - 1) this.go(this.i + 1);
-    else if (this.opts.embed) this.go(0);
     else { const c = CHAPTERS[CHAPTERS.indexOf(this.ch) + 1]; location.hash = c ? `#/bekat/${c.id}` : '#/'; }
   }
 
@@ -110,11 +105,10 @@ export class Player {
     clearTimeout(this.timer); clearTimeout(this.tick);
     this.el.over.hidden = true; this.el.over.innerHTML = '';
     this.el.dots.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('was', k < i); b.classList.toggle('now', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
-    this.host.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === this.ch.id)));
     this.el.prev.disabled = i === 0;
     this.el.again.disabled = !this.step || this.step.t === 'ask';
     const last = i === this.count - 1, c = CHAPTERS[CHAPTERS.indexOf(this.ch) + 1];
-    this.el.next.firstElementChild.textContent = i === 0 ? 'Boshlash' : !last ? 'Keyingi' : this.opts.embed ? 'Boshidan' : c ? 'Keyingi bekat' : "Yo'l xaritasi";
+    this.el.next.firstElementChild.textContent = i === 0 ? 'Boshlash' : !last ? 'Keyingi' : c ? 'Keyingi bekat' : "Yo'l xaritasi";
     if (i === 0) this.cover(); else if (last) this.end(); else this.showStep(this.step);
     this.renderMore();
     this.opts.onSlide?.(i);
@@ -174,7 +168,7 @@ export class Player {
   }
 
   end() {
-    this.el.text.innerHTML = `<div class="pl-kind"><b>Xulosa</b></div><h2>${esc(this.ch.title)}</h2>${this.opts.embed ? '' : `<p><a href="#/dars/${this.ch.lesson}/0">Shu mavzuni darslikda batafsil o'qish</a></p>`}`;
+    this.el.text.innerHTML = `<div class="pl-kind"><b>Xulosa</b></div><h2>${esc(this.ch.title)}</h2><p><a href="#/dars/${this.ch.lesson}/0">Shu mavzuni darslikda batafsil o'qish</a></p>`;
     this.stage?.overview();
     this.over(`<ol class="ov sum">${this.ch.sum.map((x, k) => `<li style="animation-delay:${0.2 + k * 0.4}s">${esc(x)}</li>`).join('')}</ol>`);
     store.see(this.ch.id);
@@ -224,7 +218,6 @@ export class Player {
 
   key(e) {
     if (document.querySelector('.modal-back') || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input, select, textarea')) return;
-    if (this.opts.embed && document.fullscreenElement !== this.el.root) return;
     const onButton = e.target.matches?.('button, a, summary');
     const act = { ArrowRight: () => this.el.next.click(), PageDown: () => this.el.next.click(), ArrowLeft: () => this.el.prev.click(), PageUp: () => this.el.prev.click(),
       f: () => this.toggleFull(), r: () => this.el.again.click(), b: () => this.el.bMore.click(), ' ': onButton ? null : () => this.toggleAuto() }[e.key.length === 1 ? e.key.toLowerCase() : e.key];

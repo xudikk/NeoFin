@@ -1,4 +1,4 @@
-// Kurs tarkibi: modullar shu tartibda ko'rsatiladi. Yangi modul qo'shish — fayl yaratib shu yerga import qiling.
+// Darslik tarkibi: modullar shu tartibda ko'rsatiladi. Slaydlar m*.js da, savollar quiz.js da.
 import m1 from './m1-money.js';
 import m2 from './m2-cards.js';
 import m3 from './m3-commerce.js';
@@ -6,9 +6,8 @@ import m4 from './m4-interbank.js';
 import m5 from './m5-security.js';
 import m6 from './m6-backend.js';
 import m7 from './m7-modern.js';
+import { QUIZ } from './quiz.js';
 
 export const MODULES = [m1, m2, m3, m4, m5, m6, m7];
-
-// Tekis ro'yxat: ketma-ketlik uchun
-export const LESSONS = MODULES.flatMap((m, mi) => m.lessons.map((l, li) => ({ ...l, module: m, mi, li })));
+export const LESSONS = MODULES.flatMap((m) => m.lessons.map((l) => ({ ...l, module: m, quiz: QUIZ[l.id] || [] })));
 export const lessonById = (id) => LESSONS.find((l) => l.id === id);

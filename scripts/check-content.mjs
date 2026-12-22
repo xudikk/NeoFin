@@ -1,5 +1,5 @@
 // Kontent tekshiruvi: `npm run check`. Bekat yoki dars o'zgartirgandan keyin ishga tushiring.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { MODULES, LESSONS } from '../src/content/index.js';
 import { CHAPTERS, PARTS, balancesAt, glossary } from '../src/guide/chapters.js';
 import { WIDGETS } from '../src/widgets/index.js';
@@ -48,24 +48,32 @@ for (const c of CHAPTERS) {
   if (!errors.length) c.steps.forEach((_, i) => { for (const [id, b] of Object.entries(balancesAt(c, i))) for (const [k, v] of Object.entries(b)) if (typeof v === 'number' && !(v >= 0)) err(`${c.id}, ${i + 1}-qadam: ${id} "${k}" = ${v}`); });
 }
 
-// ---- darslar
+// ---- darslar (slaydlar)
 uniq(LESSONS.map((l) => l.id), 'dars');
-for (const l of LESSONS) l.steps.forEach((st, i) => {
-  const w = `${l.id}, ${i + 1}-bosqich`;
-  st.blocks.forEach((b) => {
-    if (b.type === 'scene') [b.id, ...(b.variants || [])].forEach((id) => { if (!CHAPTERS.some((c) => c.id === id)) err(`${w}: bekat topilmadi "${id}"`); });
-    if (b.type === 'widget' && !WIDGETS[b.name]) err(`${w}: vidjet topilmadi "${b.name}"`);
-    if (b.type === 'quiz') { uniq(b.questions.map((q) => q.q), `savol (${w})`); b.questions.forEach((q) => { if (!q.opts[q.a]) err(`${w}: javob indeksi noto'g'ri: ${q.q}`); }); }
+const img = (x, w) => { if (x[0] !== '=' && !existsSync(new URL(`../public/img/${x}.webp`, import.meta.url))) err(`${w}: rasm yo'q "${x}"`); };
+for (const l of LESSONS) {
+  img(l.img, l.id);
+  l.cards.forEach((c, i) => {
+    const w = `${l.id}, ${i + 1}-slayd`;
+    if (!c.h || c.h.length > MAX_TITLE) err(`${w}: sarlavha yo'q yoki uzun (${c.h?.length}): ${c.h}`);
+    if (!c.say || c.say.length > MAX_SAY) err(`${w}: gap yo'q yoki uzun (${c.say?.length})`);
+    if (c.v === 'big') img(c.img, w);
+    if (c.v === 'tiles') { if (c.items.length > 6) err(`${w}: kartochka ko'p`); c.items.forEach((x) => { img(x[0], w); if (x[2].replace(/<[^>]+>/g, '').length > 210) err(`${w}: "${x[1]}" izohi uzun`); }); }
+    if (c.v === 'path') c.nodes.forEach((x) => img(x[0], w));
+    if (c.v === 'vs') [c.a, c.b].forEach((x) => { img(x[0], w); if (x[2].length > 3) err(`${w}: qator ko'p`); });
+    if (c.v === 'code') { const n = c.src.split('\n').length; c.notes.forEach(([a, b]) => { if (a < 1 || b > n || a > b) err(`${w}: kod izohi satri noto'g'ri ${a}–${b} (${n})`); }); }
+    if (c.v === 'lab' && !WIDGETS[c.name]) err(`${w}: vidjet topilmadi "${c.name}"`);
+    if (c.v === 'show') c.ids.forEach((id) => { if (!CHAPTERS.some((x) => x.id === id)) err(`${w}: bekat topilmadi "${id}"`); });
   });
-  // natija faqat oxirgi bosqichdagi testdan hisoblanadi
-  if (i < l.steps.length - 1 && st.blocks.some((b) => b.type === 'quiz')) err(`${w}: test oxirgi bosqichda bo'lishi kerak`);
-});
+  uniq(l.quiz.map((q) => q.q), `savol (${l.id})`);
+  l.quiz.forEach((q) => { if (!q.opts[q.a] || !q.why) err(`${l.id}: savol noto'g'ri: ${q.q}`); });
+}
 
 // ---- versiyalar bir xil bo'lsin (reliz uchun)
 const v = JSON.parse(read('package.json')).version;
 const others = { 'package-lock.json': JSON.parse(read('package-lock.json')).version, 'tauri.conf.json': JSON.parse(read('src-tauri/tauri.conf.json')).version, 'Cargo.toml': read('src-tauri/Cargo.toml').match(/^version = "(.+)"/m)[1] };
 for (const [f, x] of Object.entries(others)) if (x !== v) err(`Versiya: package.json ${v}, ${f} ${x}`);
 
-console.log(`Bekatlar: ${CHAPTERS.length}, qadamlar: ${CHAPTERS.reduce((a, c) => a + c.steps.length, 0)}, atamalar: ${glossary().length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}`);
+console.log(`Bekatlar: ${CHAPTERS.length}, qadamlar: ${CHAPTERS.reduce((a, c) => a + c.steps.length, 0)}, atamalar: ${glossary().length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}, slaydlar: ${LESSONS.reduce((a, l) => a + l.cards.length, 0)}, savollar: ${LESSONS.reduce((a, l) => a + l.quiz.length, 0)}`);
 if (errors.length) { console.error('XATOLAR:\n - ' + errors.join('\n - ')); process.exit(1); }
 console.log("Kontent to'g'ri");

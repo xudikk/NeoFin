@@ -30,7 +30,7 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 | Qism | Holat |
 |---|---|
 | Ko'rgazma: 15 bekat, 122 qadam, 50 atama (`src/guide/`) | ✅ 152 slayd avtomatik o'tkazildi: 1360×820, 1080×680 (oddiy va katta yozuv), 375×760 |
-| Darslik: 7 modul, 27 dars, 80 savol, 10 vidjet | ✅ 58 bosqich ochildi, xato yo'q; imtihonni qayta topshirish tuzatildi |
+| Darslik: 7 modul, 27 dars, 109 slayd + 80 savol, 10 laboratoriya (`src/content/`) | ✅ 216 slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
 | Lug'at, sozlamalar, katta yozuv | ✅ |
 | Yangilanish paneli (`#banner`, sahifa almashsa ham qoladi, xatoda "Qayta urinish") | ⚠️ kod yozilgan, haqiqiy yangilanishda sinalmagan |
 | Tauri ilova va Android APK (v0.4.0) | ⚠️ hali yig'ilmagan (Rust kodi o'zgarmagan, faqat versiya) |
@@ -42,7 +42,8 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 - **Frontend**: sof JS + Vite (`index.html`, `src/`). Freymvork yo'q — oddiy saqlash uchun.
 - **3D**: Three.js. Modellar kodda yasaladi (`guide/models.js`, `Kit` detallarni 3 ta mesh'ga birlashtiradi), tashqi asset yo'q → oflayn ishlaydi. Yozuvlar `CSS2DRenderer`; `Stage.placeTags()` ularni kadr ichida va bir-biridan alohida ushlaydi.
 - **Bekat formati** (`src/guide/chapters.js`): fayl boshidagi izohga qarang. Balanslar `d` da **o'zgarish** (delta) sifatida yoziladi, `balancesAt()` hisoblaydi.
-- **Kontent** (`src/content/m*.js`): blok yordamchilari `blocks.js` da (`p, callout, terms, analogy, flow, scene, widget, code, table, quiz`).
+- **Darslik** (`src/content/`): `m*.js` — slaydlar (yordamchilar `cards.js` da), `quiz.js` — savollar, `Deck.js` — ekran. Har slaydda bitta fikr, bitta gap. Eski uzun matn va jadvallar foydalanuvchi talabi bilan olib tashlandi (2026-12-22: "chalkash yozuvlardan iborat"), ularni qaytarmang.
+- **Rasmlar** (`public/img/*.webp`): 3D modellardan olinadi. `node scripts/thumbs.mjs`, keyin dev sahifa konsolida `(await import('/src/guide/thumbs.js')).run()`.
 - **Progress**: `localStorage['neofin.progress.v1']` (Tauri WebView'da diskda saqlanadi).
 - **Rust** (`src-tauri/src/lib.rs`): faqat oyna + plaginlar (opener, updater, process). Biznes mantiq yo'q.
   updater/process faqat desktop'da (`Cargo.toml` target-gate + `capabilities/desktop.json` → `platforms`). Android uchun `capabilities/default.json` faqat core + opener.
@@ -115,7 +116,7 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 - **Reliz CI saboqlari (v0.1.0):** (1) yangi draft API ro'yxatida darhol ko'rinmadi → `release_id` bo'sh, tauri-action "skipping all uploads" deb hech narsa yuklamadi, lekin job yashil bo'ldi. Tuzatildi: ID qayta urinish bilan olinadi, bo'sh bo'lsa build yiqiladi, publish barcha platforma fayllarini tekshiradi. (2) macOS runner ba'zan 15 daqiqa navbatda turib bekor qilinadi — `gh run rerun <id> --failed` yetarli (v0.2.0 da Apple Silicon job uchinchi urinishda ishladi).
 - `latest.json` dagi asosiy `windows-x86_64` yozuvi `.msi` ga ishora qiladi; NSIS (`-setup.exe`) o'rnatganlar `windows-x86_64-nsis` yozuvi orqali yangilanadi.
 
-- Kod blokidagi sintaksis ranglash juda oddiy (regex) — `lesson.js → highlight`.
+- Kod ranglash oddiy (regex): `content/Deck.js → paint`.
 - Uzbek hisob raqami tuzilishi (4.1-dars) soddalashtirilgan; real MFO/hisob formati bilan tekshirib chiqish foydali.
 - Real kompaniya nomlari (Uzcard, Humo, Visa, Payme, Click…) faqat matnda misol sifatida; 3D sahnalarda umumiy nomlar ishlatilgan. Logolar ishlatilmasin.
 

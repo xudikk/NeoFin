@@ -22,7 +22,7 @@ export function mountFraud(host) {
       <div class="widget-title">🕵️ O'yin: Antifrod tahlilchisi</div>
       <div class="widget-sub"><b>Mijoz profili:</b> Dilnoza, 29 yosh, Toshkent. Odatda kuniga 3–6 ta operatsiya, o'rtacha 50–250 ming so'm. Doim bitta telefondan foydalanadi. Chet elga chiqmagan.<br>Shubhali deb hisoblagan operatsiyalarni belgilang va "Tekshirish"ni bosing.</div>
       <div class="list"></div>
-      <div class="row" style="margin-top:10px"><button class="primary b-check">🔍 Tekshirish</button><button class="ghost small b-reset">↺ Qaytadan</button></div>
+      <div class="row" style="margin-top:10px"><button class="primary b-check">Tekshirish</button><button class="ghost small b-reset">↺ Qaytadan</button></div>
       <div class="res" style="margin-top:10px"></div>
     </div>`;
   const $ = (s) => host.querySelector(s);
@@ -47,7 +47,7 @@ export function mountFraud(host) {
         <div class="stat"><div class="l">O'tkazib yuborilgan (firibgar yutdi)</div><div class="v bad">${fn}</div></div>
         <div class="stat"><div class="l">Bekorga bloklangan (mijoz jahli chiqdi)</div><div class="v warnc">${fp}</div></div>
       </div>
-      <p class="small" style="margin-top:8px">Real antifrod tizimlari xuddi shu belgilarni avtomatik hisoblaydi: <b>qoidalar</b> (velocity, geo, summa limiti) + <b>ML-model</b> (odatiy xulq-atvordan og'ish). Ikki xil xato bor: firibgarlikni o'tkazib yuborish va halol mijozni bloklash. Ikkalasi ham bankka qimmatga tushadi.</p>`;
+      <p>Ikki xil xato bor: firibgarni o'tkazib yuborish va halol mijozni bloklash.</p>`;
   };
   $('.b-reset').onclick = () => { sel = new Set(); checked = false; $('.res').innerHTML = ''; render(); };
   render();
@@ -57,14 +57,14 @@ export function mountNetting(host) {
   host.innerHTML = `
     <div class="widget">
       <div class="widget-title">🧮 O'yin: Kliring markazi operatori</div>
-      <div class="widget-sub">Kun davomida 3 bank o'rtasida quyidagi o'tkazmalar bo'ldi. Har bir bankning <b>sof pozitsiyasini</b> hisoblang (olishi kerak bo'lsa +, berishi kerak bo'lsa −). Kun oxirida faqat shu sof summalar ko'chiriladi.</div>
+      <div class="widget-sub">Har bank uchun: olgan pulidan bergan pulini ayiring. Musbat chiqsa oladi, manfiy chiqsa beradi. Uchala javob yig'indisi doim 0 bo'ladi.</div>
       <div class="list"></div>
       <div class="row" style="margin-top:10px">
         <label>Bank A <input type="number" class="ia" style="width:120px"></label>
         <label>Bank B <input type="number" class="ib" style="width:120px"></label>
         <label>Bank C <input type="number" class="ic" style="width:120px"></label>
         <button class="primary b-check">Tekshirish</button>
-        <button class="ghost small b-new">🎲 Yangi kun</button>
+        <button class="ghost small b-new">Yangi misol</button>
       </div>
       <div class="res" style="margin-top:10px"></div>
     </div>`;
@@ -72,10 +72,10 @@ export function mountNetting(host) {
   let txns = [];
   const banks = ['A', 'B', 'C'];
   const gen = () => {
-    txns = Array.from({ length: 7 }, () => {
+    txns = Array.from({ length: 4 }, () => {
       const f = banks[Math.floor(Math.random() * 3)];
       let t = banks[Math.floor(Math.random() * 3)]; while (t === f) t = banks[Math.floor(Math.random() * 3)];
-      return { f, t, a: (Math.floor(Math.random() * 40) + 5) * 10000 };
+      return { f, t, a: (Math.floor(Math.random() * 9) + 1) * 100000 };
     });
     $('.list').innerHTML = `<table><tr><th>#</th><th>Kimdan</th><th>Kimga</th><th>Summa</th></tr>${txns.map((x, i) => `<tr><td>${i + 1}</td><td>Bank ${x.f}</td><td>Bank ${x.t}</td><td style="font-family:var(--mono)">${fmtNum(x.a)}</td></tr>`).join('')}</table>`;
     $('.res').innerHTML = ''; ['.ia', '.ib', '.ic'].forEach((s) => { $(s).value = ''; });
@@ -90,7 +90,7 @@ export function mountNetting(host) {
     const netMoved = Object.values(net).filter((v) => v > 0).reduce((s, v) => s + v, 0);
     $('.res').innerHTML = `
       <div class="stat"><div class="l">${ok ? '✅ To\'g\'ri!' : '❌ Hali emas. To\'g\'ri javob:'}</div><div class="v">${banks.map((b) => `${b}: ${net[b] > 0 ? '+' : ''}${fmtNum(net[b])}`).join(' · ')}</div></div>
-      <p class="small" style="margin-top:8px">Netting'siz banklar <b>${fmtNum(gross)}</b> ko'chirishi kerak edi, netting bilan esa atigi <b>${fmtNum(netMoved)}</b> (${Math.round((1 - netMoved / gross) * 100)}% tejash). Pozitsiyalar yig'indisi doim 0 ga teng — pul yo'qolmaydi, faqat qayta taqsimlanadi.</p>`;
+      <p class="small" style="margin-top:8px">Bittalab yuborilsa <b>${fmtNum(gross)}</b> ko'chardi, netting bilan <b>${fmtNum(netMoved)}</b>.</p>`;
     host.dispatchEvent(new CustomEvent('widget-success', { bubbles: true, detail: { ok } }));
   };
   gen();
