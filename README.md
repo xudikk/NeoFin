@@ -46,7 +46,9 @@ Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq *
 | Do'kon va internet to'lovlari | Do'konda to'lash · Internetda to'lash · Pulni qaytarish |
 | Banklararo va xalqaro to'lovlar | Kompaniyalar qanday to'laydi? · SWIFT · Valyuta |
 | Xavfsizlik | PIN va shifrlash · Karta ma'lumotini himoyalash · Firibgarlik va antifrod · Mijozni tanish |
-| Backend dasturchi uchun | Pulni kodda saqlash · Pulni ikki marta yechmaslik · Ikki so'rov bir vaqtda · Arxitektura · MiniPay loyihasi |
+| Backend dasturchi uchun | Pulni kodda saqlash · Hisoblar modeli · Balans va invariantlar · Pulni ikki marta yechmaslik · Ikki so'rov bir vaqtda · Arxitektura · Asinxron navbat · Pul oqimini testlash · MiniPay loyihasi |
+| Bank hisob-kitobi chuqurroq | Tiyinni yo'qotmaslik · Izolyatsiya darajalari · T-hisob va aylanma · Valyuta daftarda · Bank kuni va muntazam to'lov |
+| O'tkazma va integratsiya | Narx, limit, chek · Qaytarib olish va saga · ISO 8583 · Payme ulash · Click ulash · Fiskal chek |
 | Kredit va zamonaviy fintech | Kredit va omonat hisobi · Zamonaviy xizmatlar · Blokcheyn · Aksiyalar · Yakuniy imtihon |
 
 118 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
