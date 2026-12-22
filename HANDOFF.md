@@ -41,7 +41,7 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 | Darslik: 7 modul, 27 dars, 109 slayd + 80 savol, 10 laboratoriya (`src/content/`) | ✅ 216 slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
 | Doim ochiq Izoh oynasi: 107 qadam va 109 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
 | Jonli sayt https://neofin-uz.netlify.app | ✅ v0.4.0 kodi (`main` ga push qilinsa, o'zi yangilanadi) |
-| Ovoz | ⏳ boshlanmagan: matn tayyor, yozuv kutilmoqda (5.1) |
+| Ovoz | ⏳ ravon matn tayyor (`src/guide/ovoz.js`), namuna yozuvi kutilmoqda (5.1) |
 | Lug'at, sozlamalar, katta yozuv | ✅ |
 | Yangilanish paneli (`#banner`, sahifa almashsa ham qoladi, xatoda "Qayta urinish") | ⚠️ kod yozilgan, haqiqiy yangilanishda sinalmagan |
 | Tauri ilova va Android APK (v0.4.0) | ⚠️ hali yig'ilmagan (Rust kodi o'zgarmagan, faqat versiya) |
@@ -118,21 +118,21 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 5.1 Keyingi ish: ovoz
 
-**Kelishilgan:** sun'iy ovoz emas, foydalanuvchining **o'z ovozi**. Telegram ovozli xabari (`.ogg`) bo'ladi.
-**Matn:** `docs/ovoz-matni.md` (`node scripts/voice-script.mjs` yasaydi; gaplar tartibi: kirish → har qadam → 3 xulosa). 182 gap, 15 bekat. Matn o'zgarsa, skriptni qayta ishga tushiring.
-**Hozirgi holat:** foydalanuvchidan 5-bekat ("Kartadan kartaga", 15 gap) sinov yozuvi kutilmoqda. Hali kelmagan.
-
-Avval hal qilinadigan savol: ovoz faqat qisqa gapni o'qisinmi (hozirgi matn, taxminan 8 000 belgi) yoki Izohni ham (yana 26 000 belgi atrofida)? Matn tuzilganda Izohlar hali yozilmagan edi.
+**Kelishilgan (2026-12-22, avvalgi "sun'iy ovoz emas" qarori o'rniga):** bitta odamning bitta yozuvidan ovoz namunasi olinadi, hamma matn shu ovozda sun'iy o'qitiladi (ovoz klonlash). Ovoz egasi foydalanuvchining hamkasbi. U yozuv boshida roziligini aytadi; rozilik eshitilmaguncha klonlamang.
+**Matn tayyor:** `src/guide/ovoz.js`, 15 bekat, 152 bo'lak, taxminan 20 600 belgi. Har bekat: kirish, har qadamga bitta bo'lak (savolda faqat savol), xulosa. Ekrandagi qisqa `say` gaplari ovozga yaramadi: foydalanuvchi "ma'nolari bir-biriga mos kelmayapti" dedi. Raqamlar so'z bilan yozilgan. `npm run check` bo'laklar sonini tekshiradi.
+O'qish uchun nusxa: `docs/ovoz-matni.md` (`node scripts/voice-script.mjs`).
+**Hozirgi holat:** hamkasbning yozuvi kutilmoqda. Klonlash hali sinalmagan.
 
 Reja:
-1. Yozuvni jimlik bo'yicha bo'lish (`ffmpeg silencedetect`; ffmpeg shu kompyuterda bor). Bo'laklar soni gaplar soniga teng bo'lishi shart, aks holda to'xtab, foydalanuvchidan so'rash.
-2. Ovoz balandligini tenglashtirish va `.mp3`/`.m4a` ga o'tkazish (`.ogg` eski Safari/macOS da ochilmasligi mumkin). Joyi: `public/ovoz/<bekat>/<raqam>`.
-3. `guide/Player.js`: ovozni yoqish/o'chirish tugmasi, tanlov `store.settings` da. "O'zi yursin" rejimi (`wait()`) ovoz tugashini kutsin. Brauzer ovozni faqat foydalanuvchi bosgandan keyin chiqaradi.
-4. Fayl yo'q bo'lsa, ko'rgazma ovozsiz ishlayversin. `npm run check` ga ovoz fayllari soni tekshiruvini qo'shish.
-5. `tauri.conf.json` CSP: `media-src` yozilmagan, `default-src 'self'` ishlaydi; ilovada albatta sinab ko'rish.
-6. Natijani foydalanuvchi tinglab tasdiqlaydi. Ovoz ochiq sayt va GitHub'da hammaga eshitilishini u biladi.
+1. Yozuvdan toza namuna kesish. Nomzod modellar: `aisha-org/navoiy-tts`, `Tohirju/chatterbox-mtl-uzbek` (Hugging Face). Litsenziyasini tekshiring; shu kompyuterda GTX 1650, 4 GB, sig'masligi mumkin.
+2. 3-4 bo'lak sinov, foydalanuvchi tinglab tasdiqlaydi. SMS, PIN, SWIFT, API Gateway, Redis, Kafka talaffuzini alohida tekshirish.
+3. Hamma bo'lakni yasash, balandligini tenglashtirish, `.mp3`/`.m4a`: `public/ovoz/<bekat>/<raqam>`.
+4. `guide/Player.js`: ovozni yoqish/o'chirish tugmasi, tanlov `store.settings` da. "O'zi yursin" rejimi (`wait()`) ovoz tugashini kutsin. Brauzer ovozni faqat foydalanuvchi bosgandan keyin chiqaradi.
+5. Fayl yo'q bo'lsa, ko'rgazma ovozsiz ishlayversin. `npm run check` ga ovoz fayllari soni tekshiruvini qo'shish.
+6. `tauri.conf.json` CSP: `media-src` yozilmagan, `default-src 'self'` ishlaydi; ilovada albatta sinab ko'rish.
+7. Saytda ovoz sun'iy ekani va egasining roziligi bilan yaratilgani yozilsin.
 
-Xom yozuvlarni repoga qo'shmang, faqat tayyor bo'laklarni.
+Xom yozuvlarni va rozilik yozuvini repoga qo'shmang, faqat tayyor bo'laklarni.
 
 ## 6. Tekshirish usuli
 

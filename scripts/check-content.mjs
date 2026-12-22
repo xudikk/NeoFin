@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { MODULES, LESSONS } from '../src/content/index.js';
 import { CHAPTERS, PARTS, balancesAt, glossary } from '../src/guide/chapters.js';
+import { OVOZ } from '../src/guide/ovoz.js';
 import { WIDGETS } from '../src/widgets/index.js';
 
 const errors = [];
@@ -48,6 +49,20 @@ for (const c of CHAPTERS) {
   });
   ids.forEach((id) => { if (!used.has(id)) err(`${c.id}: "${id}" binosi hech qaysi qadamda qatnashmaydi`); });
   if (!errors.length) c.steps.forEach((_, i) => { for (const [id, b] of Object.entries(balancesAt(c, i))) for (const [k, v] of Object.entries(b)) if (typeof v === 'number' && !(v >= 0)) err(`${c.id}, ${i + 1}-qadam: ${id} "${k}" = ${v}`); });
+}
+
+// ---- ovoz matni: kirish + har qadam + xulosa
+uniq(Object.keys(OVOZ), 'ovoz');
+Object.keys(OVOZ).forEach((id) => { if (!CHAPTERS.some((c) => c.id === id)) err(`Ovoz: bekat topilmadi "${id}"`); });
+for (const c of CHAPTERS) {
+  const v = OVOZ[c.id] || [];
+  if (v.length !== c.steps.length + 2) err(`Ovoz, ${c.id}: ${v.length} bo'lak, kerak ${c.steps.length + 2}`);
+  v.forEach((t, i) => {
+    const w = `Ovoz, ${c.id}, ${i + 1}-bo'lak`;
+    if (/[\d$€%<>\u0400-\u04ff]/.test(t)) err(`${w}: raqam, belgi yoki kirill harfi bor: ${t}`);
+    if (t.length > 300) err(`${w}: uzun (${t.length})`);
+    if (c.steps[i - 1]?.t === 'ask' && !t.endsWith('?')) err(`${w}: savol bo'lishi kerak`);
+  });
 }
 
 // ---- darslar (slaydlar)

@@ -1,234 +1,201 @@
-# Ovoz yozish uchun matn
+# Ovoz matni
 
-- Har bekat uchun **bitta** ovozli xabar yozing (Telegram bo'laveradi). Fayl nomi yoki izohiga bekat raqamini yozing.
-- Boshida hech narsa demang, to'g'ridan-to'g'ri 1-gapdan boshlang. Raqamlarni o'qimang.
-- Har gapdan keyin **2 soniya jim turing**. Gap ichida uzoq to'xtamang: fayl shu jimlik bo'yicha bo'linadi.
-- Adashsangiz, 2 soniya jim turib, o'sha gapni boshidan ayting va qaysi gap ekanini menga yozing.
-- Tinch xona, telefon og'izdan bir qarich uzoqda, hamma bekatda bir xil joyda.
+Bu fayl `src/guide/ovoz.js` dan yasaladi, uni qo'lda o'zgartirmang.
+Har raqam ko'rgazmadagi bitta ekranga to'g'ri keladi: 1 kirish, oxirgisi xulosa, o'rtadagilar qadamlar.
 
 ## 1-bekat. Pul qayerdan keladi?
 
-1. Bitta so'mning Markaziy bankdan hamyoningizgacha va orqaga yo'li.
-2. Naqd so'mni faqat Markaziy bank chiqaradi.
-3. Markaziy bank naqdni odamlarga emas, banklarga beradi.
-4. Zavod pul tashimaydi. Bankka xabar yuboradi.
-5. Bank ikki yozuvni o'zgartirdi. Naqd pul joyidan qimirlamadi.
-6. Kartadagi yozuv kamaydi, hamyondagi naqd ko'paydi.
-7. Naqd pul qo'ldan qo'lga o'tdi. Bank qatnashmadi.
-8. Do'kon kunlik naqdni bankka topshiradi.
-9. Ortiqcha naqd yana Markaziy bankka qaytadi.
-10. Pul ko'payib, tovar ko'paymasa, narxlar oshadi.
-11. Ali oylik olganda bankdan naqd pul chiqdimi?
-12. Naqd pulni faqat Markaziy bank chiqaradi.
-13. Kartadagi pul bank daftaridagi yozuv.
-14. Naqd pul aylanadi: bank, odam, do'kon, yana bank.
+1. Cho'ntagingizdagi pul qayerdan kelgan? Keling, uning yo'lini boshidan oxirigacha kuzatamiz.
+2. Hammasi Markaziy bankdan boshlanadi. Naqd so'mni faqat shu bank chiqaradi, boshqa hech kimga bunga ruxsat yo'q.
+3. Lekin Markaziy bank pulni odamlarga tarqatmaydi. U naqdni oddiy banklarga beradi. Mana, bankka yuz million so'm yetib keldi.
+4. Endi oylik kuni keldi. Zavod ishchisi Aliga besh million so'm to'lashi kerak. Buning uchun u pul tashimaydi, bankka xabar yuboradi: Aliga besh million o'tkazing.
+5. Bank xabarni oldi va daftarida ikkita yozuvni o'zgartirdi: zavod hisobidan ayirdi, Alinikiga qo'shdi. Oylik kartaga tushdi, naqd pul esa joyidan qimirlamadi.
+6. Aliga ozroq naqd pul ham kerak. U bir million so'm yechdi. Kartasidagi yozuv kamaydi, hamyonidagi pul esa shuncha ko'paydi.
+7. Keyin Ali do'konga kirib, uch yuz ming so'mlik bozorlik qildi. Naqd pul qo'ldan qo'lga o'tdi, bank bu ishda qatnashmadi.
+8. Kechqurun do'kon kun bo'yi yig'ilgan naqdni bankka topshiradi. Shunday qilib, Ali yechgan pulning bir qismi yana bankka qaytdi.
+9. Bankda keragidan ortiq naqd yig'ilib qolsa, u ortig'ini Markaziy bankka qaytaradi. Pul boshlagan joyiga keldi, aylana yopildi.
+10. Unda nega Markaziy bank pulni xohlagancha chiqarmaydi? Chunki pul ko'payib, tovar ko'paymasa, narxlar oshib ketadi. Bu inflyatsiya deyiladi.
+11. Endi o'ylab ko'ring: Ali oylik olgan paytda bankdan naqd pul chiqdimi?
+12. Demak, naqd pulni faqat Markaziy bank chiqaradi. U bankdan odamga, odamdan do'konga, do'kondan yana bankka aylanib yuradi. Kartadagi pul esa bank daftaridagi yozuv.
 
 ## 2-bekat. Bank qanday pul topadi?
 
-1. Bank pulni arzon oladi va qimmatroq beradi. Farqi uniki.
-2. Bank Aliga yiliga 18% to'lashga va'da berdi.
-3. Bank pulning hammasini tarqata olmaydi.
-4. Unga yangi pech kerak, lekin puli yetmaydi.
-5. Bekzod qarzni qaytara olishini aniqlaydi.
-6. Bekzod yiliga 26% to'laydi.
-7. Bekzod qarzni 2 340 000 so'm foizi bilan qaytardi.
-8. Ali 1 800 000 so'm foiz ishlab oldi.
-9. Eng katta qismini bank emas, Ali oldi.
-10. Foydaning yarmi aksiyadorlarga, yarmi bankda qoldi.
-11. Bankning asosiy daromadi nima?
-12. Omonat bank uchun qarz, kredit esa aktiv.
-13. Bank foiz farqidan ishlaydi.
-14. Kredit qaytmasa, zararni omonatchi emas, bank ko'taradi.
+1. Bank pulimizni saqlaydi, ustiga foiz ham to'laydi. Unda o'zi qayerdan pul topadi? Buni bitta misolda ko'ramiz.
+2. Ali bankka o'n million so'm omonat qo'ydi. Bank uni bir yildan keyin o'n sakkiz foiz qo'shib qaytarishga va'da berdi.
+3. Bank bu pulning hammasini ishlata olmaydi. Bir qismini, bizning misolda bir million so'mni, Markaziy bankda zaxira qilib saqlashi shart.
+4. Shu payt nonvoy Bekzod bankka keldi. Unga yangi pech kerak, lekin puli yetmaydi. U to'qqiz million so'm kredit so'radi.
+5. Bank darrov rozi bo'lmaydi. Avval Bekzodning daromadi yetarlimi, eski qarzlarini vaqtida to'laganmi, garovi bormi, shularni tekshiradi.
+6. Hammasi joyida ekan, bank kreditni berdi. Bekzod uni bir yildan keyin yigirma olti foiz qo'shib qaytaradi. Ya'ni Alining puli endi Bekzodning pechida ishlayapti.
+7. Bir yil o'tdi. Bekzod ko'proq non sotdi va qarzini qaytardi. Ustiga ikki million uch yuz qirq ming so'm foiz ham to'ladi.
+8. Endi navbat Aliga. Bank zaxirani qaytarib oldi va Aliga pulini berdi: o'n million omonati va bir million sakkiz yuz ming so'm foizi.
+9. Bekzod to'lagan foiz kimga ketganiga qarang. Eng katta qismini Ali oldi. Qolganidan bank xarajatlari va soliq to'landi, bankning o'ziga esa bir yuz to'qson ikki ming so'm sof foyda qoldi.
+10. Bu foydaning yarmi bank egalariga, ya'ni aksiyadorlarga berildi. Yarmi esa bankning o'zida qoldi.
+11. Xo'sh, sizningcha, bankning asosiy daromadi nima?
+12. Demak, bank pulni arzonroq oladi va qimmatroq beradi. Oradagi farq uning daromadi. Lekin xavf ham uniki: Bekzod qarzni qaytarmasa ham, bank Aliga pulini to'lashi shart.
 
 ## 3-bekat. Bir bank ichida o'tkazma
 
-1. Ali Valiga pul yubordi. Pul bankdan chiqdimi?
-2. Telefondan pul emas, xabar ketadi.
-3. Hammasi joyida bo'lsa, davom etadi.
-4. Alidan ayrildi, Valiga qo'shildi. Birga.
-5. Hammasi bir soniyada tugadi, pul bankdan chiqmadi.
-6. O'tkazmadan keyin bankdagi jami pul qancha o'zgardi?
-7. Bir bank ichida pul ko'chmaydi, yozuvlar o'zgaradi.
-8. Har bir o'tkazma ikki yozuvdan iborat.
-9. Yozuvlar birga bajariladi yoki hech biri bajarilmaydi.
+1. Ali va Vali bitta bankning mijozi. Ali Valiga pul yubormoqchi. Qarang, bu pul bankdan chiqarmikan?
+2. Ali ilovada ikki yuz ming so'm yozib, tugmani bosdi. Telefondan pul ketmadi. Bankka faqat xabar ketdi: Valiga ikki yuz ming o'tkazing.
+3. Bank xabarni olib, avval tekshiradi. Buni haqiqatan Ali yubordimi? Puli yetadimi? Kunlik limitdan oshib ketmadimi?
+4. Hammasi to'g'ri bo'lsa, bank daftariga ikkita yozuv qiladi: Alidan ikki yuz ming ayiradi, Valiga ikki yuz ming qo'shadi. Ikkalasi doim birga yoziladi, shuning uchun pul yo'lda yo'qolib qolmaydi.
+5. Keyin ikkalasiga ham xabar boradi. Ali o'tkazma bajarilganini, Vali esa pul tushganini ko'radi. Hammasi bir soniyada tugadi.
+6. Endi ayting-chi, shu o'tkazmadan keyin bankdagi jami pul qancha o'zgardi?
+7. Demak, bitta bank ichida pul hech qayerga ko'chmaydi. Daftardagi ikki yozuv o'zgaradi, xolos. Ular yo birga bajariladi, yo umuman bajarilmaydi.
 
 ## 4-bekat. Karta ortida kimlar bor?
 
-1. To'lov paytida besh tomon ishlaydi. Ular bilan tanishing.
-2. Kartani chiqargan bank. «Ha» yoki «yo'q» ni u aytadi.
-3. Boshidagi 6–8 raqam qaysi bank kartasi ekanini aytadi.
-4. Terminalni beradi va do'kon pulini o'tkazadi.
-5. Xabarni kerakli bankka yetkazadi.
-6. Kartadagi logotip uniki: Uzcard, Humo, Visa.
-7. To'lovga kim ruxsat beradi?
-8. Emitent: xaridorning banki.
-9. Ekvayer: do'konning banki.
-10. Protsessing ular o'rtasida xabar yetkazadi.
+1. Do'konda kartani tekkizasiz va bir soniyada to'lov o'tadi. Shu bir soniyada sizdan tashqari yana bir necha tomon ishlaydi. Keling, ular bilan tanishamiz.
+2. Birinchisi Alining banki. Kartani shu bank bergan, Alining puli ham shu yerda turadi. Uni emitent deyishadi. To'lovga ruxsatni faqat shu bank beradi.
+3. Kartadagi raqam ham bejiz emas. Uning boshidagi olti yoki sakkizta raqam karta qaysi bankniki ekanini bildiradi.
+4. Do'konning ham o'z banki bor, u ekvayer deyiladi. Bu bank do'konga terminal beradi va xaridorlar to'lagan pulni do'kon hisobiga tushiradi.
+5. Xo'sh, bu ikki bank bir-birini qanday topadi? O'rtada protsessing markazi turadi. U karta raqamiga qarab, so'rovni kerakli bankka yetkazadi.
+6. Hammasi bir xil qoida bilan ishlashi ham kerak. Bu qoidalarni to'lov tizimi yozadi. Kartangizdagi Uzcard, Humo yoki Visa belgisi aynan shuniki.
+7. Endi o'ylab ko'ring: shularning qaysi biri to'lovga ruxsat beradi?
+8. Eslab qoling: emitent xaridorning banki, ekvayer do'konning banki. Protsessing esa ular o'rtasida xabar yetkazadi.
 
 ## 5-bekat. Kartadan kartaga
 
-1. Ali Valiga 150 000 so'm yuboradi. Ularning banklari har xil.
-2. Ilovaga Valining karta raqami va summa ketdi.
-3. Kartani haqiqatan Ali ishlatayotganini tekshirish uchun.
-4. Protsessing Alining bankini karta raqamidan topdi.
-5. Pul hali ketmadi, faqat bloklandi.
-6. 00 kodi «tasdiqlandi» degani.
-7. Bank B hali pul olmadi, lekin Valiga qo'shib qo'ydi.
-8. 3 soniya o'tdi. Banklar orasida pul hali ko'chmadi!
-9. Protsessing kunlik o'tkazmalarni jamlab, hisobni yuboradi.
-10. Bank A dan Bank B ga, Markaziy bankdagi hisoblarda.
-11. Zanjirdagi har bir tomon o'z ulushini oldi.
-12. Ali «Bajarildi»ni ko'rganda banklar orasida pul ko'chganmidi?
-13. Avval ruxsat: pul bloklanadi (soniyalar).
-14. Keyin kliring: kim kimga qarzligi hisoblanadi.
-15. Oxirida hisob-kitob: haqiqiy pul ko'chadi.
+1. Ali Valiga bir yuz ellik ming so'm yubormoqchi. Bu safar ularning banklari har xil. Pul bir bankdan ikkinchisiga qanday o'tishini ko'ramiz.
+2. Ali ilovaga Valining karta raqamini va summani yozib, «Yuborish»ni bosdi. Hozircha bu faqat so'rov, hech kimning puli o'zgarmadi.
+3. Telefon birovning qo'liga tushib qolgan bo'lishi ham mumkin. Shuning uchun Aliga SMS orqali bir martalik kod keladi. Ali kodni kiritib, karta o'ziniki ekanini tasdiqlaydi.
+4. Shundan keyin so'rov protsessingga boradi. U karta raqamiga qarab Alining bankini topadi va so'rovni o'sha yerga uzatadi.
+5. Alining banki kartani va balansni tekshirdi, hammasi joyida. U kerakli summani bloklab qo'ydi. Pul hali bankdan chiqmadi, lekin Ali uni endi ishlata olmaydi.
+6. So'ng bank protsessingga nol nol kodi bilan javob beradi. Bu kod «ruxsat beraman» degani.
+7. Ruxsatni olgan protsessing Valining bankiga murojaat qiladi. U bank pulni hali olmagan bo'lsa ham, Valining kartasiga bir yuz ellik ming so'm qo'shib qo'yadi, chunki keyin olishini biladi.
+8. Ali ekranda «Bajarildi» yozuvini, Vali esa tushgan pulni ko'rdi. Ular uchun ish tugadi. Lekin banklar orasida hali bir so'm ham ko'chgani yo'q.
+9. Kun davomida bunday o'tkazmalar juda ko'p bo'ladi. Kun oxirida protsessing ularni jamlab, qaysi bank qaysi biriga qancha berishi kerakligini hisoblaydi.
+10. Mana endi haqiqiy pul ko'chadi. Markaziy bank Alining banki hisobidan ayirib, Valining banki hisobiga qo'shadi.
+11. Ali yuborgan summadan tashqari yetti yuz ellik so'm komissiya ham to'lagan edi. Uni shu ishda qatnashgan to'rt tomon bo'lib oldi: ilova, protsessing va ikkala bank.
+12. Endi savol: Ali «Bajarildi» yozuvini ko'rgan paytda banklar orasida pul ko'chganmidi?
+13. Demak, o'tkazma uch bosqichdan iborat. Avval bank ruxsat berib, pulni bloklaydi. Keyin kim kimga qancha qarzligi hisoblanadi. Oxirida esa haqiqiy pul ko'chadi.
 
 ## 6-bekat. Pul yetmasa nima bo'ladi?
 
-1. Alida 100 000 so'm bor, u 150 000 yubormoqchi.
-2. Ilovaga Valining karta raqami va summa ketdi.
-3. Kartani haqiqatan Ali ishlatayotganini tekshirish uchun.
-4. Hozircha hammasi odatdagidek.
-5. 100 000 so'm 150 750 dan kam.
-6. 51 kodi «mablag' yetarli emas» degani.
-7. So'rov unga yetib ham bormadi. Hech kimdan pul yechilmadi.
-8. Rad javobini kim berdi?
-9. Rad javobini kartani chiqargan bank beradi.
-10. Rad etilsa, hech kimdan pul yechilmaydi.
-11. Sababi ikki xonali kodda yoziladi.
+1. Oldingi o'tkazmani yana takrorlaymiz, faqat bitta farqi bor. Ali bir yuz ellik ming so'm yubormoqchi, kartasida esa atigi yuz ming so'm bor.
+2. Ali yana Valining karta raqamini va summani yozib, «Yuborish»ni bosdi. Ilova uning puli yetmasligini hali bilmaydi.
+3. Shuning uchun hammasi odatdagidek davom etadi. Aliga SMS orqali kod keldi va u kodni kiritdi.
+4. So'rov ilovadan protsessingga, u yerdan Alining bankiga bordi. Ular ham balansni ko'rmaydi, faqat xabarni yetkazadi.
+5. Balansni bank biladi. U hisobni ochib ko'rdi: komissiyasi bilan bir yuz ellik ming yetti yuz ellik so'm kerak, hisobda esa yuz ming so'm. Pul yetmaydi.
+6. Bank ellik bir kodi bilan rad javobini berdi. Bu kod «mablag' yetarli emas» degani. Javob kelgan yo'lidan qaytdi va Ali telefonida shu yozuvni ko'rdi.
+7. Valining banki esa bularning hech biridan xabar topmadi, chunki so'rov unga yetib bormadi. Hech kimdan pul yechilmadi ham.
+8. Xo'sh, bu yerda rad javobini kim berdi?
+9. Demak, rad javobini kartani chiqargan bank beradi va sababini ikki xonali kod bilan bildiradi. To'lov rad etilsa, pulingiz joyida qoladi.
 
 ## 7-bekat. Do'konda karta bilan to'lash
 
-1. Xaridor $100 to'ladi, do'kon $98 oldi. $2 qayerga ketdi?
-2. Chip shu to'lov uchun bir martalik imzo yaratdi.
-3. Terminal, do'kon banki, to'lov tizimi, xaridor banki.
-4. Bularning hammasi bir soniyadan tez.
-5. Xaridor ketdi. Do'kon hali pul olmadi!
-6. Terminal kunlik to'lovlarni bankka yuboradi.
-7. Yo'lda har kim o'z haqini olib qoldi.
-8. Do'kon to'lagan $2 uch tomonga ketdi.
-9. Naqdni sanash, tashish va qo'riqlash ham pul turadi.
-10. Keshbek asosan qayerdan keladi?
-11. Ruxsat bir soniyada, pul esa odatda ertasi kuni keladi.
-12. Do'kon har bir to'lovdan kichik foiz beradi.
-13. Keshbek shu foizdan qaytadi.
+1. Xaridor do'konda yuz dollar to'ladi, do'kon esa to'qson sakkiz dollar oldi. Qolgan ikki dollar qayerga ketdi? Shuni kuzatamiz.
+2. Xaridor kartasini terminalga tekkizdi. Kartadagi chip aynan shu to'lov uchun bir martalik imzo yaratdi. Uni birov ushlab olsa ham, ikkinchi marta ishlata olmaydi.
+3. Terminal imzo bilan birga so'rov yubordi: yuz dollar yechsa bo'ladimi? So'rov do'konning bankidan to'lov tizimiga, undan esa xaridorning bankiga yetib bordi.
+4. Xaridorning banki imzoni va balansni tekshirdi, to'lov shubhali emasligini ko'rdi. Keyin yuz dollarni bloklab qo'ydi. Bularning hammasi bir soniyaga ham bormadi.
+5. Ruxsat o'sha yo'l bilan orqaga qaytdi va terminalda «Tasdiqlandi» yozuvi chiqdi. Xaridor tovarini olib ketdi. Do'kon esa pulni hali olgani yo'q.
+6. Kechqurun terminal kun bo'yi bo'lgan to'lovlarni bitta ro'yxat qilib, do'konning bankiga yuboradi. Banklar shu ro'yxat bo'yicha hisoblashadi.
+7. Endi pul yo'lga chiqdi: xaridorning bankidan to'lov tizimi orqali do'konning bankiga, undan do'konga. Yo'lda har biri o'z haqini ushlab qoldi.
+8. Mana o'sha ikki dollar. Eng ko'pi, bir yarim dollar, xaridorning bankiga tegdi. Qolganini do'konning banki va to'lov tizimi oldi. Kartangizga qaytadigan keshbek ham shu puldan beriladi.
+9. Do'kon uchun bu baribir foydali. Naqd pulni sanash, tashish va qo'riqlash ham bekorga bo'lmaydi.
+10. Endi o'ylab ko'ring: keshbek asosan qayerdan keladi?
+11. Demak, ruxsat bir soniyada keladi, pul esa odatda ertasi kuni. Do'kon har bir to'lovdan kichik foiz beradi, keshbek ham shu foizdan qaytadi.
 
 ## 8-bekat. Internetda to'lash
 
-1. Internetda kartani hech kim ko'rmaydi. Egasini qanday tekshiradi?
-2. Xaridor «To'lash»ni bosdi.
-3. Raqam to'g'ridan-to'g'ri himoyalangan shlyuzga ketadi.
-4. To'layotgan odam karta egasi ekanini tekshirish kerak.
-5. Kod faqat karta egasining telefoniga keladi.
-6. Uni do'kon ham, shlyuz ham ko'rmaydi.
-7. Bank $40 ni band qildi va ruxsat berdi.
-8. Do'kon brauzerga emas, faqat shu xabarga ishonadi.
-9. SMS-kodni kim ko'rishi mumkin?
-10. Karta raqami do'konga emas, shlyuzga boradi.
-11. Egasini uning banki kod bilan tekshiradi.
-12. Do'kon imzolangan xabardan keyin tovar beradi.
+1. Do'konda kartani terminalga tekkizasiz. Internetda esa kartangizni hech kim ko'rmaydi. Unda karta haqiqatan sizniki ekani qanday tekshiriladi?
+2. Xaridor internet-do'kondan qirq dollarlik kitob tanlab, «To'lash»ni bosdi. Do'kon buyurtmani yozib qo'ydi va pul to'lanishini kutmoqda.
+3. Karta raqamini esa do'kon ko'rmaydi. U to'g'ridan-to'g'ri to'lov shlyuziga ketadi. Bu karta ma'lumotini himoya qiladigan alohida kompaniya.
+4. Lekin raqamni birov o'g'irlagan bo'lishi ham mumkin. Shuning uchun shlyuz to'lov tizimi orqali xaridorning bankidan so'raydi: to'layotgan odam karta egasimi?
+5. Buni bilish uchun bank karta egasining telefoniga bir martalik kod yubordi. O'g'rida bu telefon yo'q, demak kodni ham ololmaydi.
+6. Xaridor kodni bankning sahifasiga yozdi. Kod to'g'ri bankka qaytdi, uni do'kon ham, shlyuz ham ko'rmadi.
+7. Kod to'g'ri chiqdi, puli ham yetarli ekan. Bank qirq dollarni band qildi va shlyuzga ruxsat yubordi.
+8. Shlyuz bu haqda do'konga xabar berdi va xabarni maxsus imzo bilan tasdiqladi. Do'kon imzoni tekshirib, buyurtmani «to'landi» deb belgiladi. Endi kitobni jo'natsa bo'ladi.
+9. Xo'sh, SMS orqali kelgan kodni kim ko'rishi mumkin?
+10. Demak, internetda karta raqami do'konga emas, shlyuzga boradi. Karta egasini uning banki kod bilan tekshiradi. Do'kon esa imzolangan xabarni olgandan keyingina tovarni beradi.
 
 ## 9-bekat. Bankomat va PIN
 
-1. PIN kodingizni bank xodimi ham ko'ra olmaydi. Qanday qilib?
-2. Klaviatura PINni shu zahoti shifrlaydi.
-3. Yo'lda uni ushlagan odam faqat tushunarsiz belgilarni ko'radi.
-4. Bank PINni o'zi ochmaydi, seyfdan so'raydi.
-5. Seyfdan PIN emas, faqat javob chiqadi.
-6. Valining balansidan 303 000 so'm yechildi.
-7. Bank X o'z naqdini berdi, uni keyin Valining bankidan oladi.
-8. Asosiy qismi bankomat egasiga.
-9. PIN kodni kim ko'ra oladi?
-10. PIN klaviaturaning ichidayoq shifrlanadi.
-11. Uni faqat maxsus seyf tekshiradi.
-12. Kimdir PIN so'rasa, u firibgar.
+1. Bankomatda tergan PIN kodingizni bankning xodimi ham ko'ra olmaydi. Unda bank uning to'g'riligini qayerdan biladi?
+2. Vali boshqa bankning bankomatiga kartasini solib, PIN kodini terdi. Klaviatura kodni shu zahoti shifrladi, uni bankomatning o'zi ham ko'rmadi.
+3. Shifrlangan kod bankomat egasi bo'lgan bankka, undan protsessingga, keyin Valining bankiga bordi. Yo'lda uni ushlab olgan odam faqat tushunarsiz belgilarni ko'radi.
+4. Valining banki ham kodni o'zi ochmaydi. Uni maxsus himoyalangan qurilmaga beradi. Bu qurilma seyfga o'xshaydi: kod faqat uning ichida tekshiriladi.
+5. Seyfdan PIN kod chiqmaydi, faqat javob chiqadi: to'g'ri yoki noto'g'ri. Bu safar javob «ha» bo'ldi.
+6. Shundan keyin bank ruxsat berdi va Valining hisobidan uch yuz uch ming so'm yechdi. Uch yuz mingi naqd pul, uch mingi komissiya. Ruxsat bankomatga qaytib keldi.
+7. Bankomat Valiga uch yuz ming so'm berdi. Bu naqd bankomat egasi bo'lgan bankniki edi. U pulini keyinroq Valining bankidan oladi.
+8. Uch ming so'm komissiyaning ko'p qismi ham shu bankka tegdi, chunki bankomatni to'ldirish va qo'riqlash uning zimmasida. Qolganini protsessing va Valining banki oldi.
+9. Endi ayting-chi, PIN kodni kim ko'ra oladi?
+10. Demak, PIN kod klaviaturaning o'zidayoq shifrlanadi va faqat seyf ichida tekshiriladi. Bankka uni so'rash kerak emas. Kimdir so'rasa, bilingki, u firibgar.
 
 ## 10-bekat. Firibgarni qanday tanish mumkin?
 
-1. Firibgar bankni emas, odamni aldaydi. Qanday bo'lishini ko'ring.
-2. U shoshiltiradi va qo'rqitadi. Birinchi belgi shu.
-3. Unda Valining karta raqami bor. Faqat kod yetishmayapti.
-4. Kodni bank yubordi, lekin uni Vali so'ramagan edi.
-5. Kodni aytish pulni berish bilan bir xil.
-6. Bank uchun hammasi to'g'ri: kod to'g'ri kiritildi.
-7. Esda tuting va yaqinlaringizga ham ayting.
-8. Bank xodimi SMS-kodni so'radi. Nima qilasiz?
-9. Bank kod, PIN va CVVni hech qachon so'ramaydi.
-10. Shoshiltirish firibgarning asosiy quroli.
-11. Shubha bo'lsa: to'xtang, bankka o'zingiz qo'ng'iroq qiling.
+1. Bankning himoyasini buzish juda qiyin. Shuning uchun firibgar bankni emas, odamni aldaydi. Bu qanday bo'lishini Valining misolida ko'ramiz.
+2. Valiga notanish odam qo'ng'iroq qildi. O'zini bank xodimi deb tanishtirdi va kartangiz bloklanyapti, dedi. U ataylab qo'rqitadi va shoshiltiradi, toki Vali o'ylab ulgurmasin.
+3. Gaplashib turib, firibgar Valining kartasidan o'ziga besh million so'm o'tkazishni boshladi. Karta raqamini u oldindan bilgan. Endi unga faqat tasdiqlash kodi kerak.
+4. Shu payt Valining telefoniga kod keldi. SMS haqiqiy, uni chindan ham bank yuborgan. Lekin Vali hech kimga pul o'tkazmayotgan edi-ku. Shu yerda to'xtash kerak edi.
+5. Vali esa ishondi va kodni aytib yubordi. Kodni aytish pulni o'z qo'lingiz bilan berish degani.
+6. Firibgar kodni kiritdi va besh million so'm ketdi. Bank uchun hammasi joyida ko'rindi, chunki kod to'g'ri edi. Bunday pulni qaytarish juda qiyin.
+7. Bunga tushib qolmaslik uchun uchta qoida bor. Birinchisi: kodni, PINni va karta orqasidagi uch raqamni hech kimga aytmang. Ikkinchisi: go'shakni qo'yib, bankka o'zingiz qo'ng'iroq qiling. Uchinchisi: shubha bo'lsa, kartani ilovada bloklang.
+8. Endi tasavvur qiling: bank xodimi qo'ng'iroq qilib, SMS kodni so'rayapti. Nima qilasiz?
+9. Eslab qoling: haqiqiy bank hech qachon kod so'ramaydi. Sizni shoshiltirishsa, to'xtang va bankka o'zingiz qo'ng'iroq qiling. Buni yaqinlaringizga ham ayting.
 
 ## 11-bekat. Chet elga pul yuborish
 
-1. Toshkentdan Berlinga 10 000 evro. SWIFT pulni tashiydimi?
-2. Hamkorning hisob raqami va bank kodi ko'rsatiladi.
-3. Ko'pincha eng ko'p vaqt shunga ketadi.
-4. SWIFT pul tashimaydi. U banklar uchun pochta.
-5. Ikkala bankning ham bu yerda evro hisobi bor.
-6. Hisobingizga pul tushdi, egasiga bering.
-7. Odatda 1–3 ish kuni ketadi.
-8. Yo'ldagi har bir bank haq oldi.
-9. SWIFT nima qiladi?
-10. SWIFT xabar yuboradi, pul emas.
-11. Pul vositachi bankdagi yozuvlarda ko'chadi.
-12. Har bir bank haq oladi, shuning uchun qimmat va sekin.
+1. Toshkentdagi kompaniya Berlindagi hamkoriga o'n ming yevro to'lashi kerak. Ko'pchilik bu pulni SWIFT tashiydi deb o'ylaydi. Shu to'g'rimi, ko'ramiz.
+2. Kompaniya o'z bankiga topshiriq berdi. Unda hamkorning hisob raqami va Berlindagi bankining kodi yozilgan. Bu xatdagi manzilga o'xshaydi.
+3. Chet elga pul yuborishda tekshiruv qattiqroq bo'ladi. Bank pul qonuniy topilganini, hamkor taqiqlar ro'yxatida yo'qligini va shartnoma borligini ko'radi. Ko'pincha eng ko'p vaqt shunga ketadi.
+4. Tekshiruvdan keyin bank SWIFT orqali Frankfurtdagi vositachi bankka xabar yubordi: o'n ming yevro o'tkazing. E'tibor bering, pul emas, xabar ketdi. SWIFT banklar uchun himoyalangan pochta, xolos.
+5. Pulning o'zi esa mana shu vositachi bankda ko'chadi. O'zbek bankining ham, Berlin bankining ham bu yerda hisobi bor. Vositachi biridan ayirib, ikkinchisiga qo'shdi va xizmati uchun o'n besh yevro oldi.
+6. So'ng u Berlin bankiga xabar berdi: hisobingizga pul tushdi, uni egasiga bering.
+7. Berlin banki ham besh yevro ushlab qoldi va hamkorga to'qqiz ming to'qqiz yuz sakson yevro berdi. Odatda shu yo'lga bir kundan uch ish kunigacha vaqt ketadi.
+8. Endi hisoblaymiz. Kompaniya o'z bankining o'ttiz yevro komissiyasi bilan jami o'n ming o'ttiz yevro sarfladi. Hamkorga yetib bormagan ellik yevroni yo'ldagi uchta bank bo'lib oldi.
+9. Xo'sh, SWIFTning o'zi nima ish qilar ekan?
+10. Demak, SWIFT pulni emas, xabarni yetkazadi. Pul vositachi bankdagi yozuvlarda ko'chadi. Yo'ldagi har bir bank haq olgani uchun bunday o'tkazma qimmatroq va sekinroq bo'ladi.
 
 ## 12-bekat. Bankning bir yili
 
-1. Katta bank bir yilda qancha oladi, qancha sarflaydi?
-2. Daromadning yarmidan ko'pi shu yerdan.
-3. O'tkazma, SMS, hisob yuritish, dollar almashtirish.
-4. Do'konlar har bir to'lovdan foiz beradi.
-5. Yana 40 mlrd boshqa manbalardan. Jami 1 000 mlrd.
-6. Foyda atigi 220 mlrd. Eng katta xarajat omonat foizi.
-7. Foydaning 40 foizi. Qolgani bankda qoldi.
-8. Qolgan 132 mlrd qiyin kunlar uchun yostiq.
-9. Bankning eng katta xarajati nima edi?
-10. Asosiy daromad kredit foizidan.
-11. Eng katta xarajat omonat foizi.
-12. Foydaning bir qismi himoya uchun bankda qoladi.
+1. Bank bitta kreditdan qanday foyda ko'rishini bilasiz. Endi butun boshli katta bankning bir yiliga qaraymiz: qancha topadi va qancha sarflaydi?
+2. Eng katta daromad kreditlardan keladi. Odamlar va korxonalar bir yilda besh yuz ellik milliard so'm foiz to'ladi. Bu butun daromadning yarmidan ko'pi.
+3. Undan tashqari, bank o'tkazmalar, SMS xizmati va hisob yuritish uchun komissiya oladi. Dollarni ham arzonroq olib, qimmatroq sotadi. Bulardan yana ikki yuz to'qson milliard tushdi.
+4. Kartalar ham daromad keltiradi. Siz do'konda karta bilan to'laganingizda do'kon kichik foiz beradi. Bir yilda shundan yuz yigirma milliard yig'ildi.
+5. Boshqa mayda manbalardan kelgan qirq milliardni ham qo'shsak, bank bir yilda jami bir trillion so'm topdi. Lekin bu hali foyda emas.
+6. Endi xarajatlarni ayiramiz. Eng kattasi omonatchilarga to'langan foiz, to'rt yuz milliard. Keyin xodimlar va dasturlar, qaytmay qolgan kreditlar va soliq. Oxirida ikki yuz yigirma milliard so'm sof foyda qoldi.
+7. Shu foydadan sakson sakkiz milliardi bank egalariga berildi. Bu dividend deyiladi.
+8. Qolgan bir yuz o'ttiz ikki milliard esa bankning o'zida qoldi. Qiyin yil kelib, ko'p kredit qaytmay qolsa, bank zararni shu puldan qoplaydi.
+9. Eslab ko'ring-chi, bankning eng katta xarajati nima edi?
+10. Demak, bankning eng katta daromadi kredit foizi, eng katta xarajati omonat foizi. Foydaning bir qismini esa u himoya uchun o'zida saqlaydi.
 
 ## 13-bekat. Aksiya nima?
 
-1. Non zavodining kichik bir qismini sotib olamiz. Bu investitsiya maslahati emas.
-2. Qarz olmaydi, o'zining bir ulushini sotadi.
-3. Birjada to'g'ridan-to'g'ri emas, broker orqali olinadi.
-4. Oluvchi va sotuvchi narxi mos kelsa, savdo bo'ladi.
-5. Zavod bu pulga yangi sex quradi.
-6. Aksiya qog'oz emas, reyestrdagi yozuv.
-7. Avval imtiyozli, keyin oddiy aksiyalar egalari oladi.
-8. 100 dona × 35 000 so'm.
-9. Zavod yomon ishlasa, aksiya arzonlaydi, dividend bo'lmaydi.
-10. Aksiya olgan odam kim bo'ladi?
-11. Aksiya kompaniyaning ulushi.
-12. Uni broker orqali birjadan olinadi.
-13. Daromad kafolatlanmagan: narxi tushishi ham mumkin.
+1. Aksiya haqida ko'p eshitgansiz. Uni olgan odam aslida nimaga ega bo'ladi? Buni non zavodi misolida ko'ramiz. Bu investitsiya bo'yicha maslahat emas, faqat tushuntirish.
+2. Non zavodi yangi sex qurmoqchi, lekin puli yetmaydi. U qarz olmaydi. Buning o'rniga zavodni mayda ulushlarga bo'lib, bir qismini sotadi. Ana shu ulush aksiya deyiladi.
+3. Siz shu ulushdan olmoqchisiz. Lekin birjaga oddiy odam o'zi kira olmaydi, vositachi kerak. U broker deyiladi. Siz brokerga o'n million so'm o'tkazdingiz.
+4. Keyin unga buyurtma berdingiz: yuzta aksiya oling, har birini yuz ming so'mdan. Broker buyurtmani birjaga yubordi. U yerda oluvchi va sotuvchining narxi mos kelsa, savdo bo'ladi.
+5. Narx mos keldi va savdo bo'ldi. O'n million so'mingiz birja orqali zavodga yetib bordi. Zavod shu pulga yangi sexini quradi.
+6. Evaziga siz qog'oz olmaysiz. Depozitariy degan tashkilot o'z reyestriga yozib qo'yadi: yuzta aksiya shu odamniki. Egaligingiz shu yozuv bilan tasdiqlanadi.
+7. Bir yil o'tdi va zavod bir milliard so'm foyda qildi. Yarmini rivojlanish uchun o'zida qoldirdi. Qolganidan avval imtiyozli aksiya egalari, keyin oddiy aksiya egalari oladi.
+8. Sizda yuzta oddiy aksiya bor, har biriga o'ttiz besh ming so'mdan tegdi. Jami uch million besh yuz ming so'm dividend broker orqali sizga keldi. Aksiyalar esa o'zingizda qoldi.
+9. Lekin har doim ham bunday bo'lavermaydi. Zavod yomon ishlasa, dividend bo'lmaydi, aksiyaning narxi ham tushib ketishi mumkin.
+10. Endi ayting-chi, aksiya olgan odam kompaniya uchun kim bo'ladi?
+11. Demak, aksiya kompaniyaning kichik bir ulushi. Uni birjadan broker orqali olasiz. Kompaniya yaxshi ishlasa, foydasidan ulush olasiz, lekin daromadga hech kim kafolat bermaydi.
 
 ## 14-bekat. To'lov server ichida
 
-1. Bitta «Yuborish» tugmasi ortida serverlar nima qiladi?
-2. Har bir so'rovning o'z kaliti bor.
-3. Yomon so'rov ichkariga kirmaydi.
-4. Servis kalitni tekshiradi va yozib qo'yadi.
-5. Server shu yerda o'chsa ham, iz qoladi.
-6. Javob kelmasa, natija «yo'q» emas, «noma'lum».
-7. Holat, daftar va hodisa birga saqlanadi.
-8. Ilova «Bajarildi» deb chiqaradi.
-9. SMS kechiksa ham, to'lov to'xtamaydi.
-10. Protsessing javob bermadi. Bu nimani anglatadi?
-11. Tashqi chaqiruvdan oldin bazaga yozing.
-12. Holat, daftar va hodisa bitta tranzaksiyada.
-13. Sekin ishlarni navbatga bering.
+1. Endi o'sha o'tkazmaga dasturchi ko'zi bilan qaraymiz. Foydalanuvchi bitta tugmani bosadi. Shu payt serverlar ichida nima bo'ladi?
+2. Telefon serverga so'rov yubordi. Unda kimdan, kimga va qancha ekani yozilgan. Yana bitta muhim narsa bor: har bir so'rovning takrorlanmas kaliti.
+3. So'rov avval umumiy eshikka, ya'ni API Gateway'ga keladi. Bu yerda foydalanuvchi kimligi, so'rovlari soni va ma'lumotning formati tekshiriladi. Yomon so'rov shu yerda to'xtaydi.
+4. Eshikdan o'tgan so'rov o'tkazma servisiga yetdi. Servis Redis degan tez xotiradan so'raydi: bu kalit oldin kelganmi? Kelmagan ekan, demak so'rov yangi. Kalitni «jarayonda» deb yozib qo'yadi.
+5. Pulga tegishdan oldin servis bazaga ham yozib qo'yadi: o'tkazma boshlandi, natijasi kutilmoqda. Shu payt server o'chib qolsa ham, iz qoladi va ishni davom ettirsa bo'ladi.
+6. Endi tashqariga, protsessingga murojaat qiladi va pul o'tkaziladi. Bu safar javob yaxshi keldi. Javob kelmasa-chi? Unda «pul o'tmadi» deb bo'lmaydi, natija noma'lum bo'ladi.
+7. Javobni olgan servis uchta narsani bitta tranzaksiyada saqlaydi: o'tkazma holatini, daftardagi yozuvlarni va boshqa servislar uchun hodisani. Yo uchalasi saqlanadi, yo hech biri.
+8. Asosiy ish tugadi. Servis eshik orqali telefonga javob qaytardi va foydalanuvchi «Bajarildi» yozuvini ko'rdi.
+9. SMS yuborish esa shoshilinch emas. Shuning uchun hodisa Kafka navbatiga tushadi, xabarnoma servisi uni navbatdan olib, mijozga xabar yuboradi. U kechiksa ham, to'lov to'xtab qolmaydi.
+10. Endi o'ylab ko'ring: protsessing javob bermadi. Bu nimani anglatadi?
+11. Uchta qoidani eslab qoling. Tashqi tizimga chiqishdan oldin bazaga yozing. Holat, daftar va hodisani bitta tranzaksiyada saqlang. Sekin ishlarni esa navbatga bering.
 
 ## 15-bekat. Internet uzilib qolsa
 
-1. Javob yo'lda yo'qoldi, ilova qayta yubordi. Pul ikki marta yechiladimi?
-2. So'rov o'z kaliti bilan keldi.
-3. Pul yechildi va javob kalit ostida saqlandi.
-4. Pul o'tdi, lekin mijoz buni bilmaydi.
-5. Muhimi: kalit o'sha-o'sha.
-6. Server pulni ikkinchi marta yechmaydi.
-7. Pul bir marta yechildi, mijoz natijani bildi.
-8. Kalitsiz qayta yuborilsa nima bo'lardi?
-9. Javob kelmasligi to'lov o'tmadi degani emas.
-10. Qayta urinishda kalit o'zgarmaydi.
-11. Server bir kalit uchun bir marta pul yechadi.
+1. Mijoz pul yubordi, lekin javob kelguncha internet uzilib qoldi. Ilova so'rovni qayta yuborsa, pul ikki marta yechilib ketmaydimi?
+2. Boshidan boshlaymiz. Telefon o'tkazma so'rovini yubordi va unga alohida kalit berdi. So'rov eshikdan o'tib, servisga yetib keldi.
+3. Servis ishni bajardi: mijozning pulini yechdi va tayyor javobni shu kalit bilan birga Redisda saqlab qo'ydi. Bu yozuv hozir asqotadi.
+4. Chunki javob mijozga yetib bormadi, yo'lda aloqa uzildi. Pul yechilgan, lekin mijoz buni bilmaydi.
+5. Internet qaytgach, ilova so'rovni yana yubordi. Eng muhimi, u yangi kalit yaratmadi, o'sha eski kalitni ishlatdi.
+6. Servis kalitni Redisdan qidirdi va topdi: bu ish allaqachon bajarilgan. Shuning uchun pulni ikkinchi marta yechmadi.
+7. Saqlab qo'yilgan javobni esa yana yubordi va bu safar u yetib bordi. Mijoz natijani bildi, puli bir marta yechildi.
+8. Endi teskarisini o'ylang: ilova so'rovni kalitsiz qayta yuborganida nima bo'lardi?
+9. Demak, javob kelmadi degani to'lov o'tmadi degani emas. Qayta urinishda kalit o'zgarmasligi kerak. Shunda server bitta kalit uchun pulni faqat bir marta yechadi.
