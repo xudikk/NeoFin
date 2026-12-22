@@ -119,6 +119,54 @@ export const QUIZ = {
     { q: "Protsessing 30 soniyada javob bermadi. Transfer holati?", opts: ["FAILED","SUCCESS","UNKNOWN — keyin status-so'rov bilan aniqlanadi","O'chirib yuborish"], a: 2, why: "Timeout — natija noma'lum degani. Pul yechilgan bo'lishi ham mumkin." },
     { q: "Transactional Outbox nima uchun kerak?", opts: ["Tezlik uchun","DB yozuvi va hodisa nashri birga, atomar bo'lishi uchun","Logging uchun","Kesh uchun"], a: 1, why: "Hodisa DB tranzaksiyasining bir qismi sifatida yoziladi, keyin alohida jarayon uni navbatga chiqaradi." },
   ],
+  'm8-l1': [
+    { q: "100 so'm uch kishiga bo'lindi. Ulushlar qanday bo'lishi kerak?", opts: ["33,33 dan uchta", "33,34, 33,33 va 33,33", "33,34 dan uchta", "33,30 dan uchta"], a: 1, why: "Yig'indi aniq 100,00 bo'lishi kerak, ortgan 1 tiyin bir kishiga yoziladi." },
+    { q: "Bank yaxlitlashida (juftga) 2,5 nechaga aylanadi?", opts: ["2", "3", "2,5", "0"], a: 0, why: "Yarim son eng yaqin juft songa yaxlitlanadi: 2,5 → 2, 3,5 → 4." },
+  ],
+  'm8-l2': [
+    { q: "PostgreSQL da odatiy izolyatsiya darajasi qaysi?", opts: ["SERIALIZABLE", "REPEATABLE READ", "READ COMMITTED", "Hech qaysi"], a: 2, why: "READ COMMITTED: har buyruq tasdiqlangan oxirgi ma'lumotni ko'radi." },
+    { q: "Baza 40001 xatosini qaytardi. Nima qilamiz?", opts: ["Faqat oxirgi buyruqni qaytaramiz", "Butun tranzaksiyani boshidan bajaramiz", "Mijozdan pul yechildi deymiz", "Bazani qayta yoqamiz"], a: 1, why: "O'qilgan ma'lumot eskirgan, shuning uchun o'qish va tekshirish ham qaytadan bajariladi." },
+    { q: "Balans tekshirishda SKIP LOCKED nega xavfli?", opts: ["Juda sekin", "Band qator natijadan tushib qoladi", "Bazani o'chiradi", "Parolni ochadi"], a: 1, why: "Hisob band bo'lsa, u umuman yo'qdek ko'rinadi. SKIP LOCKED navbatlar uchun." },
+  ],
+  'm8-l3': [
+    { q: "Kassa aktiv hisob. Naqd pul tushsa, qaysi tomonga yoziladi?", opts: ["Debet", "Kredit", "Ikkalasiga", "Hech qayerga"], a: 0, why: "Aktiv hisobda debet ko'paytiradi." },
+    { q: "Aylanma qaydnomada debet va kredit teng chiqdi. Bu nimani isbotlaydi?", opts: ["Hech qanday xato yo'q", "Yarim yozilgan amal yo'q", "Bank foyda ko'rdi", "Hamma mijoz to'g'ri tanlangan"], a: 1, why: "Pul boshqa mijozga yozilgan bo'lsa ham, jami teng chiqadi. Shuning uchun boshqa tekshiruvlar ham kerak." },
+  ],
+  'm8-l4': [
+    { q: "So'mga dollar sotib olish amalida nima 0 ga teng bo'lishi kerak?", opts: ["So'm va dollar birga qo'shilgani", "Har bir valyutaning o'z yig'indisi", "Faqat so'mdagi yig'indi", "Kurs"], a: 1, why: "Turli valyutalarni bir-biriga qo'shib bo'lmaydi, har biri alohida muvozanatda turadi." },
+    { q: "Bankning dollar pozitsiyasi uzun. Dollar qimmatlashsa nima bo'ladi?", opts: ["Bank foyda ko'radi", "Bank zarar ko'radi", "Hech narsa o'zgarmaydi", "Dollar soni oshadi"], a: 0, why: "Bank qo'lidagi ortiqcha dollarning so'mdagi qiymati oshadi." },
+  ],
+  'm8-l5': [
+    { q: "Yopilgan bank kunida xato topildi. Nima qilamiz?", opts: ["Kunni ochib, yozuvni o'chiramiz", "Bugungi kunga tuzatuvchi yozuv qo'shamiz", "E'tibor bermaymiz", "Kechagi sanani o'zgartiramiz"], a: 1, why: "Yopilgan kun o'zgarmaydi, chunki uning hisoboti topshirilgan." },
+    { q: "Obuna puli bir oyda ikki marta yechilmasligini nima kafolatlaydi?", opts: ["Tugmani yashirish", "Obuna va davr juftligidagi UNIQUE", "SMS yuborish", "Tezroq server"], a: 1, why: "Ikkinchi yozuvni baza qabul qilmaydi, dastur ikki marta ishlasa ham." },
+  ],
+  'm9-l1': [
+    { q: "Execute so'rovida summani qayta yubormaymiz, faqat quote raqamini beramiz. Nega?", opts: ["So'rov qisqa bo'lishi uchun", "Ko'rsatilgan va yechilgan summa bir xil bo'lishi uchun", "Karta raqamini yashirish uchun", "Limitni oshirish uchun"], a: 1, why: "Mijoz tasdiqlagan narx serverda saqlangan, uni yo'lda o'zgartirib bo'lmaydi." },
+    { q: "Natijasi noma'lum o'tkazma kunlik limitga kiradimi?", opts: ["Ha, pul ketgan bo'lishi mumkin", "Yo'q, u tugamagan", "Faqat kechasi", "Faqat katta summada"], a: 0, why: "Kiritilmasa, mijoz limitdan oshib ketishi mumkin." },
+  ],
+  'm9-l2': [
+    { q: "Ali adashib boshqa bankka pul yubordi. Alining banki nima qila oladi?", opts: ["Pulni o'zi qaytarib oladi", "Qaytarish so'rovini yuboradi, natijasi kafolatlanmagan", "Valining hisobini yopadi", "Hech narsa yubora olmaydi"], a: 1, why: "Pul boshqa bankda, qaror ham o'sha tomonda. So'rov xabari: camt.056." },
+    { q: "To'lov 100 000, avval 60 000 qaytarilgan. Yana ko'pi bilan qancha qaytarish mumkin?", opts: ["100 000", "60 000", "40 000", "0"], a: 2, why: "Qaytarilganlar jami asl to'lovdan oshmaydi: 100 000 − 60 000 = 40 000." },
+    { q: "Sagada uchinchi qadam yiqildi. Keyin nima bo'ladi?", opts: ["Hammasi shunday qoladi", "Bajarilgan qadamlar teskari tartibda bekor qilinadi", "Faqat birinchisi bekor qilinadi", "Baza o'chiriladi"], a: 1, why: "Har qadamning oldindan yozilgan teskari qadami bor." },
+  ],
+  'm9-l3': [
+    { q: "ISO 8583 da bitmap nima uchun kerak?", opts: ["Rasm yuborish uchun", "Qaysi maydonlar borligini ko'rsatish uchun", "PIN ni shifrlash uchun", "Valyutani aytish uchun"], a: 1, why: "Har bit bitta maydonga to'g'ri keladi: 1 bo'lsa, maydon xabarda bor." },
+    { q: "Terminal 0100 yubordi, javob kelmadi. Endi qaysi xabar yuboriladi?", opts: ["0110", "0400", "0800", "0210"], a: 1, why: "0400 avvalgi amalni bekor qiladi, pul bekorga band bo'lib qolmaydi." },
+    { q: "4-maydonda 000015000000 turibdi, valyuta 860. Bu qancha?", opts: ["15 000 000 so'm", "150 000 so'm", "1 500 so'm", "15 dollar"], a: 1, why: "Summa tiyinda: 15 000 000 tiyin = 150 000 so'm." },
+  ],
+  'm9-l4': [
+    { q: "Merchant API da so'rovni kim yuboradi?", opts: ["Do'kon Payme ga", "Payme do'kon serveriga", "Mijoz bankka", "Bank do'konga"], a: 1, why: "Siz API yozasiz, Payme esa uni chaqiradi." },
+    { q: "CreateTransaction aynan shu id bilan ikkinchi marta keldi. Nima qilamiz?", opts: ["Yangi tranzaksiya yaratamiz", "Xato qaytaramiz", "Birinchi javobni qaytaramiz", "Buyurtmani o'chiramiz"], a: 2, why: "Javob yo'lda yo'qolgan bo'lishi mumkin. Takroriy so'rov yangi amal yaratmaydi." },
+    { q: "Holati 1 bo'lgan tranzaksiya 12 soatda yakunlanmadi. Yangi holati qanday?", opts: ["2", "−1", "−2", "0"], a: 1, why: "Yakunlanmasdan bekor bo'ldi, sababi vaqt tugagani." },
+  ],
+  'm9-l5': [
+    { q: "Clickdan kelgan so'rovning imzosi mos kelmadi. Nima qilamiz?", opts: ["Buyurtmani to'langan qilamiz", "−1 qaytaramiz, buyurtmaga tegmaymiz", "Mijozga SMS yuboramiz", "Imzoni o'tkazib yuboramiz"], a: 1, why: "So'rov soxta bo'lishi mumkin." },
+    { q: "Buyurtma qachon to'langan deb belgilanadi?", opts: ["Prepare kelganda", "Complete xatosiz kelib, tekshirilganda", "Mijoz sahifani ochganda", "Buyurtma yaratilganda"], a: 1, why: "Prepare faqat tayyorlikni so'raydi, pul hali yechilmagan." },
+  ],
+  'm9-l6': [
+    { q: "Fiskal tizim vaqtincha ishlamayapti. To'lov bilan nima qilamiz?", opts: ["Bekor qilamiz", "Qabul qilib, chekni navbatga qo'yamiz", "Cheksiz qoldiramiz", "Mijozdan kutishni so'raymiz"], a: 1, why: "Chek keyinroq qayta yuboriladi va har kuni cheksiz qolgan to'lovlar qidiriladi." },
+    { q: "Tovar qaytarildi. Birinchi fiskal chek nima bo'ladi?", opts: ["O'chiriladi", "Summasi o'zgartiriladi", "Qoladi, qaytarish uchun alohida chek chiqadi", "Xaridorga qaytariladi"], a: 2, why: "Payme ham bekor qilish uchun alohida fiskal ma'lumot yuboradi, ikkalasi ham saqlanadi." },
+  ],
   'm7-l1': [
     { q: "Annuitet kreditda to'lov tarkibi vaqt o'tishi bilan qanday o'zgaradi?", opts: ["O'zgarmaydi","Foiz ulushi kamayib, asosiy qarz ulushi oshadi","Foiz ulushi oshadi","To'lov kamayadi"], a: 1, why: "Oylik to'lov bir xil, lekin qarz kamaygani sari foiz qismi kichrayadi." },
     { q: "Depozit foizi 20%, inflyatsiya 9%. Real daromad taxminan?", opts: ["29%","20%","~10%","0%"], a: 2, why: "Real stavka ≈ (1,20 / 1,09) − 1 ≈ 10%." },

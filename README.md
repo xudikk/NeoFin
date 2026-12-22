@@ -35,7 +35,7 @@ Ranglar doim bir xil ma'noda: **ko'k konvert** — xabar, **oltin yozuvli pul da
 
 Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'at** sahifasida 50 ta atama bor: bosilsa, u uchragan qadam ochiladi.
 
-## Darslik: 31 dars, slaydlarda
+## Darslik: 42 dars, slaydlarda
 
 Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq **Izoh**. Savollar bittadan, boshqa rangda chiqadi.
 
@@ -49,7 +49,7 @@ Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq *
 | Backend dasturchi uchun | Pulni kodda saqlash · Pulni ikki marta yechmaslik · Ikki so'rov bir vaqtda · Arxitektura · MiniPay loyihasi |
 | Kredit va zamonaviy fintech | Kredit va omonat hisobi · Zamonaviy xizmatlar · Blokcheyn · Aksiyalar · Yakuniy imtihon |
 
-92 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
+118 ta savol bor, hamma dars ochiq, qayta ishlash mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
 
 ## Yuklab olish
 
@@ -135,7 +135,7 @@ src/
   guide/models.js      3D modellar (hammasi kodda yasaladi)
   content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), izohlar: content/izoh.js, savollar: content/quiz.js
   content/Deck.js      dars ekrani: slayd turlari, savollar, natija
-  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, navbat, testlar, kalkulyatorlar)
+  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, navbat, testlar, aylanma, bitmap, kalkulyatorlar)
   state.js             natijalar (localStorage)
   updater.js           ilovaning avtomatik yangilanishi
 scripts/check-content.mjs   kontent tekshiruvi (npm run check)

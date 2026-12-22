@@ -2,6 +2,7 @@
 import { mountLuhn } from './cards.js';
 import { mountLedger } from './ledger.js';
 import { mountIdempotency, mountRace, mountQueue, mountMutants } from './backend.js';
+import { mountSplit, mountTurnover, mountBitmap } from './bank.js';
 import { mountLoan, mountDeposit, mountMultiplier, mountFx } from './finance.js';
 import { mountFraud, mountNetting } from './games.js';
 
@@ -12,6 +13,9 @@ export const WIDGETS = {
   race: mountRace,
   queue: mountQueue,
   mutants: mountMutants,
+  split: mountSplit,
+  turnover: mountTurnover,
+  bitmap: mountBitmap,
   loan: mountLoan,
   deposit: mountDeposit,
   multiplier: mountMultiplier,
