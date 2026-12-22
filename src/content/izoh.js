@@ -74,7 +74,7 @@ export const IZOH = {
     "Ikki do'st misoli": "Ali Berlindagi do'stiga 100 evro bermoqchi. U Hansga qo'ng'iroq qiladi: «unga o'z pulingdan ber, men senga qaytaraman». Pul chegaradan o'tmadi, faqat qo'ng'iroq o'tdi. Banklar ham xuddi shunday ishlaydi, faqat qo'ng'iroq o'rnida SWIFT xabari.",
     'Nostro va vostro': "O'zbek bankning Frankfurt bankida evro hisobi bor. O'zbek bank uni «bizning hisobimiz» deydi: nostro. Frankfurt banki esa xuddi shu hisobni «sizning hisobingiz» deydi: vostro. Hisob bitta, faqat kim gapirayotganiga qarab nomi o'zgaradi.",
     "IBANning bo'laklari": "Yevropa va boshqa ko'p davlatlarda hisob raqam IBAN ko'rinishida yoziladi. Birinchi ikki harfdan davlatni bilasiz: DE Germaniya, FR Fransiya. Nazorat raqami tufayli bitta raqamni xato yozsangiz, bank to'lovni qabul qilmaydi.",
-    "Komissiyani to'lash usullari": "Chet elga pul yo'lda bir necha bankdan o'tadi va har biri haq oladi. Bu haqni kim to'lashi oldindan tanlanadi. Oluvchiga aniq summa yetib borishi kerak bo'lsa, OUR tanlanadi.",
+    "Komissiyani to'lash usullari": "Chet elga pul yo'lda bir necha bankdan o'tadi va har biri haq oladi. Bu haqni kim to'lashi oldindan tanlanadi. Oluvchiga aniq summa yetib borishi kerak bo'lsa, OUR tanlanadi. Misolda 100 evro yuborilyapti, yo'ldagi haq 20 evro.",
   },
   'm4-l3': {
     "Chet elda so'm karta bilan to'lash": "Istanbulda 1 000 lira to'ladingiz, kartangiz esa so'mda. To'lov tizimi lirani avval dollarga, keyin so'mga aylantiradi. Har almashtirishda kurs biroz sizning zararingizga bo'ladi, shuning uchun hisoblaganingizdan ko'proq yechilishi mumkin.",
@@ -86,10 +86,10 @@ export const IZOH = {
     'PINni bank ham bilmaydi': "Vali bankomatga PIN terdi. Shu zahoti u shifrlanadi va bankigacha tushunarsiz belgilar ko'rinishida boradi. Maketda PIN qaysi binolardan o'tishini va oxirida qizil seyfda tekshirilishini ko'ring.",
     'Shifrlashning 3 xili': "Shifrlash ma'lumotni begona odam o'qiy olmaydigan ko'rinishga keltiradi. Bank ishida uch xil usul ishlatiladi va har birining o'z o'rni bor.",
     "Kalitlarni qo'riqlash": "Eng mustahkam eshik ham kaliti gilam ostida tursa, foydasiz. Shifrlashda ham shunday: usul qancha kuchli bo'lmasin, kalitni yaxshi yashirish kerak. Banklar buning uchun quyidagi choralarni ko'radi.",
-    "Parolni to'g'ri saqlash": "Baza o'g'irlansa, ochiq yozilgan parollar darhol firibgar qo'liga tushadi. Shuning uchun bazaga parolning o'zi emas, undan hisoblangan iz yoziladi. Izdan parolni qaytarib bo'lmaydi. argon2 va bcrypt ataylab sekin ishlaydi, shunda uni taxmin qilib topish juda uzoq cho'ziladi.",
+    "Parolni to'g'ri saqlash": "Baza o'g'irlansa, ochiq yozilgan parollar darhol firibgar qo'liga tushadi. Shuning uchun bazaga parolning o'zi emas, undan hisoblangan iz yoziladi. Izdan parolni qaytarib bo'lmaydi. argon2 va bcrypt ataylab sekin ishlaydi, shunda uni taxmin qilib topish juda uzoq cho'ziladi. Sahnadagi har bir usulni to'g'ri ustunga ajrating.",
   },
   'm5-l2': {
-    'Saqlash mumkin va mumkin emas': "Karta ma'lumoti bilan ishlaydigan har bir kompaniya bitta qoidaga bo'ysunadi, u PCI DSS deyiladi. Yashil belgi: saqlash mumkin, lekin shart bilan. Qizil belgi: hech qachon saqlanmaydi.",
+    'Saqlash mumkin va mumkin emas': "Karta ma'lumoti bilan ishlaydigan har bir kompaniya bitta qoidaga bo'ysunadi, u PCI DSS deyiladi. Sahnadagi yozuvga qarab, ikki tugmadan birini bosing. Javobning izohi shu yerda chiqadi.",
     'Token: garderobdagi jeton': "Garderobga palto topshirsangiz, jeton berishadi. Jeton faqat o'sha garderobda ishlaydi. Ilova ham karta raqamingizni emas, uning o'rniga berilgan tokenni saqlaydi. Ilova buzilsa ham, haqiqiy karta raqami chiqib ketmaydi.",
     'Ikki bosqichli kirish': "Parolni bilib olgan odam hisobingizga kira olmasligi uchun ikkinchi isbot so'raladi. Isbotlar har xil turdan bo'lishi kerak: masalan, parol va telefon. Ikkita parol ikki bosqich hisoblanmaydi.",
     'SMS-kod eng zaif himoya': "SMS-kod himoyasizdan yaxshi, lekin eng mustahkami emas. Firibgar uni ikki yo'l bilan qo'lga kiritadi: raqamingizni boshqa SIM-kartaga o'tkazib oladi yoki sizni aldab, kodni aytishingizga erishadi.",
@@ -216,7 +216,7 @@ export const IZOH = {
     'Xabarning tuzilishi': "Karta to'lovlari tizimlari 1980-yillarda, aloqa sekin paytda yaratilgan. Shuning uchun xabar juda ixcham: maydon nomlari yozilmaydi, faqat raqamlari belgilanadi. Bu standart ISO 8583 deyiladi va hozir ham keng ishlatiladi.",
     "Xabar turi to'rt raqamda": "Birinchi to'rt raqamga qarab, xabar nima haqida ekanini bilasiz. Ikkinchi raqam mavzusini, uchinchisi so'rov yoki javob ekanini aytadi. Juftliklarni bosib ko'ring.",
     "Bitmap yasab ko'ring": "64 ta chiroqni tasavvur qiling. 4-maydon bor bo'lsa, 4-chiroq yonadi. Har 8 ta chiroq ikki belgili yozuvga aylanadi. PIN blokni belgilang va 49–56 qatori qanday o'zgarishini kuzating.",
-    'Eng kerakli maydonlar': "Maydonlar 128 tagacha bo'lishi mumkin, lekin xato qidirganda asosan shu oltitasiga qaraysiz. Kartani bosib, har birining vazifasini ko'ring.",
+    'Eng kerakli maydonlar': "Maydonlar 128 tagacha bo'lishi mumkin, lekin xato qidirganda asosan shu oltitasiga qaraysiz. Satrni bosib, har birining vazifasini ko'ring.",
     'Javob kelmasa, 0400 yuboriladi': "Terminal 0100 yubordi, javob kelmadi. Bank so'rovni olgan-olmagani noma'lum. Xaridorning puli bekorga band bo'lib qolmasligi uchun terminal «avvalgi so'rovni bekor qiling» degan xabar yuboradi.",
   },
   'm9-l4': {
@@ -257,7 +257,7 @@ export const IZOH = {
   'm9-l9': {
     'Ikki xil «hamyon» bor': "Loyihani boshlashdan oldin qaysi biri haqida gap ketayotganini aniqlang. Birinchisida mijoz puli sizda turadi va siz uning oldida qarzdorsiz. Ikkinchisi esa faqat qulay tugma: pul bankda, kartaning o'zida qoladi.",
     "Hamyonni to'ldirish": "Ali kartasidan hamyoniga 100 000 so'm o'tkazdi. Pul telefonga kirib qolmadi: u bankdagi maxsus hisobga tushdi. Hamyondagi raqam esa «Aliga 100 000 qarzdormiz» degan yozuv.",
-    "To'rtta asosiy amal": "Hamyon ichida deyarli hamma narsa shu to'rt amaldan iborat. Ikkitasida haqiqiy pul bankda harakat qiladi, qolgan ikkitasida esa darhol faqat yozuv o'zgaradi. Har birini bosib ko'ring.",
+    "To'rtta asosiy amal": "Hamyon ichida deyarli hamma narsa shu to'rt amaldan iborat. Ikkitasida haqiqiy pul bankda harakat qiladi, qolgan ikkitasida esa darhol faqat yozuv o'zgaradi. Raqamlar misol uchun. Har birini bosib ko'ring.",
     "To'ldirish daftarda": "Oldingi darslardagi ikki tomonlama yozuv bu yerda ham ishlaydi. Ali 100 000 to'ladi, 500 so'm komissiya olindi, hamyoniga 99 500 tushdi. Uchala son bitta tranzaksiyada yoziladi.",
     'Har kungi eng muhim tekshiruv': "Hamma mijoz bugun pulini qaytarib olmoqchi bo'lsa, yetishi kerak. Shuning uchun daftardagi hamyonlar jami har kuni bankdagi haqiqiy pul bilan solishtiriladi. Misolda 100 000 ortiqcha: bu, masalan, hali ko'chirilmagan komissiya.",
     'Hamyon qoidalari': "Odamlarning pulini saqlash katta javobgarlik, shuning uchun davlat qat'iy qoida qo'yadi. Aniq raqamlar vaqt o'tishi bilan o'zgaradi, amaldagisini lex.uz dan tekshiring. Kod esa shu o'zgarishga tayyor bo'lsin.",

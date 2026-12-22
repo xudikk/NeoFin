@@ -15,7 +15,7 @@ const src = read('src/guide/models.js');
 const KINDS = [...src.slice(src.indexOf('const BUILDERS'), src.indexOf('export const KINDS')).matchAll(/^ {2}(\w+)\(k, c\)/gm)].map((m) => m[1]);
 const CARGO = ['msg', 'money', 'no'];
 const MAX_SAY = 110, MAX_TITLE = 42, MAX_TAG = 28, MIN_IZOH = 150; // sarlavha va asosiy gap qisqa, izoh esa yetarlicha to'liq
-const izoh = (x, w) => { const n = [...(x.izoh || []), ...(x.v === 'tiles' ? x.items.map((i) => i[2]) : [])].join(' ').replace(/<[^>]+>/g, '').length; if (n < MIN_IZOH) err(`${w}: izoh yo'q yoki qisqa (${n}): ${x.h}`); if (/\?/.test(x.h + x.say)) err(`${w}: so'roq belgisi faqat savolda bo'lsin: ${x.h}`); };
+const izoh = (x, w) => { const n = [...(x.izoh || []), ...(x.v === 'tiles' ? x.items.map((i) => i[2]) : []), ...(x.tips || []).map((i) => i[1])].join(' ').replace(/<[^>]+>/g, '').length; if (n < MIN_IZOH) err(`${w}: izoh yo'q yoki qisqa (${n}): ${x.h}`); if (/\?/.test(x.h + x.say)) err(`${w}: so'roq belgisi faqat savolda bo'lsin: ${x.h}`); };
 
 // ---- bekatlar
 uniq(CHAPTERS.map((c) => c.id), 'bekat');
@@ -77,6 +77,14 @@ for (const l of LESSONS) {
     izoh(c, w);
     if (c.v === 'big') img(c.img, w);
     if (c.v === 'tiles') { if (c.items.length > 6) err(`${w}: kartochka ko'p`); c.items.forEach((x) => { img(x[0], w); if (x[2].replace(/<[^>]+>/g, '').length > 210) err(`${w}: "${x[1]}" izohi uzun`); }); }
+    (c.tips || []).forEach(([t, d]) => { if (d.replace(/<[^>]+>/g, '').length > 210) err(`${w}: "${t}" izohi uzun`); });
+    if (c.v === 'seq') { c.who.forEach((x) => img(x[0], w)); if (c.who.length > 4) err(`${w}: qatnashchi ko'p`); c.msgs.forEach((m) => { if (!c.who[m.a] || !c.who[m.b]) err(`${w}: xabar egasi yo'q: ${m.x}`); }); }
+    if (c.v === 'graph') { const ids = c.nodes.map((n) => n.id); c.nodes.forEach((n) => n.img && img(n.img, w)); c.edges.flatMap((e) => e.slice(0, 2)).forEach((id) => { if (!ids.includes(id)) err(`${w}: tugun yo'q "${id}"`); }); }
+    if (c.v === 'book') c.rows.forEach((r) => { if (r.c.length !== c.cols.length) err(`${w}: katak soni mos emas: ${r.c[0]}`); });
+    if (c.v === 'phone' && c.screens.length > 3) err(`${w}: ekran ko'p`);
+    if (c.v === 'fix') c.rows.forEach((r) => img(r.img, w));
+    if (c.v === 'scale') [c.a, c.b].forEach((x) => img(x[0], w));
+    if (l.cards[i + 1]?.v === c.v && !['code', 'lab'].includes(c.v)) err(`${w}: ketma-ket ikki slayd bir xil turda (${c.v})`);
     if (c.v === 'path') c.nodes.forEach((x) => img(x[0], w));
     if (c.v === 'vs') [c.a, c.b].forEach((x) => { img(x[0], w); if (x[2].length > 3) err(`${w}: qator ko'p`); });
     if (c.v === 'code') { const n = c.src.split('\n').length; c.notes.forEach(([a, b]) => { if (a < 1 || b > n || a > b) err(`${w}: kod izohi satri noto'g'ri ${a}–${b} (${n})`); }); }

@@ -6,9 +6,9 @@ import { esc, fmtMoney } from '../util.js';
 import { icon } from '../icons.js';
 import { store } from '../state.js';
 import { shell, fill, pick, askHtml, fillAsk, paintAsk } from '../panel.js';
+import { VIEWS, drawEdges, pic } from './views.js';
 
 const PASS = 0.8;
-const pic = (x, cls = '') => (x[0] === '=' ? `<span class="glyph ${cls}">${esc(x.slice(1))}</span>` : `<img class="${cls}" src="/img/${x}.webp" alt="" width="384" height="384">`);
 
 const PLASTIC = [
   ['chip', 'Chip', "Kichik kompyuter. Har bir to'lovga yangi imzo yaratadi, shuning uchun nusxalash qiyin."],
@@ -59,7 +59,7 @@ export class Deck {
     this.el.prev.disabled = i === 0;
     this.el.next.firstElementChild.textContent = !last ? 'Keyingi' : this.opts.next ? 'Keyingi dars' : 'Darslar';
     this.el.dk.className = `dk v-${s.v}`; this.el.dk.innerHTML = ''; this.el.dk.scrollTop = 0;
-    this[`v_${s.v}`](s, this.el.dk);
+    if (VIEWS[s.v]) this.view(s, this.el.dk); else this[`v_${s.v}`](s, this.el.dk);
     this.opts.onSlide?.(i);
   }
 
@@ -78,6 +78,35 @@ export class Deck {
     const sel = (k) => { bs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.t === k))); pick(this.el.px, k); };
     this.side(s, { items, onItem: sel });
     bs.forEach((b) => { b.onclick = () => sel(+b.dataset.t); });
+  }
+  /** Mavzuga mos ko'rgazmalar (views.js) */
+  view(s, d) {
+    if (s.v === 'sort') { this.sorter(s, d); return; }
+    this.picker(s, d, VIEWS[s.v](s), s.tips || []);
+    if (s.v !== 'graph') return;
+    const g = d.querySelector('.gr');
+    this.ro = new ResizeObserver(() => drawEdges(g, s)); this.ro.observe(g);
+  }
+  /** Ajratish mashqi: javob berilgan yozuvlarning izohi o'ngda bittadan qo'shilib boradi */
+  sorter(s, d) {
+    d.innerHTML = VIEWS.sort(s);
+    const q = d.querySelector('.so-q'), bins = [...d.querySelectorAll('.so-bin')], done = [];
+    const ask = () => {
+      const x = s.items[done.length];
+      q.innerHTML = x ? `<small>${done.length + 1} / ${s.items.length}</small><b>${esc(x[0])}</b>` : `<b>${done.filter(Boolean).length} / ${s.items.length} to'g'ri</b><button class="small">${icon('again')}Qaytadan</button>`;
+      d.querySelectorAll('[data-bin]').forEach((b) => { b.disabled = !x; });
+      if (!x) q.querySelector('button').onclick = () => this.sorter(s, d);
+    };
+    d.querySelectorAll('[data-bin]').forEach((b) => {
+      b.onclick = () => {
+        const k = done.length, [text, right] = s.items[k], ok = +b.dataset.bin === right;
+        done.push(ok);
+        bins[right].querySelector('ul').insertAdjacentHTML('beforeend', `<li class="${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'no')}${esc(text)}</li>`);
+        this.side(s, { items: s.tips.slice(0, k + 1).reverse() }); pick(this.el.px, 0);
+        ask();
+      };
+    });
+    this.side(s); ask();
   }
   v_tiles(s, d) {
     this.picker(s, d, `<div class="tiles n${s.items.length}">${s.items.map(([im, t, , m], k) => `<button data-t="${k}" class="${m || ''}">${m ? `<i>${icon(m === 'ok' ? 'check' : 'no')}</i>` : ''}${pic(im)}<b>${esc(t)}</b></button>`).join('')}</div>`, s.items.map((x) => [x[1], x[2]]));

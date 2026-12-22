@@ -1,4 +1,4 @@
-import { big, tiles, vs, path, parts, lab, show, code } from './cards.js';
+import { big, tiles, vs, path, parts, code, lab, show, seq, time, stack, term, C } from './cards.js';
 
 export default {
   id: 'm2', title: "Karta va o'tkazmalar",
@@ -35,13 +35,13 @@ isValidCard('8600 4954 1234 5678'); // false`, [[3, 3, "Faqat raqamlarni qoldira
     { id: 'm2-l3', title: 'Kartadan kartaga', img: 'cards', cards: [
       show(['p2p', 'p2p-declined'], "150 000 so'm Alidan Valiga", "To'liq yo'lni ko'ring, keyin pul yetmagan holatni solishtiring."),
       path('Uchta muhim payt', "Avval ruxsat, keyin hisob, oxirida pul.", null, [['yes', 'Ruxsat', 'pul bloklanadi'], ['calendar', 'Kliring', 'kim kimga qarz'], ['central', 'Hisob-kitob', "pul ko'chadi"]]),
-      tiles('Bank javobi ikki raqamda', "Kod dasturlar uchun, yonidagi gap esa foydalanuvchi uchun.", [['=00', 'Ruxsat', '«Bajarildi»', 'ok'], ['=51', "Pul yetmaydi", "«Kartada mablag' yetarli emas»", 'no'], ['=54', "Muddati o'tgan", '«Karta muddati tugagan»', 'no'], ['=55', "PIN xato", "«PIN kod noto'g'ri»", 'no'], ['=61', 'Limit', '«Limitdan oshib ketdi»', 'no'], ['=91', 'Javob yo\'q', '«Bank vaqtincha javob bermayapti»', 'no']], { more: "Yana: 05 bank sababini aytmasdan rad etdi, 14 karta raqami noto'g'ri." }),
-      big('clock', "Javob kelmasa, natija noma'lum", "Noma'lum. Qayta yechmang, avval holatini so'rang.", { dev: true, more: "91 yoki timeout eng xavfli holat: pul yechilgan ham, yechilmagan ham bo'lishi mumkin. Bazada <code>FAILED</code> emas, <code>UNKNOWN</code> deb belgilang va status so'rovi yoki reversal bilan aniqlang." }),
+      term('Bank javobi ikki raqamda', 'Kod dasturlar uchun, yonidagi gap esa foydalanuvchi uchun.', [['00', 'Ruxsat', 'ok', 'Ruxsat', '«Bajarildi»'], ['51', 'Pul yetmaydi', 'no', 'Pul yetmaydi', "«Kartada mablag' yetarli emas»"], ['54', "Muddati o'tgan", 'no', "Muddati o'tgan", '«Karta muddati tugagan»'], ['55', 'PIN xato', 'no', 'PIN xato', "«PIN kod noto'g'ri»"], ['61', 'Limit', 'no', 'Limit', '«Limitdan oshib ketdi»'], ['91', "Javob yo'q", 'no', "Javob yo'q", '«Bank vaqtincha javob bermayapti»']], { more: "Yana: 05 bank sababini aytmasdan rad etdi, 14 karta raqami noto'g'ri." }),
+      seq("Javob kelmasa, natija noma'lum", "Noma'lum. Qayta yechmang, avval holatini so'rang.", [['phone', 'Ilova'], ['bank', 'Bank']], [[0, 1, "150 000 so'm yeching"], [1, 1, 'Pul yechildi'], [1, 0, "Javob yo'lda yo'qoldi", 'no'], [0, 0, "UNKNOWN: natija noma'lum"], [0, 1, "Shu to'lovning holatini ayting"], [1, 0, 'Bajarilgan', 'resp']], { dev: true, more: "91 yoki timeout eng xavfli holat: pul yechilgan ham, yechilmagan ham bo'lishi mumkin. Bazada <code>FAILED</code> emas, <code>UNKNOWN</code> deb belgilang va status so'rovi yoki reversal bilan aniqlang." }),
     ] },
     { id: 'm2-l4', title: 'Banklar qanday hisoblashadi?', img: 'calendar', cards: [
-      path('Bir to\'lovning uch bosqichi', "Pul faqat oxirgi bosqichda ko'chadi.", null, [['yes', 'Avtorizatsiya', 'soniyalar'], ['calendar', 'Kliring', 'kun oxiri'], ['cash', 'Hisob-kitob', 'shu yoki ertasi kun']], { more: "Hisob-kitob kuni <b>T+0</b> (shu kuni) yoki <b>T+1</b> (ertasi kuni) deb yoziladi." }),
-      vs('Bloklangan pul o\'zgarishi mumkin', 'Mehmonxona $200 bloklaydi, chiqishda $150 oladi.', ['lock', 'Kirishda', ['$200 bloklandi', 'Hali yechilmadi']], ['doc', 'Chiqishda', ['$150 yechildi', '$50 blokdan chiqdi']], { more: "Bloklash (<b>hold</b>) muddati odatda 7–30 kun. Do'kon yakuniy summani yubormasa, bank uni o'zi ochadi." }),
-      path('Netting: faqat farqi ko\'chadi', 'A dan B ga 100, B dan A ga 70. Demak, faqat 30 ko\'chadi.', 'money', [['bank', 'Bank A', '100 berishi kerak'], ['=30', 'Farqi', '100 − 70'], ['bank', 'Bank B', '70 berishi kerak']]),
+      time("Bir to'lovning uch bosqichi", "Pul faqat oxirgi bosqichda ko'chadi.", [[0, 'Soniyalar', "Avtorizatsiya: bank ruxsat berdi"], [55, 'Kun oxiri', 'Kliring: kim kimga qarz'], [100, 'Shu yoki ertasi kun', "Hisob-kitob: pul ko'chdi", 'ok']], [[0, 55, 'pul band', C.gold], [55, 100, 'banklar hisoblashadi', C.violet]], { more: 'Hisob-kitob kuni <b>T+0</b> (shu kuni) yoki <b>T+1</b> (ertasi kuni) deb yoziladi.' }),
+      stack("Bloklangan pul o'zgarishi mumkin", 'Mehmonxona $200 bloklaydi, chiqishda $150 oladi.', [['Kirishda', [['bloklandi', 200, '$200', C.gold]]], ['Chiqishda', [["bo'shadi", 50, '$50', C.grey], ['yechildi', 150, '$150', C.green]]]], { more: "Bloklash (<b>hold</b>) muddati odatda 7–30 kun. Do'kon yakuniy summani yubormasa, bank uni o'zi ochadi." }),
+      seq("Netting: faqat farqi ko'chadi", "A dan B ga 100, B dan A ga 70. Demak, faqat 30 ko'chadi.", [['bank', 'Bank A'], ['bank', 'Bank B']], [[0, 1, 'Qarzi: 100', 'resp'], [1, 0, 'Qarzi: 70', 'resp'], [0, 1, "Ko'chadigan pul: 100 − 70 = 30", 'money']]),
       lab('netting', "O'zingiz hisoblab ko'ring", "Olgan pulidan bergan pulini ayiring: + yoki − chiqadi."),
     ] },
   ],

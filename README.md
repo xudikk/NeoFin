@@ -37,7 +37,7 @@ Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'
 
 ## Darslik: 45 dars, slaydlarda
 
-Har slaydda bitta fikr: katta 3D rasm, harakat yoki tajriba. Yonida doim ochiq **Izoh**. Savollar bittadan, boshqa rangda chiqadi.
+Har slaydda bitta fikr va mavzuning o'ziga mos ko'rgazma: ketma-ketlik chizmasi, vaqt o'qi, daftar sahifasi, telefon ekrani, chek, holatlar chizmasi, tarozi, ajratish mashqi va boshqalar. Yonida doim ochiq **Izoh**. Savollar bittadan, boshqa rangda chiqadi.
 
 | Bo'lim | Darslar |
 |---|---|
@@ -136,6 +136,7 @@ src/
   guide/Stage.js       3D sahna: maket, kamera, yuklar harakati, yozuvlar
   guide/models.js      3D modellar (hammasi kodda yasaladi)
   content/m1…m7        DARSLIK SLAYDLARI (yordamchilar: content/cards.js), izohlar: content/izoh.js, savollar: content/quiz.js
+  content/views.js     mavzuga mos ko'rgazmalar (uslubi: views.css)
   content/Deck.js      dars ekrani: slayd turlari, savollar, natija
   widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, navbat, testlar, aylanma, bitmap, QR, kalkulyatorlar)
   state.js             natijalar (localStorage)
@@ -156,7 +157,7 @@ src-tauri/             ilova qobig'i (Rust)
 ] }
 ```
 
-Slayd turlari `src/content/cards.js` da: `big`, `tiles`, `vs`, `path`, `parts`, `share`, `code`, `lab`, `show`. Rasmlar `public/img` da, ular 3D modellardan `scripts/thumbs.mjs` bilan yasaladi.
+Slayd turlari `src/content/cards.js` da. Avval mavzuga mosini tanlang: `seq` (kim kimga nima yuboradi), `time` (vaqt o'qi), `book` (daftar), `stack` va `bars` (ulush va taqqoslash), `graph` (holatlar), `lanes` (ikki ish bir vaqtda), `phone`, `slip` (chek), `term` (kodlar), `sort` (ajratish mashqi), `fix` (muammo va yechim), `scale`, `nets`, `tacc`. Umumiylari: `big`, `tiles`, `vs`, `path`, `parts`, `share`, `code`, `lab`, `show`. Bir darsda ketma-ket ikki slayd bir xil turda bo'lmasin, `npm run check` buni tekshiradi. Rasmlar `public/img` da, ular 3D modellardan `scripts/thumbs.mjs` bilan yasaladi.
 
 ### Yangi bekat qo'shish
 
