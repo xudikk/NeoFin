@@ -2,12 +2,18 @@
 
 Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-22** (v0.4.0, reliz hali chiqarilmagan).
 
+## 0. Shu yerdan boshlang
+
+**Tayyor (2026-12-22, hammasi `main` da va saytda):** ko'rgazma, darslik, doim ochiq Izoh oynasi, lug'at. Foydalanuvchi ko'rib chiqdi: "hozircha hammasi yaxshi". O'zi so'ramaguncha ko'rinish va matnlarni qayta qurmang.
+
+**Keyingi ish: OVOZ.** Tafsiloti 5.1-bo'limda. Undan keyin: Android imzo kaliti va v0.4.0 relizi.
+
 ## 1. Loyiha maqsadi
 
 Fintechhub o'quv markazi (backend o'qituvchisi) uchun **"Fintech qanday ishlaydi"** mavzusidagi desktop darslik.
 Talablar (foydalanuvchidan):
 - GitHub'da **reliz** sifatida chiqadi, istagan odam yuklab oladi.
-- Mavzular **aniq ketma-ketlikda, to'liq va vizual**; iloji boricha **o'yin ko'rinishida, 3D** (masalan, kartadan kartaga pul qanday o'tishi, yo'llari ko'ringan holda).
+- Mavzular **aniq ketma-ketlikda, to'liq va vizual**; **3D ko'rgazma ko'rinishida** (dastlab o'yin so'ralgan edi, 1.1 ga qarang; masalan, kartadan kartaga pul qanday o'tishi, yo'llari ko'ringan holda).
 - Boshlang'ich o'quvchilar uchun: endpoint/POST/GET tushuntirishdan oldin real jarayonni ko'rsatish.
 - **Tauri + Rust** tanlandi (foydalanuvchi so'radi: tezroq va silliqroq bo'lsa). Electron'dan voz kechildi.
 - **Relizlar kalit bilan imzolanishi** shart.
@@ -33,6 +39,9 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 |---|---|
 | Ko'rgazma: 15 bekat, 122 qadam, 50 atama (`src/guide/`) | ✅ 152 slayd avtomatik o'tkazildi: 1360×820, 1080×680 (oddiy va katta yozuv), 375×760 |
 | Darslik: 7 modul, 27 dars, 109 slayd + 80 savol, 10 laboratoriya (`src/content/`) | ✅ 216 slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
+| Doim ochiq Izoh oynasi: 107 qadam va 109 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
+| Jonli sayt https://neofin-uz.netlify.app | ✅ v0.4.0 kodi (`main` ga push qilinsa, o'zi yangilanadi) |
+| Ovoz | ⏳ boshlanmagan: matn tayyor, yozuv kutilmoqda (5.1) |
 | Lug'at, sozlamalar, katta yozuv | ✅ |
 | Yangilanish paneli (`#banner`, sahifa almashsa ham qoladi, xatoda "Qayta urinish") | ⚠️ kod yozilgan, haqiqiy yangilanishda sinalmagan |
 | Tauri ilova va Android APK (v0.4.0) | ⚠️ hali yig'ilmagan (Rust kodi o'zgarmagan, faqat versiya) |
@@ -107,6 +116,24 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
    Teg push qilib bo'lmasa (masalan, cheklangan muhitdan): GitHub → Actions → Release → "Run workflow" (main) —
    teg `v` + `package.json` versiyasidan olinadi va reliz shu commitga bog'lanadi. v0.2.0 aynan shunday chiqarildi (run 50346411070).
 
+## 5.1 Keyingi ish: ovoz
+
+**Kelishilgan:** sun'iy ovoz emas, foydalanuvchining **o'z ovozi**. Telegram ovozli xabari (`.ogg`) bo'ladi.
+**Matn:** `docs/ovoz-matni.md` (`node scripts/voice-script.mjs` yasaydi; gaplar tartibi: kirish → har qadam → 3 xulosa). 182 gap, 15 bekat. Matn o'zgarsa, skriptni qayta ishga tushiring.
+**Hozirgi holat:** foydalanuvchidan 5-bekat ("Kartadan kartaga", 15 gap) sinov yozuvi kutilmoqda. Hali kelmagan.
+
+Avval hal qilinadigan savol: ovoz faqat qisqa gapni o'qisinmi (hozirgi matn, taxminan 8 000 belgi) yoki Izohni ham (yana 26 000 belgi atrofida)? Matn tuzilganda Izohlar hali yozilmagan edi.
+
+Reja:
+1. Yozuvni jimlik bo'yicha bo'lish (`ffmpeg silencedetect`; ffmpeg shu kompyuterda bor). Bo'laklar soni gaplar soniga teng bo'lishi shart, aks holda to'xtab, foydalanuvchidan so'rash.
+2. Ovoz balandligini tenglashtirish va `.mp3`/`.m4a` ga o'tkazish (`.ogg` eski Safari/macOS da ochilmasligi mumkin). Joyi: `public/ovoz/<bekat>/<raqam>`.
+3. `guide/Player.js`: ovozni yoqish/o'chirish tugmasi, tanlov `store.settings` da. "O'zi yursin" rejimi (`wait()`) ovoz tugashini kutsin. Brauzer ovozni faqat foydalanuvchi bosgandan keyin chiqaradi.
+4. Fayl yo'q bo'lsa, ko'rgazma ovozsiz ishlayversin. `npm run check` ga ovoz fayllari soni tekshiruvini qo'shish.
+5. `tauri.conf.json` CSP: `media-src` yozilmagan, `default-src 'self'` ishlaydi; ilovada albatta sinab ko'rish.
+6. Natijani foydalanuvchi tinglab tasdiqlaydi. Ovoz ochiq sayt va GitHub'da hammaga eshitilishini u biladi.
+
+Xom yozuvlarni repoga qo'shmang, faqat tayyor bo'laklarni.
+
 ## 6. Tekshirish usuli
 
 - `npm run check` — izohlar to'liqligi, balanslar, havolalar, versiyalar bir xilligi. `npm run build`.
@@ -114,10 +141,12 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 
 ## 7. Ma'lum muammolar va eslatmalar
 
-- **Commit trailer:** foydalanuvchi talabi — har bir commit oxirida `Co-authored-by: Xudoyberdi Egamberdiyev <xudikk.1@gmail.com>`; boshqa hech qanday co-author yoki vosita imzosi **qo'shilmaydi**. Tayyor ish to'g'ridan-to'g'ri `main` ga push qilinadi. (2026-12-18 da avvalgi commitlar shu talab bo'yicha qayta yozilgan va force-push qilingan.)
+- **Commit trailer:** foydalanuvchi talabi — har bir commit oxirida `Co-authored-by: Xudoyberdi Egamberdiyev <xudikk.1@gmail.com>`; boshqa hech qanday co-author yoki vosita imzosi **qo'shilmaydi**. Tayyor ish to'g'ridan-to'g'ri `main` ga push qilinadi. Shu kompyuterda `.git/hooks/commit-msg` begona imzoni o'chiradi; repo qayta klonlansa, uni qayta qo'yish kerak. (2026-12-18 da avvalgi commitlar shu talab bo'yicha qayta yozilgan va force-push qilingan.)
 - **Reliz CI saboqlari (v0.1.0):** (1) yangi draft API ro'yxatida darhol ko'rinmadi → `release_id` bo'sh, tauri-action "skipping all uploads" deb hech narsa yuklamadi, lekin job yashil bo'ldi. Tuzatildi: ID qayta urinish bilan olinadi, bo'sh bo'lsa build yiqiladi, publish barcha platforma fayllarini tekshiradi. (2) macOS runner ba'zan 15 daqiqa navbatda turib bekor qilinadi — `gh run rerun <id> --failed` yetarli (v0.2.0 da Apple Silicon job uchinchi urinishda ishladi).
 - `latest.json` dagi asosiy `windows-x86_64` yozuvi `.msi` ga ishora qiladi; NSIS (`-setup.exe`) o'rnatganlar `windows-x86_64-nsis` yozuvi orqali yangilanadi.
 
+- `git stash` da v0.1.0 davridagi eski mahalliy tuzatishlar turibdi, ularning keraklisi `main` da bor. Foydalanuvchidan so'ramasdan o'chirmang.
+- Dev server ko'p fayl birdan yozilganda yarim nusxani eslab qolishi mumkin ("does not provide an export" xatosi, bo'sh sahifa): serverni o'chirib yoqing.
 - Kod ranglash oddiy (regex): `content/Deck.js → paint`.
 - Uzbek hisob raqami tuzilishi (4.1-dars) soddalashtirilgan; real MFO/hisob formati bilan tekshirib chiqish foydali.
 - Real kompaniya nomlari (Uzcard, Humo, Visa, Payme, Click…) faqat matnda misol sifatida; 3D sahnalarda umumiy nomlar ishlatilgan. Logolar ishlatilmasin.
@@ -127,7 +156,7 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
 0. Android imzo secretlarini qo'shish (README → "Android kaliti") — keyingi APK eski ustidan o'rnatilishi uchun.
 
 1. Keyingi relizlar: versiyani oshirib (`package.json`, `tauri.conf.json`, `Cargo.toml`) yangi teg — o'rnatilgan ilovalar avtomatik yangilanishni taklif qiladi.
-2. Bekatlarga o'zbekcha ovozli izoh yozib qo'shish.
+2. **Ovoz** (navbatdagi ish, 5.1).
 3. Sinfda sinab ko'rish: qaysi qadamda savol ko'p tug'ilsa, o'sha gapni soddalashtirish.
 4. O'qituvchi bilan kontentni ko'rib chiqish (atamalar, mahalliy amaliyot, misollar).
 5. Yangi bekatlar: refund/chargeback, QR-to'lov, Open Banking, kredit karta va imtiyozli davr, sug'urta, soliqlar.

@@ -29,7 +29,7 @@
 2. Bank Aliga yiliga 18% to'lashga va'da berdi.
 3. Bank pulning hammasini tarqata olmaydi.
 4. Unga yangi pech kerak, lekin puli yetmaydi.
-5. Bekzod qarzni qaytara oladimi?
+5. Bekzod qarzni qaytara olishini aniqlaydi.
 6. Bekzod yiliga 26% to'laydi.
 7. Bekzod qarzni 2 340 000 so'm foizi bilan qaytardi.
 8. Ali 1 800 000 so'm foiz ishlab oldi.
@@ -118,7 +118,7 @@
 1. Internetda kartani hech kim ko'rmaydi. Egasini qanday tekshiradi?
 2. Xaridor «To'lash»ni bosdi.
 3. Raqam to'g'ridan-to'g'ri himoyalangan shlyuzga ketadi.
-4. Bu haqiqatan karta egasimi?
+4. To'layotgan odam karta egasi ekanini tekshirish kerak.
 5. Kod faqat karta egasining telefoniga keladi.
 6. Uni do'kon ham, shlyuz ham ko'rmaydi.
 7. Bank $40 ni band qildi va ruxsat berdi.
