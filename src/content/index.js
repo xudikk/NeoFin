@@ -9,8 +9,6 @@ import m7 from './m7-modern.js';
 
 export const MODULES = [m1, m2, m3, m4, m5, m6, m7];
 
-// Tekis ro'yxat: ketma-ketlik va qulf mantiqi uchun
+// Tekis ro'yxat: ketma-ketlik uchun
 export const LESSONS = MODULES.flatMap((m, mi) => m.lessons.map((l, li) => ({ ...l, module: m, mi, li })));
 export const lessonById = (id) => LESSONS.find((l) => l.id === id);
-export const XP_PER_LESSON = 50;
-export const XP_PER_CORRECT = 10;

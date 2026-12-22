@@ -1,12 +1,12 @@
 {
   "name": "NeoFin — Fintech qanday ishlaydi",
   "short_name": "NeoFin",
-  "description": "O'z fintech kompaniyangizni quring va pul qanday harakatlanishini animatsiyada ko'ring.",
+  "description": "Pul bank, karta va do'konlar orasida qanday yurishini 3D maketda qadam-baqadam ko'ring. Bepul, o'zbek tilida.",
   "lang": "uz",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070c17",
-  "theme_color": "#070c17",
+  "background_color": "#00463c",
+  "theme_color": "#00463c",
   "icons": [
     { "src": "/icon-256.png", "sizes": "256x256", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

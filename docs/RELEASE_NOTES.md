@@ -1,24 +1,27 @@
-## NeoFin v0.3.0 — Fintech quruvchi
+## NeoFin v0.4.0 — ko'rgazmali qo'llanma
 
-Birinchi sinaganlarning fikriga ko'ra NeoFin yangi g'oya atrofida qayta qurildi: endi asosiy o'yin — **o'z fintech kompaniyangizni qurish**, tushuntirish esa **"Pul yo'li"** animatsiyalarida.
+NeoFin endi o'yin emas, **ko'rsatib tushuntiradigan qo'llanma**: pul va xabar bir joydan ikkinchisiga ketma-ket boradi, ekranda bitta qisqa gap turadi.
 
 ### Yangi
-- 🏢 **Fintech quruvchi**: 24 oy, 300 mln so'mdan boshlab to'lov xizmatini quring. Komissiya va marketing qarorlari, 10 ta tizim, 15 ta hodisa, oylik hisobot va yakuniy baholash.
-- 📽 **Pul yo'li**: 6 ta qadam-baqadam animatsiya (kartadan kartaga, QR to'lov, antifrod, chargeback, idempotency, mijoz puli). Hodisalardan keyin va istalgan vaqtda ochiladi.
-- 💡 Har qarordan keyin "Nega shunday?" izohi va o'yinda uchragan mavzu bo'yicha dars darslikda qulfsiz ochiladi.
-- 🌐 **Sayt versiyasi** (Netlify uchun tayyor): brauzerda o'rnatmasdan ishlaydi, telefonda bosh ekranga qo'shish mumkin.
+- **15 ta bekat** yangi 3D maketda: pul qayerdan kelishidan aksiyagacha va server ichigacha.
+- **Batafsil** tugmasi: izoh, atama va dasturchilar uchun namuna.
+- **O'zi davom etadigan namoyish**, to'liq ekran va katta yozuv: dars va proyektor uchun.
+- **Lug'at**: 50 ta atama, har biri o'z qadamiga olib boradi.
+- "Firibgarni qanday tanish mumkin?" bekati.
 
-### Saqlanib qoldi
-- 🎮 3D o'yin "Pulning yo'li" (13 bob) va 📖 darslik (7 modul, 27 dars) — bosh sahifadan va menyudan ochiladi.
+### O'zgardi
+- Kuryer o'yini va "Fintech quruvchi" olib tashlandi. Darslar qulfsiz, XP va darajalar yo'q.
+- Imtihonni qayta topshirish mumkin, nishon saqlanadi.
+- Yangilanish xabari sahifa almashganda yo'qolmaydi.
 
 ### Qaysi faylni yuklab olish kerak?
 | Tizim | Fayl |
 |---|---|
-| Windows 10/11 | `NeoFin_0.3.0_x64-setup.exe` (yoki `.msi`) |
-| macOS (M1/M2/M3…) | `NeoFin_0.3.0_aarch64.dmg` |
-| macOS (Intel) | `NeoFin_0.3.0_x64.dmg` |
+| Windows 10/11 | `NeoFin_0.4.0_x64-setup.exe` (yoki `.msi`) |
+| macOS (M1/M2/M3…) | `NeoFin_0.4.0_aarch64.dmg` |
+| macOS (Intel) | `NeoFin_0.4.0_x64.dmg` |
 | Linux | `.AppImage`, `.deb` yoki `.rpm` |
-| Android 7+ | `NeoFin_0.3.0_android.apk` |
+| Android 7+ | `NeoFin_0.4.0_android.apk` |
 
 **Android:** APK ni telefonda oching. "Noma'lum manbalardan o'rnatish" so'ralsa, brauzerga ruxsat bering.
 

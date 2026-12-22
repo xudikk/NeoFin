@@ -1,7 +1,7 @@
 {
   "name": "neofin",
-  "version": "0.3.0",
-  "description": "NeoFin — Fintech qanday ishlaydi: fintech quruvchi o'yini, Pul yo'li animatsiyalari va 3D darslik",
+  "version": "0.4.0",
+  "description": "NeoFin — pul qanday yurishini 3D maketda ko'rsatadigan qo'llanma (Tauri ilova)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -9,7 +9,7 @@
     "tauri": "tauri",
     "app:dev": "tauri dev",
     "app:build": "tauri build",
-    "check": "node scripts/check-content.mjs && node scripts/check-sim.mjs"
+    "check": "node scripts/check-content.mjs"
   },
   "author": "",
   "license": "MIT",

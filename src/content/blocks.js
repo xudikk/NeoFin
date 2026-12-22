@@ -11,7 +11,7 @@ export const terms = (pairs) => ({ type: 'terms', pairs });
 export const analogy = (lt, lh, rt, rh) => ({ type: 'analogy', lt, lh, rt, rh });
 /** Oddiy oqim chizig'i: [['🏦', 'Bank'], ...] */
 export const flow = (items) => ({ type: 'flow', items });
-/** 3D sahna: scenarios.js dagi id; variants — sahna ichida almashtiriladigan ssenariylar */
+/** 3D ko'rgazma: guide/chapters.js dagi bekat id si; variants — almashtirib ko'riladigan bekatlar */
 export const scene = (id, variants) => ({ type: 'scene', id, variants });
 /** Interaktiv vidjet: widgets/index.js dagi nom */
 export const widget = (name) => ({ type: 'widget', name });

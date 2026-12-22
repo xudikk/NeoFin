@@ -91,9 +91,9 @@ export default {
           blocks: [
             p(`<h2>150 000 so'm Alidan Valiga qanday boradi?</h2>
               <p>Bu darslikning markaziy sahnasi. Ali — Bank A kartasi egasi, Vali — Bank B kartasi egasi. Ular turli banklarda, shuning uchun o'rtada <b>protsessing markazi</b> va oxirida <b>Markaziy bank</b> ishtirok etadi.</p>
-              <p>Yuqori o'ng burchakdagi ro'yxatdan <b>muvaffaqiyatsiz ssenariyni</b> ham tanlab ko'ring.</p>`),
+              <p>Maket ustidagi tugma bilan <b>pul yetmagan holatni</b> ham ko'ring.</p>`),
             scene('p2p', ['p2p', 'p2p-declined']),
-            callout('tip', '<p>Paket ranglari: <span style="color:#3b82f6">■ so\'rov</span>, <span style="color:#2ee6a6">■ javob</span>, <span style="color:#fbbf24">■ haqiqiy pul</span>, <span style="color:#f43f5e">■ rad etish</span>. Tugunlar ustidagi sariq raqamlar — balanslar; ular qaysi qadamda o\'zgarishini kuzating.</p>'),
+            callout('tip', '<p>Konvert — xabar, pul dastasi — haqiqiy pul. Qizil belgi — rad javobi. Bino ustidagi raqamlar balans: qaysi qadamda o\'zgarishini kuzating.</p>'),
           ],
         },
         {

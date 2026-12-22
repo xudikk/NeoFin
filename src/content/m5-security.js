@@ -10,7 +10,7 @@ export default {
         {
           title: 'Bankomatdagi PIN yo\'li',
           blocks: [
-            p(`<h2>PIN kodingizni hech kim bilmaydi — bank ham</h2><p>Quyidagi sahnada PIN qanday shifrlangan holda bankomatdan emitentgacha borishini kuzating. <b>HSM</b> — qizil "seyflar" — kalitlarni saqlaydigan maxsus qurilmalar.</p>`),
+            p(`<h2>PIN kodingizni hech kim bilmaydi — bank ham</h2><p>Quyidagi sahnada PIN qanday shifrlangan holda bankomatdan emitentgacha borishini kuzating. <b>HSM</b> — kalitlarni saqlaydigan maxsus seyf.</p>`),
             scene('atm'),
           ],
         },

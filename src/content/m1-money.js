@@ -106,9 +106,9 @@ export default {
         {
           title: 'Bitta bank ichida o\'tkazma — 3D',
           blocks: [
-            p(`<h2>Eng oddiy holat</h2><p>Ali va Vali bitta bankning mijozlari. Ali Valiga 200 000 so'm o'tkazadi. Quyidagi 3D sahnada ▶ ni bosing va kuzating: pul bank binosidan chiqadimi?</p>`),
+            p(`<h2>Eng oddiy holat</h2><p>Ali va Vali bitta bankning mijozlari. Ali Valiga 200 000 so'm o'tkazadi. «Boshlash»ni bosing va kuzating: pul bank binosidan chiqadimi?</p>`),
             scene('same-bank'),
-            callout('tip', '<p>Sichqoncha bilan sahnani aylantirish, g\'ildirak bilan yaqinlashtirish mumkin. <b>⛶</b> tugmasi — dars paytida proyektorga chiqarish uchun to\'liq ekran (Space — ijro, ← → — qadamlar).</p>'),
+            callout('tip', '<p>Maketni sichqoncha bilan aylantirish mumkin. To\'liq ekran tugmasi dars paytida proyektor uchun qulay.</p>'),
           ],
         },
         {

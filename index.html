@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070c17" />
+  <meta name="theme-color" content="#00463c" />
   <title>NeoFin — Fintech qanday ishlaydi</title>
-  <meta name="description" content="O'z fintech kompaniyangizni quring va pul qanday harakatlanishini animatsiyada ko'ring. Bepul, o'zbek tilida." />
+  <meta name="description" content="Pul bank, karta va do'konlar orasida qanday yurishini 3D maketda qadam-baqadam ko'ring. Bepul, o'zbek tilida." />
   <meta property="og:title" content="NeoFin — Fintech qanday ishlaydi" />
-  <meta property="og:description" content="O'z fintech kompaniyangizni quring va pul qanday harakatlanishini animatsiyada ko'ring." />
+  <meta property="og:description" content="Pul bank, karta va do'konlar orasida qanday yurishini 3D maketda qadam-baqadam ko'ring. Bepul, o'zbek tilida." />
   <meta property="og:image" content="/icon-512.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -16,30 +16,14 @@
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body>
-  <div id="app">
-    <header id="topbar">
-      <button class="ghost" id="btn-menu" aria-label="Menyu">☰</button>
-      <div class="brand-name" data-go="home">NeoFin</div>
-      <span id="topbar-xp" class="muted small"></span>
-    </header>
-    <div id="nav-shade"></div>
-    <aside id="sidebar">
-      <div class="brand" data-go="home">
-        <div class="brand-logo">N</div>
-        <div>
-          <div class="brand-name">NeoFin</div>
-          <div class="brand-sub">Fintech qanday ishlaydi</div>
-        </div>
-      </div>
-      <div id="player-card"></div>
-      <nav id="nav"></nav>
-      <div class="sidebar-foot">
-        <button class="ghost small" id="btn-settings">⚙ Sozlamalar</button>
-        <span id="app-version" class="muted small"></span>
-      </div>
-    </aside>
-    <main id="main"></main>
-  </div>
+  <header id="top">
+    <a class="logo" href="#/"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M5 12h30" stroke="currentColor" stroke-width="4"/><circle cx="6" cy="12" r="5" fill="#e6f5c8"/><circle cx="34" cy="12" r="5" fill="#f2b01e"/></svg>NeoFin</a>
+    <nav><a href="#/" data-p="">Ko'rgazma</a><a href="#/darslik" data-p="darslik">Darslik</a><a href="#/lugat" data-p="lugat">Lug'at</a></nav>
+    <span id="app-version"></span>
+    <button id="btn-settings" aria-label="Sozlamalar" title="Sozlamalar"></button>
+  </header>
+  <div id="banner"></div>
+  <main id="main"></main>
   <div id="toast-root"></div>
   <div id="modal-root"></div>
   <script type="module" src="/src/main.js"></script>

@@ -1,71 +1,71 @@
-// Kontent tekshiruvi: `npm run check`. Yangi dars/ssenariy qo'shgandan keyin ishga tushiring.
-// Tekshiradi: dars ID lari unikal, sahna va vidjet nomlari mavjud, test javob indekslari to'g'ri,
-// ssenariy qadamlaridagi tugunlar va balans kalitlari mavjud.
+// Kontent tekshiruvi: `npm run check`. Bekat yoki dars o'zgartirgandan keyin ishga tushiring.
+import { readFileSync } from 'node:fs';
 import { MODULES, LESSONS } from '../src/content/index.js';
-import { SCENARIOS } from '../src/scene/scenarios.js';
-import { NODE_KINDS_LIST } from './node-kinds.mjs';
-import { MISSIONS, buildMission, allCards } from '../src/game/missions.js';
+import { CHAPTERS, PARTS, balancesAt, glossary } from '../src/guide/chapters.js';
+import { WIDGETS } from '../src/widgets/index.js';
 
-const WIDGETS = ['luhn', 'ledger', 'idempotency', 'race', 'loan', 'deposit', 'multiplier', 'fx', 'fraud', 'netting'];
 const errors = [];
 const err = (m) => errors.push(m);
+const uniq = (list, what) => list.forEach((x, i) => { if (list.indexOf(x) !== i) err(`Takroriy ${what}: ${x}`); });
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
-const ids = new Set();
-for (const l of LESSONS) {
-  if (ids.has(l.id)) err(`Takroriy dars ID: ${l.id}`);
-  ids.add(l.id);
-  if (!l.steps?.length) err(`${l.id}: bosqich yo'q`);
-  l.steps.forEach((st, si) => st.blocks.forEach((b) => {
-    const where = `${l.id} / ${si + 1}-bosqich`;
-    if (b.type === 'scene') {
-      if (!SCENARIOS[b.id]) err(`${where}: sahna topilmadi "${b.id}"`);
-      (b.variants || []).forEach((v) => { if (!SCENARIOS[v]) err(`${where}: variant topilmadi "${v}"`); });
-    }
-    if (b.type === 'widget' && !WIDGETS.includes(b.name)) err(`${where}: vidjet topilmadi "${b.name}"`);
-    if (b.type === 'quiz') b.questions.forEach((q) => {
-      if (!(q.a >= 0 && q.a < q.opts.length)) err(`${where}: noto'g'ri javob indeksi — "${q.q}"`);
+// 3D model turlari (three.js ni yuklamasdan, matndan o'qiladi)
+const src = read('src/guide/models.js');
+const KINDS = [...src.slice(src.indexOf('const BUILDERS'), src.indexOf('export const KINDS')).matchAll(/^ {2}(\w+)\(k, c\)/gm)].map((m) => m[1]);
+const CARGO = ['msg', 'money', 'no'];
+const MAX_SAY = 110, MAX_TITLE = 42, MAX_TAG = 28; // "kam yozuv" qoidasi
+
+// ---- bekatlar
+uniq(CHAPTERS.map((c) => c.id), 'bekat');
+for (const c of CHAPTERS) {
+  const ids = c.nodes.map((n) => n.id), has = (id, w) => { if (!ids.includes(id)) err(`${w}: "${id}" binosi yo'q`); };
+  uniq(ids, `bino (${c.id})`);
+  if (!PARTS.includes(c.part)) err(`${c.id}: qism noma'lum`);
+  if (!LESSONS.some((l) => l.id === c.lesson)) err(`${c.id}: dars topilmadi "${c.lesson}"`);
+  if (c.sum?.length !== 3) err(`${c.id}: xulosa 3 ta gap bo'lishi kerak`);
+  if (c.intro.length > MAX_SAY) err(`${c.id}: kirish gapi uzun (${c.intro.length})`);
+  if (c.steps.at(-1).t !== 'ask') err(`${c.id}: oxirgi qadam savol bo'lishi kerak`);
+  c.nodes.forEach((n, i) => {
+    if (!KINDS.includes(n.kind)) err(`${c.id}/${n.id}: model yo'q "${n.kind}"`);
+    c.nodes.slice(i + 1).forEach((m) => { const d = Math.hypot(n.at[0] - m.at[0], n.at[1] - m.at[1]); if (d < 4.6) err(`${c.id}: ${n.id} va ${m.id} juda yaqin (${d.toFixed(1)})`); });
+  });
+  const start = balancesAt(c, -1), used = new Set();
+  c.steps.forEach((s, i) => {
+    const w = `${c.id}, ${i + 1}-qadam`;
+    if (s.t === 'ask') { if (!s.opts[s.a] || !s.why) err(`${w}: savol noto'g'ri`); return; }
+    if (!s.h || s.h.length > MAX_TITLE) err(`${w}: sarlavha yo'q yoki uzun: ${s.h}`);
+    if (!s.say || s.say.length > MAX_SAY) err(`${w}: gap yo'q yoki uzun (${s.say?.length})`);
+    [].concat(s.at || []).forEach((id) => { has(id, w); used.add(id); });
+    (s.t === 'move' ? [s] : s.moves || []).forEach((m) => {
+      has(m.from, w); has(m.to, w); used.add(m.from); used.add(m.to);
+      if (m.from === m.to || !CARGO.includes(m.kind)) err(`${w}: yuk noto'g'ri`);
+      if (!m.tag || m.tag.length > MAX_TAG) err(`${w}: yuk yozuvi yo'q yoki uzun: ${m.tag}`);
     });
-  }));
-}
-for (const sc of Object.values(SCENARIOS)) {
-  const nodes = new Set(sc.nodes.map((n) => n.id));
-  sc.nodes.forEach((n) => { if (!NODE_KINDS_LIST.includes(n.kind)) err(`${sc.id}: noma'lum kind "${n.kind}"`); });
-  sc.steps.forEach((s, i) => {
-    if (!nodes.has(s.from)) err(`${sc.id} qadam ${i + 1}: from "${s.from}" yo'q`);
-    if (s.to && !nodes.has(s.to)) err(`${sc.id} qadam ${i + 1}: to "${s.to}" yo'q`);
-    for (const [nid, obj] of Object.entries(s.bal || {})) {
-      if (!nodes.has(nid)) { err(`${sc.id} qadam ${i + 1}: bal tuguni "${nid}" yo'q`); continue; }
-      const init = sc.nodes.find((n) => n.id === nid).balances || {};
-      Object.keys(obj).forEach((k) => { if (!(k in init)) err(`${sc.id} qadam ${i + 1}: "${nid}" da boshlang'ich balans "${k}" yo'q`); });
-    }
+    if (s.t === 'split') { const t = s.parts.reduce((a, p) => a + p.n, 0); if (Math.abs(t - s.sum) > 0.001) err(`${w}: ulushlar yig'indisi ${t}, kerak ${s.sum}`); }
+    for (const [id, o] of Object.entries({ ...s.d, ...s.set })) { has(id, w); for (const k of Object.keys(o)) if (!(k in (start[id] || {}))) err(`${w}: ${id} da "${k}" balansi yo'q`); }
   });
+  ids.forEach((id) => { if (!used.has(id)) err(`${c.id}: "${id}" binosi hech qaysi qadamda qatnashmaydi`); });
+  if (!errors.length) c.steps.forEach((_, i) => { for (const [id, b] of Object.entries(balancesAt(c, i))) for (const [k, v] of Object.entries(b)) if (typeof v === 'number' && !(v >= 0)) err(`${c.id}, ${i + 1}-qadam: ${id} "${k}" = ${v}`); });
 }
-// o'yin missiyalari: ssenariy va bog'langan dars mavjud bo'lishi kerak
-const mids = new Set();
-for (const m of MISSIONS) {
-  if (mids.has(m.id)) err(`Takroriy missiya ID: ${m.id}`);
-  mids.add(m.id);
-  if (m.scenario && !SCENARIOS[m.scenario]) { err(`Bob ${m.id}: ssenariy topilmadi "${m.scenario}"`); continue; }
-  const b = buildMission(m);
-  const ids = new Set(b.nodes.map((n) => n.id));
-  b.nodes.forEach((n) => { if (!NODE_KINDS_LIST.includes(n.kind)) err(`${m.id}: noma'lum kind "${n.kind}"`); });
-  b.beats.forEach((x, i) => {
-    const w = `Bob ${m.id} beat ${i + 1}`;
-    if (x.t === 'quiz') { if (!(x.a >= 0 && x.a < x.opts.length)) err(`${w}: noto'g'ri javob indeksi`); return; }
-    if (x.t === 'split') { if (!x.parts?.length) err(`${w}: parts bo'sh`); return; }
-    if (x.t === 'flow') x.moves.forEach((mv) => { if (!ids.has(mv.from) || !ids.has(mv.to)) err(`${w}: flow tuguni yo'q ${mv.from}->${mv.to}`); });
-    else { if (!ids.has(x.from)) err(`${w}: from "${x.from}" yo'q`); if (x.to && !ids.has(x.to)) err(`${w}: to "${x.to}" yo'q`); }
-    for (const [nid, obj] of Object.entries(x.bal || {})) {
-      const n = b.nodes.find((k) => k.id === nid);
-      if (!n) { err(`${w}: bal tuguni "${nid}" yo'q`); continue; }
-      Object.keys(obj).forEach((k) => { if (!(k in (n.balances || {}))) err(`${w}: "${nid}" da boshlang'ich balans "${k}" yo'q`); });
-    }
+
+// ---- darslar
+uniq(LESSONS.map((l) => l.id), 'dars');
+for (const l of LESSONS) l.steps.forEach((st, i) => {
+  const w = `${l.id}, ${i + 1}-bosqich`;
+  st.blocks.forEach((b) => {
+    if (b.type === 'scene') [b.id, ...(b.variants || [])].forEach((id) => { if (!CHAPTERS.some((c) => c.id === id)) err(`${w}: bekat topilmadi "${id}"`); });
+    if (b.type === 'widget' && !WIDGETS[b.name]) err(`${w}: vidjet topilmadi "${b.name}"`);
+    if (b.type === 'quiz') { uniq(b.questions.map((q) => q.q), `savol (${w})`); b.questions.forEach((q) => { if (!q.opts[q.a]) err(`${w}: javob indeksi noto'g'ri: ${q.q}`); }); }
   });
-  if (!b.beats.some((x) => x.from || x.moves)) err(`Bob ${m.id}: boshlanish tuguni yo'q`);
-  if (!LESSONS.some((l) => l.id === m.lesson)) err(`Missiya ${m.id}: dars topilmadi "${m.lesson}"`);
-}
-const q = LESSONS.reduce((n, l) => n + l.steps.flatMap((s) => s.blocks).filter((b) => b.type === 'quiz').reduce((k, b) => k + b.questions.length, 0), 0);
-console.log(`Bilim kartalari: ${allCards().length}`);
-console.log(`Boblar: ${MISSIONS.length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}, ssenariylar: ${Object.keys(SCENARIOS).length}, test savollari: ${q}`);
+  // natija faqat oxirgi bosqichdagi testdan hisoblanadi
+  if (i < l.steps.length - 1 && st.blocks.some((b) => b.type === 'quiz')) err(`${w}: test oxirgi bosqichda bo'lishi kerak`);
+});
+
+// ---- versiyalar bir xil bo'lsin (reliz uchun)
+const v = JSON.parse(read('package.json')).version;
+const others = { 'package-lock.json': JSON.parse(read('package-lock.json')).version, 'tauri.conf.json': JSON.parse(read('src-tauri/tauri.conf.json')).version, 'Cargo.toml': read('src-tauri/Cargo.toml').match(/^version = "(.+)"/m)[1] };
+for (const [f, x] of Object.entries(others)) if (x !== v) err(`Versiya: package.json ${v}, ${f} ${x}`);
+
+console.log(`Bekatlar: ${CHAPTERS.length}, qadamlar: ${CHAPTERS.reduce((a, c) => a + c.steps.length, 0)}, atamalar: ${glossary().length}, modullar: ${MODULES.length}, darslar: ${LESSONS.length}`);
 if (errors.length) { console.error('XATOLAR:\n - ' + errors.join('\n - ')); process.exit(1); }
-console.log('✅ Kontent to\'g\'ri');
+console.log("Kontent to'g'ri");

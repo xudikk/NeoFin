@@ -4,9 +4,9 @@
 
 # NeoFin — Fintech qanday ishlaydi
 
-**O'z fintech kompaniyangizni quring va "Pul yo'li" animatsiyasida orqada nima bo'layotganini ko'ring. Yana: 3D kuryer o'yini va to'liq darslik.**
+**Pul bank, karta va do'konlar orasida qanday yurishini 3D maketda qadam-baqadam ko'rsatadigan o'quv qo'llanma. Kam yozuv, ko'p harakat.**
 
-**▶ [Saytda o'ynash: neofin-uz.netlify.app](https://neofin-uz.netlify.app)**
+**▶ [Saytda ko'rish: neofin-uz.netlify.app](https://neofin-uz.netlify.app)**
 
 Fintechhub o'quv markazi uchun · Brauzer (sayt) · Windows · macOS · Linux · **Android** · Oflayn ishlaydi · Bepul (MIT)
 
@@ -14,58 +14,25 @@ Fintechhub o'quv markazi uchun · Brauzer (sayt) · Windows · macOS · Linux ·
 
 ---
 
-## 30 soniyada
+## Qanday ishlaydi?
 
-1. Saytni oching yoki [Releases](../../releases/latest) sahifasidan o'z qurilmangiz uchun ilovani yuklab oling.
-2. **🚀 Kompaniyani boshlash** ni bosing: sizda 300 mln so'm va to'lov ilovasi g'oyasi bor.
-3. Har oy komissiya va marketingni tanlang, kerakli tizimlarni quring (litsenziya, SMS-kod, antifrod, QR to'lov...) va **Oyni yakunlash** ni bosing.
-4. Hodisalarga javob bering. Har qarordan keyin **💡 Nega shunday?** izohi va **📽 Pul yo'li** animatsiyasi chiqadi, bog'liq dars esa darslikda ochiladi.
+1. Saytni oching yoki [Releases](../../releases/latest) sahifasidan ilovani yuklab oling.
+2. **Ko'rishni boshlash** ni bosing. Yuk (xabar yoki pul) bir binodan ikkinchisiga ketma-ket boradi, ekranda bitta qisqa gap turadi.
+3. Ko'proq bilmoqchi bo'lsangiz, **Batafsil** ni bosing: izoh, yangi atama va dasturchilar uchun namuna shu yerda.
 
-## Fintech quruvchi (asosiy o'yin)
+Ranglar doim bir xil ma'noda: **ko'k konvert** — xabar, **oltin yozuvli pul dastasi** — haqiqiy pul, **qizil** — rad javobi.
 
-24 oy ichida to'lov xizmatini noldan quring. Kassa, mijozlar, **ishonch** va **regulyator** ko'rsatkichlarini muvozanatda ushlang:
+## Ko'rgazma: 15 ta bekat
 
-- **Qarorlar:** komissiya (0,3–3%) va oylik marketing. Kam komissiya ko'p mijoz olib keladi, lekin firibgarlik zararini qoplamasligi mumkin.
-- **10 ta tizim:** Markaziy bank litsenziyasi, KYC, SMS-kod va tokenizatsiya, antifrod, Humo/Uzcard, QR to'lov, ledger + idempotency, zaxira server, 24/7 qo'llab-quvvatlash, keshbek.
-- **15 ta hodisa:** firibgarlar hujumi, "bank xodimi" qo'ng'iroqlari, Markaziy bank tekshiruvi, server yiqilishi, pul ikki marta yechilishi, raqobatchi 0% komissiya, chargeback, investorlar...
-- **Oylik hisobot:** daromad, firibgarlik zarari, xarajatlar va foyda — unit-iqtisodiyotni o'z ko'zingiz bilan ko'rasiz.
-- **📽 Pul yo'li:** 6 ta qadam-baqadam animatsiya — kartadan kartaga o'tkazma, do'konda QR to'lov, antifrod firibgarni to'xtatadi, chargeback, idempotency, mijoz puli qayerda turadi.
-- **Yakun:** kompaniya bahosi, ulushingiz qiymati, o'rgangan atamalaringiz va siz uchun ochilgan darslar.
-
-## 3D o'yin: Pulning yo'li
-
-NeoFin — **"Pulning yo'li"** kampaniyasi: pul Markaziy bankda paydo bo'lishidan boshlab bank, karta, do'kon, chet el va oxirida aksiyalar bozorigacha qanday yo'l bosishini o'yinchi **o'zi yurib, ko'rib va tushunib** o'tadi. Bundan tashqari to'liq darslik ham bor.
-
-Har bir bob 5 xil "beat"dan quriladi:
-
-| Beat | O'yinda nima bo'ladi |
+| Qism | Bekatlar |
 |---|---|
-| 💬 **Suhbat** | Binoga borasiz, u yerdagi odam (Markaziy bank raisi, bank menejeri, broker...) tushuntiradi va sizga **📘 bilim kartasi** beradi |
-| 📦 **Yetkazish** | So'rov, javob yoki pulni bir binodan olib, keyingisiga yetkazasiz (uchinchi shaxs, WASD + sichqoncha) |
-| 🎬 **3D pul oqimi** | Kamera tepaga ko'tariladi, oltin tangalar yo'llar bo'ylab uchadi, balanslar o'zgaradi |
-| 📊 **Kim qancha oldi?** | Komissiya yoki foyda kimlarga bo'linganini ustunli diagrammada ko'rsatadi |
-| ❓ **Savol** | Tushunganingizni tekshiradi: to'g'ri bo'lsa ball, xato bo'lsa tushuntirish |
+| Pul va bank | Pul qayerdan keladi? · Bank qanday pul topadi? · Bir bank ichida o'tkazma |
+| Karta | Karta ortida kimlar bor? · Kartadan kartaga · Pul yetmasa nima bo'ladi? |
+| To'lovlar | Do'konda karta bilan to'lash · Internetda to'lash · Bankomat va PIN · Firibgarni qanday tanish mumkin? |
+| Katta pul | Chet elga pul yuborish · Bankning bir yili · Aksiya nima? |
+| Dasturchi uchun | To'lov server ichida · Internet uzilib qolsa |
 
-Yana: dispetcher savollari ("paketni qayerga olib borasiz?"), timeout (kod 91), ko'chadagi **firibgarlar** (SMS-kod, fishing, moliyaviy piramida), balanslar paneli, minikarta, yulduzlar, XP va **Bilim kitobi** (34 ta karta).
-
-### Kampaniya: 13 bob
-
-| Qism | Bob | Nimani tushunasiz |
-|---|---|---|
-| I. Pul asoslari | 🪙 Pul qayerdan paydo bo'ladi? | Fiat pul, Markaziy bank, korr. hisob, ish haqi, bankomat, inkassatsiya, inflyatsiya, asosiy stavka |
-| | 🏦 Bank qanday pul topadi? | Depozit, majburiy zaxira, kredit, skoring, foiz marjasi, foizning taqsimoti, dividend |
-| II. Kartalar va o'tkazmalar | 💳 Karta: emitent, ekvayer, protsessing | Emitent, BIN, merchant, ekvayer, protsessing, to'lov tizimi |
-| | 🔀 Kartadan kartaga | P2P zanjiri, hold, kliring, hisob-kitob + **750 so'm komissiya kimga?** |
-| | ⛔ Mablag' yetarli emas | Rad etish qayerda bo'ladi (kod 51) |
-| III. Savdo va to'lovlar | 🏪 Do'kondagi xarid | POS, MDR, interchange, keshbek manbai + **$100 qanday bo'linadi** |
-| | 🌐 Internet-do'kon va 3-D Secure | PSP, tokenlash, 3DS, webhook, fishing |
-| | 🏧 Bankomat va PIN seyfi | PIN-blok, HSM + bankomat komissiyasi taqsimoti |
-| IV. Xalqaro | 🛰 Xalqaro o'tkazma | SWIFT, nostro/vostro + zanjirdagi banklar komissiyasi |
-| V. Bank va investitsiya | 📊 Bankning foydasi qayerdan? | Daromad manbalari, xarajatlar, kapital, dividend |
-| | 📈 Aksiyalar: oddiy va imtiyozli | IPO, birja, broker, depozitariy, oddiy va imtiyozli aksiya, dividend, risk |
-| VI. Dasturchi yo'li | ⚙️ Backend ichida · 🔁 Takroriy so'rov | Gateway, Redis, PostgreSQL, outbox, Kafka, idempotency |
-
-Har bir bobdan keyin tegishli **dars** ochiladi (matn, 3D sxemalar, laboratoriyalar, testlar).
+Har bekat bitta savolga javob beradi va 3 ta gaplik xulosa bilan tugaydi. **Lug'at** sahifasida 50 ta atama bor: bosilsa, u uchragan qadam ochiladi.
 
 ## Darslik (7 modul, 27 dars)
 
@@ -79,7 +46,7 @@ Har bir bobdan keyin tegishli **dars** ochiladi (matn, 3D sxemalar, laboratoriya
 | 6 | ⚙️ Backend dasturchi uchun fintech | Pul va ledger dizayni · Idempotency · Konkurentlik · Arxitektura · API + amaliy loyiha | 3D: backend ichki oqimi + takroriy so'rov · idempotency va race condition laboratoriyalari |
 | 7 | 🚀 Kredit, depozit, zamonaviy fintech | Kredit/depozit matematikasi · Open Banking, BNPL · Blokcheyn · **Aksiyalar va fond bozori** · Yakuniy imtihon | kredit va depozit kalkulyatorlari |
 
-O'yin elementlari: XP, darajalar ("Yangi mijoz" → "Markaziy bank raisi"), modul nishonlari, 80 ta test savoli. Darslar ketma-ket ochiladi; o'qituvchi **⚙ Sozlamalar → Barcha darslarni ochish** bilan qulflarni olib tashlay oladi.
+80 ta test savoli bor. Hamma dars ochiq, testni qayta topshirish mumkin (eng yaxshi natija saqlanadi). Yakuniy imtihondan 80% olgan o'quvchiga "Fintech arxitektori" nishoni beriladi.
 
 ## Yuklab olish
 
@@ -129,10 +96,9 @@ Sayt bilan ilovaning yagona farqi: saytda avto-yangilanish o'rniga "📥 Ilovani
 
 ## O'qituvchi uchun
 
-- O'yinni proyektorda ko'rsating: bitta o'quvchi boshqaradi, qolganlar dispetcher savollariga javob beradi.
-- Darslikdagi 3D sxemani **⛶** tugmasi bilan to'liq ekranga chiqaring (proyektor uchun). **Space** — ijro/pauza, **← →** — qadamlar, **Esc** — chiqish.
-- Pastdagi slayder bilan tezlikni sekinlashtiring va har qadamda "keyin nima bo'ladi?" deb so'rang.
-- Darslar orasida **PageDown / PageUp** bilan yurish mumkin.
+- **F** — to'liq ekran, **← →** — qadamlar, **Space** — o'zi davom etadi, **R** — qadamni qayta ko'rsatish, **B** — batafsil.
+- Har qadamdan oldin so'rang: "Endi pul qayerga boradi?"
+- Orqa qatorlar uchun: Sozlamalar → **Katta yozuv**. Kompyuter sekin bo'lsa: **Grafika sifati → Past**.
 - 6.5-darsda o'quvchilar uchun **"MiniPay"** amaliy loyihasi bor (ledger, idempotency, race condition, reconciliation).
 
 ## Dasturchilar uchun
@@ -151,29 +117,24 @@ Talablar: Node.js 20+, Rust (stable), Windows'da MSVC Build Tools + WebView2 (Wi
 
 Android APK ni lokal yig'ish (ixtiyoriy, odatda buni GitHub Actions qiladi): Android Studio (SDK + NDK), JDK 17, so'ng `npx tauri android init` va `npx tauri android build --apk`.
 
-**Yengillik:** 3D dvigatel (three.js) faqat o'yin yoki 3D sahnali dars ochilganda yuklanadi, shuning uchun ilova tez ochiladi. Telefonda grafika boshidan "past" rejimda (soyasiz), ⚙ Sozlamalarda o'zgartirish mumkin.
+**Yengillik:** three.js faqat 3D kerak bo'lganda yuklanadi. Har bir bino 3 ta mesh'ga birlashtirilgan. Telefonda grafika boshidan "past".
 
 ### Tuzilma
 
 ```
 src/
-  main.js              marshrutlash, yon panel, bosh sahifa, dars sahifasi, sozlamalar
-  lesson.js            bloklarni chizish (matn, jadval, test, 3D sahna, vidjet)
-  state.js             progress, XP, darajalar (localStorage)
-  updater.js           avto-yangilanish (imzo tekshiruvi bilan; Android'da o'chiq)
-  util.js              yordamchilar: esc, pul formati, toast, modal, isTouch (telefonmi)
-  game/Game.js         KURYER O'YINI: kamera, boshqaruv, missiya mantig'i, dialoglar, HUD, minikarta, firibgarlar
-  game/city.js         shahar: binolar, yo'llar, bezak uylar, daraxtlar, mashinalar
-  game/player.js       personaj (odamcha) va yurish animatsiyasi
-  game/missions.js     KAMPANIYA: 13 bob (beat'lar: suhbat, yetkazish, pul oqimi, taqsimot, savol), bilim kartalari, firibgar dialoglari
-  content/             DARSLAR: m1-money.js … m7-modern.js, blocks.js (yordamchilar)
-  scene/FlowScene.js   3D dvigatel: tugunlar, yo'llar, paketlar, balanslar, boshqaruv
-  scene/models.js      3D modellar (bank, telefon, protsessing, HSM, bankomat…) — faqat primitivlar
-  scene/scenarios.js   3D SSENARIYLAR: tugunlar + qadamlar ro'yxati
-  widgets/             laboratoriyalar va o'yinlar
-src-tauri/             Rust qobig'i, tauri.conf.json, ikonkalar, capabilities (default — hamma joyda, desktop — faqat kompyuterda)
-scripts/check-content.mjs  kontent validatori
-.github/workflows/release.yml  teg → imzolangan reliz (Win/macOS/Linux/Android)
+  main.js              sahifalar: bosh sahifa, bekat, darslik, lug'at, sozlamalar
+  guide/chapters.js    KO'RGAZMA MATNI: 15 bekat, qadamlar, atamalar, balanslar
+  guide/Player.js      ko'rgazma ekrani: matn, tugmalar, Batafsil, savol, avtomatik namoyish
+  guide/Stage.js       3D sahna: maket, kamera, yuklar harakati, yozuvlar
+  guide/models.js      3D modellar (hammasi kodda yasaladi)
+  content/             darslik: 7 modul
+  lesson.js            dars bloklari
+  widgets/             laboratoriyalar (Luhn, ledger, idempotency, race, kalkulyatorlar)
+  state.js             natijalar (localStorage)
+  updater.js           ilovaning avtomatik yangilanishi
+scripts/check-content.mjs   kontent tekshiruvi (npm run check)
+src-tauri/             ilova qobig'i (Rust)
 ```
 
 ### Yangi dars qo'shish
@@ -186,7 +147,7 @@ scripts/check-content.mjs  kontent validatori
     { title: 'Kirish', blocks: [
       p('<h2>Sarlavha</h2><p>Matn…</p>'),
       callout('tip', '<p>Maslahat</p>'),
-      scene('p2p'),                      // scenarios.js dagi id
+      scene('p2p'),                      // guide/chapters.js dagi bekat id si
       widget('luhn'),                    // widgets/index.js dagi nom
       quiz([{ q: 'Savol?', opts: ['A', 'B'], a: 1, why: 'Izoh' }]),
     ] },
@@ -194,11 +155,9 @@ scripts/check-content.mjs  kontent validatori
 }
 ```
 
-### Yangi ssenariy va missiya qo'shish
+### Yangi bekat qo'shish
 
-1. `src/scene/scenarios.js` da tugunlar va qadamlarni yozing (formati fayl boshida izohlangan) va `SCENARIOS` ro'yxatiga qo'shing. Bitta ssenariy ham darslikdagi 3D sxemada, ham o'yin shahrida ishlaydi.
-2. `src/game/missions.js` ga bob qo'shing: ssenariyga tayanib (`scenario` + `before`/`after` beat'lar) yoki o'z tugunlari bilan (`nodes` + `beats`). Beat formati fayl boshida izohlangan.
-3. `npm run check`.
+`src/guide/chapters.js` da binolar (`nodes`) va qadamlarni (`steps`) yozing, `CHAPTERS` ro'yxatiga qo'shing. Format fayl boshida izohlangan. Keyin `npm run check`: u gap uzunligini (110 belgigacha), balanslar manfiy bo'lmasligini, taqsimot yig'indisini va binolar orasidagi masofani tekshiradi.
 
 ## Litsenziya
 
