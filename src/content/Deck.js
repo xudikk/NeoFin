@@ -69,8 +69,6 @@ export class Deck {
   }
 
   // ------------------------------------------------------------------ slayd turlari
-  v_big(s, d) { d.innerHTML = pic(s.img); this.side(s); }
-
   /** Sahnadagi tugma va o'ngdagi izoh bir-biriga bog'langan: qaysi biri bosilsa ham ikkalasi ajralib ko'rinadi */
   picker(s, d, html, items) {
     d.innerHTML = html;
@@ -108,41 +106,11 @@ export class Deck {
     });
     this.side(s); ask();
   }
-  v_tiles(s, d) {
-    this.picker(s, d, `<div class="tiles n${s.items.length}">${s.items.map(([im, t, , m], k) => `<button data-t="${k}" class="${m || ''}">${m ? `<i>${icon(m === 'ok' ? 'check' : 'no')}</i>` : ''}${pic(im)}<b>${esc(t)}</b></button>`).join('')}</div>`, s.items.map((x) => [x[1], x[2]]));
-  }
-  v_parts(s, d) {
-    this.picker(s, d, `<div class="parts">${s.items.map(([x, t], k) => `<button data-t="${k}" style="--h:${[212, 265, 152, 28][k % 4]}"><code>${esc(x)}</code><b>${esc(t)}</b></button>`).join('')}</div>`, s.items.map((x) => [x[1], x[2]]));
-  }
   v_plastic(s, d) {
     const b = (id, inner) => `<button data-t="${PLASTIC.findIndex((x) => x[0] === id)}" class="p-${id}" aria-label="${esc(PLASTIC.find((x) => x[0] === id)[1])}">${inner}</button>`;
     this.picker(s, d, `<div class="plastics">
       <div class="plastic"><span class="p-bank">Bank A</span>${b('chip', '<i></i>')}${b('nfc', '<svg viewBox="0 0 24 24"><path d="M6 8a8 8 0 0 1 0 8M10 6a12 12 0 0 1 0 12M14 4a16 16 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')}${b('num', '8600 4954 1234 5679')}${b('date', '09/29')}<span class="p-name">ALI ALIYEV</span></div>
       <div class="plastic back">${b('mag', '')}<span class="p-sign"></span>${b('cvv', '123')}</div></div>`, PLASTIC.map((x) => [x[1], x[2]]));
-  }
-
-  v_vs(s, d) {
-    const col = ([im, t, li]) => `<div>${pic(im)}<h3>${esc(t)}</h3><ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-    d.innerHTML = `<div class="vs">${col(s.a)}${col(s.b)}</div>`;
-    this.side(s);
-  }
-
-  v_path(s, d) {
-    d.innerHTML = `<div class="way n${s.nodes.length}">${s.nodes.map(([im, t, x], k) => `<div class="stop" style="animation-delay:${s.cargo ? 0 : k * 0.45}s">${pic(im)}<b>${esc(t)}</b>${x ? `<span>${esc(x)}</span>` : ''}</div>`).join(`<div class="arrow">${icon('right')}</div>`)}${s.cargo ? `<img class="mover" src="/img/${s.cargo === 'money' ? 'cash' : 'letter'}.webp" alt="">` : ''}</div>`;
-    this.side(s);
-    if (!s.cargo) return;
-    const way = d.firstChild, mover = way.querySelector('.mover'), stops = [...way.querySelectorAll('.stop')];
-    const run = () => {
-      this.anim?.cancel();
-      const R = way.getBoundingClientRect(), n = stops.length;
-      const at = stops.map((x) => { const r = x.firstElementChild.getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.top - R.top + r.height / 2]; });
-      // har bekatda biroz to'xtaydi, keyin navbatdagisiga yuradi
-      const kf = at.flatMap(([x, y], k) => [0, 0.45].map((w) => ({ transform: `translate(${x}px,${y}px) translate(-50%,-50%)`, offset: Math.min(1, (k + w) / (n - 0.55)), easing: w ? 'ease-in-out' : 'linear' })));
-      kf[kf.length - 1].offset = 1;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { mover.style.transform = kf.at(-1).transform; return; }
-      this.anim = mover.animate(kf, { duration: n * 1500, iterations: Infinity });
-    };
-    this.ro = new ResizeObserver(run); this.ro.observe(way);
   }
 
   v_share(s, d) {
@@ -227,7 +195,7 @@ export class Deck {
 
   clean() {
     clearTimeout(this.timer); this.token = null; this.stepIn = null;
-    this.anim?.cancel(); this.anim = null; this.ro?.disconnect(); this.ro = null;
+    this.ro?.disconnect(); this.ro = null;
     this.stage?.dispose(); this.stage = null;
   }
   dispose() { this.clean(); window.removeEventListener('keydown', this.onKey); }

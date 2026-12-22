@@ -1,4 +1,4 @@
-import { tiles, vs, code, lab, show, seq, book, graph, term, fix } from './cards.js';
+import { code, lab, show, seq, book, graph, term, fix, panes, check, stairs } from './cards.js';
 import { accounts, balance, queue, testing } from './m6-ledger.js';
 
 export default {
@@ -14,8 +14,8 @@ Decimal('0.3')
 
 # 150 750,00 so'm, tiyinda
 amount_tiyin = 15_075_000`, [[1, 2, "<b>float</b> o'nlik kasrni aniq saqlay olmaydi. Millionlab amalda tiyinlar yo'qoladi."], [4, 6, '<b>Decimal</b> aniq hisoblaydi.'], [8, 9, "Eng ishonchlisi: eng kichik birlikda butun son. So'm emas, tiyin."]]),
-      tiles('Pul uchun 4 qoida', "Bularni boshidan qiling, keyin o'zgartirish qiyin.", [['coins', 'Butun son', '<code>BIGINT</code> (tiyin) yoki <code>NUMERIC(19,4)</code>.'], ['globe', 'Valyutasi yonida', "<code>amount</code> va <code>currency</code> doim birga: 100 so'm 100 dollar emas."], ['scales', 'Yaxlitlash qoidasi', 'Yarim tiyin qayerga ketishini oldindan belgilang.'], ['letter', 'JSONda matn', "JavaScript juda katta sonlarda adashadi. Summani string qilib bering."]], { dev: true }),
-      vs("Balansni o'zgartirmang, yozuv qo'shing", "Shunda har bir so'm qayerdan kelganini ko'rsatish mumkin.", ['no', 'UPDATE balance', ["Tarix yo'q", 'Xatoni topib bo\'lmaydi']], ['ledger', 'INSERT entries', ["Har o'zgarish yozilgan", "Balans = yozuvlar yig'indisi"]], { dev: true }),
+      check('Pul uchun 4 qoida', "Bularni boshidan qiling, keyin o'zgartirish qiyin.", [["Butun son", '<code>BIGINT</code> (tiyin) yoki <code>NUMERIC(19,4)</code>.', '1'], ['Valyutasi yonida', "<code>amount</code> va <code>currency</code> doim birga: 100 so'm 100 dollar emas.", '2'], ['Yaxlitlash qoidasi', 'Yarim tiyin qayerga ketishini oldindan belgilang.', '3'], ['JSONda matn', 'JavaScript juda katta sonlarda adashadi. Summani string qilib bering.', '4']], { dev: true }),
+      panes("Balansni o'zgartirmang, yozuv qo'shing", "Shunda har bir so'm qayerdan kelganini ko'rsatish mumkin.", [['Faqat oxirgi raqam', 'UPDATE accounts\n   SET balance = 450000\n WHERE id = 7;', "Tarix yo'q, xatoni topib bo'lmaydi", 'no'], ["Har o'zgarish yozilgan", 'INSERT INTO entries\n  (account_id, amount)\nVALUES (7, -50000);', "Balans = yozuvlar yig'indisi", 'ok']], { dev: true }),
       code('Uchta jadval yetarli', 'Hisob, amal va uning yozuvlari.', `CREATE TABLE accounts (
   id       BIGSERIAL PRIMARY KEY,
   type     TEXT NOT NULL,
@@ -61,8 +61,8 @@ async def create_transfer(body: TransferIn, idem_key: str = Header(alias="Idempo
     ] },
     { id: 'm6-l3', title: "Ikki so'rov bir vaqtda", img: 'clock', cards: [
       lab('race', "100 000 dan ikki kishi 80 000 oladi", "Uchala usulni ishga tushirib, natijasini solishtiring."),
-      vs('Qulflashning ikki yo\'li', "Kutdirish yoki qayta urinish.", ['lock', 'Oldindan qulflash', ['SELECT … FOR UPDATE', 'Boshqalar kutadi']], ['swap', 'Versiyani tekshirish', ['WHERE version = 7', "O'zgargan bo'lsa, qaytadan"]], { dev: true, more: "Birinchisi pessimistik, ikkinchisi optimistik qulf deyiladi." }),
-      tiles('ACID: bazaning 4 va\'dasi', "Pul bilan ishlashda to'rttalasi ham kerak.", [['=A', 'Hammasi yoki hech narsa', "Pul bir hisobdan ayrilib, ikkinchisiga qo'shilmay qolmaydi."], ['=C', 'Qoidalar buzilmaydi', 'Masalan, balans manfiy bo\'lmaydi.'], ['=I', "Bir-biriga xalaqit bermaydi", "Yarim bajarilgan ish boshqalarga ko'rinmaydi."], ['=D', "Saqlandi, demak saqlandi", "Server o'chsa ham yo'qolmaydi."]], { dev: true }),
+      panes("Qulflashning ikki yo'li", 'Kutdirish yoki qayta urinish.', [['Oldindan qulflash', 'SELECT * FROM accounts\n WHERE id = 7\n   FOR UPDATE;', 'Boshqalar navbat kutadi'], ['Versiyani tekshirish', 'UPDATE accounts\n   SET balance = 20000,\n       version = 8\n WHERE id = 7\n   AND version = 7;', "0 qator o'zgarsa, boshidan boshlaydi"]], { dev: true, more: 'Birinchisi pessimistik, ikkinchisi optimistik qulf deyiladi.' }),
+      check("ACID: bazaning 4 va'dasi", "Pul bilan ishlashda to'rttalasi ham kerak.", [['Hammasi yoki hech narsa', "Pul bir hisobdan ayrilib, ikkinchisiga qo'shilmay qolmaydi.", 'A'], ['Qoidalar buzilmaydi', "Masalan, balans manfiy bo'lmaydi.", 'C'], ['Bir-biriga xalaqit bermaydi', "Yarim bajarilgan ish boshqalarga ko'rinmaydi.", 'I'], ['Saqlandi, demak saqlandi', "Server o'chsa ham yo'qolmaydi.", 'D']], { dev: true }),
       code('Bazadagi ikki himoya', "Kod xato qilsa ham, baza to'xtatadi.", `ALTER TABLE accounts
   ADD CONSTRAINT balance_non_negative CHECK (balance >= 0);
 
@@ -91,7 +91,7 @@ Authorization: Bearer <JWT>
 201 Created
 { "id": "tr_01HZX", "status": "PENDING",
   "fee": { "value": "75000", "currency": "UZS" } }`, [[1, 3, "Manzilda versiya bor (/v1). Har POST o'z kaliti bilan keladi."], [5, 7, "Yuboruvchi karta raqami o'rniga token. Summa tiyinda va matn ko'rinishida: 150 000,00 so'm."], [9, 11, "Darhol PENDING qaytaramiz. Yakuniy natija webhook yoki <code>GET /v1/transfers/{id}</code> orqali."]], { more: "Xatolar ham mashina o'qiydigan bo'lsin: <code>{\"error\":{\"code\":\"insufficient_funds\"}}</code>. Logda karta raqami yashirilsin: 8600****3456." }),
-      tiles('Loyiha: MiniPay', "Uch bosqichda kichik to'lov tizimi yozasiz.", [['ledger', '1. Daftar', "<code>accounts</code>, <code>journal</code>, <code>entries</code>. <code>POST /accounts</code>, <code>GET /accounts/{id}</code>, <code>POST /deposits</code>."], ['swap', "2. O'tkazma", "<code>POST /transfers</code>: Idempotency-Key majburiy, 0,5% komissiya alohida hisobga, balans manfiy bo'lmaydi, holat PENDING dan SUCCESS yoki FAILED ga o'tadi."], ['shield', '3. Ishonchlilik', "Soxta protsessing yozing: 20% so'rovda javob bermasin, 10% da 51 qaytarsin. UNKNOWN holatlarni har daqiqada tekshiring, kechasi solishtiring."]], { dev: true }),
+      stairs('Loyiha: MiniPay', "Uch bosqichda kichik to'lov tizimi yozasiz.", [['Daftar', 'hisoblar va yozuvlar', '<code>accounts</code>, <code>journal</code>, <code>entries</code>. <code>POST /accounts</code>, <code>GET /accounts/{id}</code>, <code>POST /deposits</code>.'], ["O'tkazma", 'kalit, komissiya, holat', "<code>POST /transfers</code>: Idempotency-Key majburiy, 0,5% komissiya alohida hisobga, balans manfiy bo'lmaydi, holat PENDING dan SUCCESS yoki FAILED ga o'tadi."], ['Ishonchlilik', 'xatoga chidash', "Soxta protsessing yozing: 20% so'rovda javob bermasin, 10% da 51 qaytarsin. UNKNOWN holatlarni har daqiqada tekshiring, kechasi solishtiring."]], { dev: true }),
       term('Tayyor deb hisoblanadi, agar…', "Uchala sinovdan o'tsa.", [['test_parallel PASS', "100 ta so'rov, jami pul o'sha", 'ok', "100 ta parallel so'rov", "Jami pul o'zgarmaydi. (k6 yoki locust bilan sinang)"], ['test_same_key PASS', "10 ta so'rov, 1 ta o'tkazma", 'ok', "Bitta kalit, 10 so'rov", "Faqat bitta o'tkazma bo'ladi."], ['README.md OK', 'sxema va holatlar chizmasi', 'ok', 'README', 'Arxitektura sxemasi va holatlar chizmasi bor.']], { dev: true, more: "<b>O'qituvchiga:</b> guruhlarga bo'ling: biri «bank», biri «protsessing», biri «ilova». Oxirida ularni ulab, butun zanjirni ishga tushiring." }),
     ] },
   ],

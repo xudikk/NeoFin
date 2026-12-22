@@ -3,16 +3,6 @@
 //   o.dev: true — slayd dasturchilar uchun ekanini bildiruvchi belgi.
 // Rasm nomlari: public/img/*.webp (scripts/thumbs.mjs yasaydi).
 
-/** Bitta katta rasm */
-export const big = (img, h, say, o = {}) => ({ v: 'big', img, h, say, ...o });
-/** Bosiladigan kartochkalar: [[rasm yoki '=matn', 'Nomi', 'izoh', 'ok'|'no'?], ...] */
-export const tiles = (h, say, items, o = {}) => ({ v: 'tiles', h, say, items, ...o });
-/** Ikki narsani solishtirish: [rasm, 'Nomi', ['qisqa', 'qatorlar']] */
-export const vs = (h, say, a, b, o = {}) => ({ v: 'vs', h, say, a, b, ...o });
-/** Yo'l: [[rasm yoki '=matn', 'Nomi', 'izoh'?], ...]. cargo: 'msg' | 'money' | null — nima yuradi */
-export const path = (h, say, cargo, nodes, o = {}) => ({ v: 'path', h, say, cargo, nodes, ...o });
-/** Bo'laklarga ajratilgan yozuv: [['8600', 'Nomi', 'izoh'], ...] */
-export const parts = (h, say, items, o = {}) => ({ v: 'parts', h, say, items, ...o });
 /** Ulushlar: [['Kim', son, 'rang'], ...] */
 export const share = (h, say, unit, items, o = {}) => ({ v: 'share', h, say, unit, items, ...o });
 /** Kod, bo'lib-bo'lib tushuntiriladi: notes = [[boshSatr, oxirgiSatr, 'izoh'], ...] (1 dan) */
@@ -22,7 +12,7 @@ export const lab = (name, h, say, o = {}) => ({ v: 'lab', name, h, say, ...o });
 /** Jonli 3D ko'rgazma: guide/chapters.js dagi bekatlar */
 export const show = (ids, h, say, o = {}) => ({ v: 'show', ids: [].concat(ids), h, say, ...o });
 
-// ---- Mavzuga mos ko'rgazmalar (chizilishi: views.js). Avval shulardan mosini tanlang: tiles, vs, path faqat boshqasi to'g'ri kelmasa.
+// ---- Mavzuga mos ko'rgazmalar (chizilishi: views.js). Har slaydga mazmunini ko'rsatadigan turini tanlang.
 // Bosiladigan joyning izohi tips ga yig'iladi: [[nomi, izoh]], elementda esa faqat raqami (t) qoladi.
 export const C = { blue: '#2f6fed', green: '#14805a', violet: '#7a4cc8', gold: '#a66a00', red: '#c9341d', grey: '#5f6f68' };
 const tipper = () => { const tips = []; return [tips, (name, izoh) => (izoh ? tips.push([name, izoh]) - 1 : null)]; };
@@ -57,3 +47,21 @@ export const scale = (h, say, a, b, tilt, o = {}) => ({ v: 'scale', h, say, a, b
 export const nets = (h, say, items, o = {}) => ({ v: 'nets', h, say, items, ...o });
 /** T-hisoblar: [['Nomi', 'turi', ['debet qatorlar'], ['kredit qatorlar'], 'D'|'K', 'qoldiq'], ...] */
 export const tacc = (h, say, items, o = {}) => ({ v: 'tacc', h, say, items, ...o });
+/** Uzun raqam yoki xabar bo'laklari, bitta chiziqda: [['8600', 'Nomi', 'izoh'], ...] */
+export const ruler = (h, say, items, o = {}) => { const [tips, tip] = tipper(); return { v: 'ruler', h, say, items: items.map(([x, n, iz]) => ({ x, n, t: tip(n, iz) })), tips, ...o }; };
+/** Ikki narsa bir xil savollar bo'yicha: a, b [rasm, 'Nomi'], rows [['nima haqida', 'chapdagisi', 'o'ngdagisi'], ...] */
+export const duel = (h, say, a, b, rows, o = {}) => ({ v: 'duel', h, say, a, b, rows, ...o });
+/** Yonma-yon kod: [['Nomi', 'kod', 'ostidagi yozuv', 'ok'|'no'|''?], ...] */
+export const panes = (h, say, items, o = {}) => ({ v: 'panes', h, say, items, dev: true, ...o });
+/** Belgilangan ro'yxat: [['yozuv', 'izoh'?, 'belgi'?], ...]. Belgi berilmasa, galochka */
+export const check = (h, say, rows, o = {}) => { const [tips, tip] = tipper(); return { v: 'check', h, say, rows: rows.map(([x, iz, m]) => ({ x, m, t: tip(x, iz) })), tips, ...o }; };
+/** Himoya qatlamlari, tashqarisidan ichkarisiga: core — markazdagi [rasm, 'Nomi'], layers [['Nomi', 'izoh'], ...] */
+export const rings = (h, say, core, layers, o = {}) => { const [tips, tip] = tipper(); return { v: 'rings', h, say, core, layers: layers.map(([n, iz]) => ({ n, t: tip(n, iz) })), tips, ...o }; };
+/** Zinapoya, tartibli bosqichlar: [['Nomi', 'izohcha'?, 'izoh'?], ...] */
+export const stairs = (h, say, steps, o = {}) => { const [tips, tip] = tipper(); return { v: 'stairs', h, say, steps: steps.map(([n, sub, iz]) => ({ n, sub, t: tip(n, iz) })), tips, ...o }; };
+/** Chegarasi bor o'lchagich: [['Nomi', to'lgani 0–100, 'qiymat', 'izoh'?], ...] */
+export const meter = (h, say, items, o = {}) => { const [tips, tip] = tipper(); return { v: 'meter', h, say, items: items.map(([n, p, val, iz]) => ({ n, p, val, t: tip(n, iz) })), tips, ...o }; };
+/** Kichik bank kartalari: [['Nomi', 'kartadagi yozuv', rang, 'izoh'], ...] */
+export const minis = (h, say, items, o = {}) => { const [tips, tip] = tipper(); return { v: 'minis', h, say, items: items.map(([n, x, c, iz]) => ({ n, x, c, t: tip(n, iz) })), tips, ...o }; };
+/** Sonlar o'qi: ticks [2, 3, 4], rows [['Nomi', [[dan, ga], ...], 'natija'], ...] */
+export const axis = (h, say, ticks, rows, o = {}) => ({ v: 'axis', h, say, ticks, rows, ...o });

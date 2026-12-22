@@ -151,13 +151,13 @@ src-tauri/             ilova qobig'i (Rust)
 
 ```js
 { id: 'm1-l4', title: 'Yangi dars', img: 'coins', cards: [
-  big('cash', 'Sarlavha', 'Bitta qisqa gap.'),
-  tiles('Uchta narsa', 'Bosib ko\'ring.', [['bank', 'Bank', 'izoh'], ['card', 'Karta', 'izoh']]),
+  duel('Sarlavha', 'Bitta qisqa gap.', ['cash', 'Naqd'], ['card', 'Karta'], [['Qayerda', "qo'lingizda", 'bankda']]),
+  check('Uch qoida', 'Bosib ko\'ring.', [['Birinchi qoida', 'izoh'], ['Ikkinchi qoida', 'izoh']]),
   lab('luhn', 'Sinab ko\'ring', 'Raqamni o\'zgartiring.'),
 ] }
 ```
 
-Slayd turlari `src/content/cards.js` da. Avval mavzuga mosini tanlang: `seq` (kim kimga nima yuboradi), `time` (vaqt o'qi), `book` (daftar), `stack` va `bars` (ulush va taqqoslash), `graph` (holatlar), `lanes` (ikki ish bir vaqtda), `phone`, `slip` (chek), `term` (kodlar), `sort` (ajratish mashqi), `fix` (muammo va yechim), `scale`, `nets`, `tacc`. Umumiylari: `big`, `tiles`, `vs`, `path`, `parts`, `share`, `code`, `lab`, `show`. Bir darsda ketma-ket ikki slayd bir xil turda bo'lmasin, `npm run check` buni tekshiradi. Rasmlar `public/img` da, ular 3D modellardan `scripts/thumbs.mjs` bilan yasaladi.
+Slayd turlari `src/content/cards.js` da. Avval mavzuga mosini tanlang: `seq` (kim kimga nima yuboradi), `time` (vaqt o'qi), `book` (daftar), `stack` va `bars` (ulush va taqqoslash), `graph` (holatlar), `lanes` (ikki ish bir vaqtda), `phone`, `slip` (chek), `term` (kodlar), `sort` (ajratish mashqi), `fix` (muammo va yechim), `duel` (ikki narsani taqqoslash), `panes` (yonma-yon kod), `check` (ro'yxat), `stairs` (bosqichlar), `rings` (himoya qatlamlari), `meter` (limit), `ruler` (raqam bo'laklari), `minis`, `axis`, `scale`, `nets`, `tacc`, `share`, `code`, `lab`, `show`. Bir darsda ketma-ket ikki slayd bir xil turda bo'lmasin, `npm run check` buni tekshiradi. Rasmlar `public/img` da, ular 3D modellardan `scripts/thumbs.mjs` bilan yasaladi.
 
 ### Yangi bekat qo'shish
 
