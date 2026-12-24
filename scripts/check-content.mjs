@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { MODULES, LESSONS } from '../src/content/index.js';
 import { CHAPTERS, PARTS, balancesAt, glossary } from '../src/guide/chapters.js';
 import { OVOZ } from '../src/guide/ovoz.js';
+import { spoken } from '../src/guide/speech.js';
 import { WIDGETS } from '../src/widgets/index.js';
 
 const errors = [];
@@ -60,6 +61,7 @@ for (const c of CHAPTERS) {
   v.forEach((t, i) => {
     const w = `Ovoz, ${c.id}, ${i + 1}-bo'lak`;
     if (/[\d$€%<>\u0400-\u04ff]/.test(t)) err(`${w}: raqam, belgi yoki kirill harfi bor: ${t}`);
+    if (/[A-Z]{2,}/.test(spoken(t).replace(/PIN/g, ''))) err(`${w}: qisqartma talaffuz ro'yxatida yo'q (speech.js): ${t}`);
     if (t.length > 300) err(`${w}: uzun (${t.length})`);
     if (c.steps[i - 1]?.t === 'ask' && !t.endsWith('?')) err(`${w}: savol bo'lishi kerak`);
   });

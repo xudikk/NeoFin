@@ -10,7 +10,7 @@ const defaults = () => ({
   lastLesson: null,
   badges: [],        // 'architect' — yakuniy imtihon 80%+
   // telefonda boshidan "past" grafika: batareya va tezlik uchun
-  settings: { quality: isTouch ? 'low' : 'high', big: false },
+  settings: { quality: isTouch ? 'low' : 'high', big: false, voice: true, speaker: 'sardor' }, // voice — ko'rgazma ovozi, speaker — speech.js VOICES
 });
 
 function load() {
@@ -21,7 +21,7 @@ function load() {
     return {
       seen: s.seen || d.seen, last: s.last || null, done: s.done || d.done, lastLesson: s.lastLesson || null,
       badges: (s.badges || []).filter((b) => b === 'architect'),
-      settings: { quality: s.settings?.quality || d.settings.quality, big: !!s.settings?.big },
+      settings: { quality: s.settings?.quality || d.settings.quality, big: !!s.settings?.big, voice: s.settings?.voice ?? d.settings.voice, speaker: s.settings?.speaker || d.settings.speaker },
     };
   } catch { return d; }
 }

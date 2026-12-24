@@ -12,6 +12,8 @@ const P = {
   play: '<path d="M7 4.5v15l12-7.5Z" fill="currentColor"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3.2"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+  mute: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="m16 9.5 5 5m0-5-5 5"/>',
   left: '<path d="M19 12H5m6-6-6 6 6 6"/>',
   right: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',

@@ -81,6 +81,7 @@ input[type=range] { padding: 0; accent-color: var(--accent); } input[type=checkb
 .pl-kind b { color: var(--k, var(--green)); } .pl-kind .k svg.ic { color: #fff; background: var(--k, var(--green)); border-radius: 7px; padding: 4px; width: 1.7rem; height: 1.7rem; }
 .k-msg { --k: var(--msg); } .k-no { --k: var(--no); } .k-money { --k: #8a5d00; } .pl-kind .k-money svg.ic { background: var(--money); color: #3b2800; }
 .pl-ctrl { flex: none; display: grid; gap: 10px; padding: 12px 20px 16px; border-top: 1px solid var(--line); } .pl-tools, .pl-nav { display: flex; gap: 8px; } .pl-tools > * { flex: 1; } .pl-nav .b-next { flex: 1; }
+.pl-voice { display: flex; align-items: center; gap: 8px; } .pl-voice select { min-height: 2.6rem; } .pl-voice small { color: var(--muted); }
 .ib { padding: .4rem .65rem; } .ib[aria-pressed=true] { background: var(--lime); border-color: var(--green); }
 /* savol: butun ekran rangi almashadi, izoh bilan adashtirib bo'lmaydi */
 .qz { background: #fff3d1; } .qz.ok, .qz.bad { color: var(--text); } .qz.ok { background: #e2f6ea; } .qz.bad { background: #fdeae5; } .qz.ok h2 { color: var(--accent); } .qz.bad h2 { color: var(--danger); } .pl-kind .qtag, .ask-h b { background: #8a5d00; color: #fff; border-radius: 7px; padding: .15rem .7rem; } .qz .iz { border-color: #10231f30; }
@@ -165,6 +166,7 @@ table { border-collapse: collapse; width: 100%; margin: .6em 0 1.2em; font-size:
   .player { grid-template: minmax(0, 43%) auto minmax(0, 1fr) / minmax(0, 1fr); } .pl-side { grid-area: 3 / 1; border-left: 0; }
   .px { padding: 14px 16px 18px; font-size: 1rem; } .px h2 { font-size: 1.35rem; margin-top: .4rem; } .px .lead { font-size: 1.05rem; margin-bottom: .8rem; }
   .pl-ctrl { grid-template-columns: auto 1fr; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); } .pl-tools .btn { font-size: .85rem; padding: .3rem .6rem; max-width: 6rem; line-height: 1.15; } .pl-nav .big { min-height: 2.8rem; padding: .3rem .7rem; } .b-full { display: none; }
+  .pl-voice { grid-column: 1 / -1; } .pl-voice .ib, .pl-voice select { min-height: 2.2rem; padding: .2rem .6rem; }
   .pl-tools .ib span { display: none; } .pl-tools .ib { min-width: 2.8rem; }
   .split .note { height: 38px; } .split ul { margin-top: 6px; } .split li { padding: 2px 0; font-size: .92rem !important; line-height: 1.3; }
   .player:has(.qz) { grid-template-rows: minmax(0, 62%) auto minmax(0, 1fr); } .player:has(.qz.ok), .player:has(.qz.bad) { grid-template-rows: minmax(0, 58%) auto minmax(0, 1fr); } .ask { gap: 5px; padding: 10px 14px !important; } .ask button { min-height: 2.5rem; line-height: 1.25; } .ask-h h2 { font-size: 1.1rem; margin: .4rem 0 0; }

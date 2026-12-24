@@ -5,6 +5,8 @@ import { esc, fmtMoney } from '../util.js';
 import { shell, fill, askHtml, fillAsk, paintAsk } from '../panel.js';
 import { icon } from '../icons.js';
 import { store } from '../state.js';
+import { OVOZ } from './ovoz.js';
+import { VOICES, speak, stop } from './speech.js';
 
 const KIND = { msg: ['mail', 'Xabar'], money: ['cash', 'Pul'], no: ['no', 'Rad javobi'], think: ['check', 'Tekshiruv'], look: ['eye', "Ko'ramiz"], split: ['pie', 'Taqsimot'], ask: ['ask', 'Savol'] };
 const movesOf = (s) => (s.t === 'move' ? [s] : s.t === 'flow' ? s.moves : []);
@@ -43,14 +45,22 @@ export class Player {
       <button class="ib b-again" title="Qayta ko'rsatish (R)" aria-label="Qayta ko'rsatish">${icon('again')}<span>Qayta</span></button>
       <button class="ib b-auto" title="O'zi davom etsin (Space)" aria-label="O'zi davom etsin" aria-pressed="false">${icon('play')}<span>O'zi yursin</span></button>
       <button class="ib b-full" title="To'liq ekran (F)" aria-label="To'liq ekran" aria-pressed="false">${icon('full')}<span>Katta</span></button>`);
+    this.host.querySelector('.pl-ctrl').insertAdjacentHTML('afterbegin', `<div class="pl-voice"><button class="ib b-voice"></button>
+      <select class="s-voice" aria-label="Kim o'qisin">${VOICES.map(([id, n]) => `<option value="${id}">${n}</option>`).join('')}</select>
+      <small role="status" hidden>Ovoz uchun Edge'da oching</small></div>`);
     const $ = (s) => this.host.querySelector(s);
     this.el = { root: $('.player'), d3: $('.pl-3d'), wait: $('.pl-wait'), over: $('.pl-over'), dots: $('.pl-dots'), px: $('.px'),
-      again: $('.b-again'), auto: $('.b-auto'), full: $('.b-full'), prev: $('.b-prev'), next: $('.b-next') };
+      again: $('.b-again'), auto: $('.b-auto'), full: $('.b-full'), prev: $('.b-prev'), next: $('.b-next'),
+      voice: $('.b-voice'), who: $('.s-voice'), noVoice: $('.pl-voice small') };
     this.el.next.onclick = () => { this.setAuto(false); this.next(); };
     this.el.prev.onclick = () => { this.setAuto(false); this.go(this.i - 1); };
     this.el.again.onclick = () => this.go(this.i);
     this.el.auto.onclick = () => this.toggleAuto();
     this.el.full.onclick = () => this.toggleFull();
+    this.el.voice.onclick = () => { store.setSetting('voice', !store.get().settings.voice); this.paintVoice(); this.say(); };
+    this.el.who.value = store.get().settings.speaker;
+    this.el.who.onchange = () => { store.setSetting('speaker', this.el.who.value); this.el.who.blur(); this.say(); };
+    this.paintVoice();
     this.renderDots();
   }
 
@@ -70,7 +80,7 @@ export class Player {
       this.stage.load(this.ch);
       this.el.wait.hidden = true;
       if (import.meta.env.DEV) window.__stage = this.stage;
-      this.go(this.i);
+      this.go(this.i, true);
     } catch (e) {
       console.error(e);
       this.el.wait.textContent = "Bu qurilmada 3D ochilmadi. Qadamlarni matnda o'qishingiz mumkin.";
@@ -82,9 +92,11 @@ export class Player {
     else { const c = CHAPTERS[CHAPTERS.indexOf(this.ch) + 1]; location.hash = c ? `#/bekat/${c.id}` : '#/'; }
   }
 
-  go(i) {
+  /** sameVoice — slayd qayta chiziladi, lekin boshlangan gap uzilmaydi (3D yuklanganda) */
+  go(i, sameVoice = false) {
     this.i = i = Math.max(0, Math.min(this.count - 1, i));
     clearTimeout(this.timer); clearTimeout(this.tick);
+    this.ready = false; if (!sameVoice) this.say();
     this.el.over.hidden = true; this.el.over.innerHTML = '';
     this.el.dots.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('was', k < i); b.classList.toggle('now', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
     this.el.prev.disabled = i === 0;
@@ -138,6 +150,7 @@ export class Player {
     this.el.over.querySelectorAll('button').forEach((b) => {
       b.onclick = () => {
         const k = +b.dataset.k;
+        this.hush();
         paintAsk(this.el.over, k, s.a);
         fillAsk(this.el.px, 'Savol', { ok: k === s.a, right: s.opts[s.a], why: s.why });
         this.wait(s.why);
@@ -155,11 +168,35 @@ export class Player {
 
   over(html) { this.el.over.innerHTML = html; this.el.over.hidden = false; }
 
-  // ---- avtomatik namoyish: harakat tugagach, gapni o'qishga vaqt beriladi
+  // ---- ovoz: har slaydda ovoz.js dagi o'z bo'lagi o'qiladi
+  // talk: 'none' — ovoz yo'q, 'on' — o'qiyapti, 'done' — oxirigacha o'qidi, 'cut' — yarmida to'xtatildi
+  say() {
+    this.hush();
+    const { voice, speaker } = store.get().settings, text = OVOZ[this.ch.id]?.[this.i];
+    if (voice && text) {
+      this.talk = 'on';
+      speak(text, speaker, (r) => {
+        this.talk = r === 'ok' ? 'done' : 'none';
+        if (r !== 'jim') { this.missing = r === 'yoq'; this.paintVoice(); }
+        if (this.ready) this.wait(this.lastText);
+      });
+    } else if (this.ready) this.wait(this.lastText);
+  }
+  hush() { stop(); this.talk = 'none'; }
+  paintVoice() {
+    const on = store.get().settings.voice;
+    this.el.voice.innerHTML = `${icon(on ? 'sound' : 'mute')}<span>Ovoz</span>`;
+    this.el.voice.title = on ? "Ovozni o'chirish" : 'Ovozni yoqish';
+    this.el.voice.setAttribute('aria-label', 'Ovoz'); this.el.voice.setAttribute('aria-pressed', String(on));
+    this.el.who.hidden = !on || !!this.missing; this.el.noVoice.hidden = !on || !this.missing;
+  }
+
+  // ---- avtomatik namoyish: harakat ham, ovoz ham tugashi kutiladi; ovoz bo'lmasa, gapni o'qishga vaqt beriladi
   wait(txt = '') {
     clearTimeout(this.timer);
     this.ready = true; this.lastText = txt;
-    if (!this.auto) return;
+    if (!this.auto || this.talk === 'on') return;
+    if (this.talk === 'done') { this.timer = setTimeout(() => this.next(), 900); return; }
     const extra = this.step?.t === 'split' || this.step?.t === 'think' ? 2500 : 0;
     this.timer = setTimeout(() => this.next(), 2200 + txt.replace(/<[^>]+>/g, '').length * 42 + extra);
   }
@@ -169,9 +206,11 @@ export class Player {
     if (!on) clearTimeout(this.timer);
   }
   toggleAuto() {
-    if (this.auto) { this.setAuto(false); return; }
+    if (this.auto) { this.setAuto(false); if (this.talk === 'on') { this.hush(); this.talk = 'cut'; } return; }
     this.setAuto(true);
-    if (this.i === this.count - 1) this.go(0); else if (this.step?.t !== 'ask') this.next();
+    if (this.i === this.count - 1) this.go(0);
+    else if (this.talk === 'on') return; // boshlangan gap tugasin, keyin o'zi davom etadi
+    else if (this.talk === 'cut') this.go(this.i); else if (this.step?.t !== 'ask') this.next();
   }
 
   toggleFull() {
@@ -188,7 +227,7 @@ export class Player {
   }
 
   dispose() {
-    this.dead = true; clearTimeout(this.timer);
+    this.dead = true; clearTimeout(this.timer); stop();
     window.removeEventListener('keydown', this.onKey);
     document.removeEventListener('fullscreenchange', this.onFull);
     if (document.fullscreenElement === this.el.root) document.exitFullscreen();

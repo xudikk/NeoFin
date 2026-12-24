@@ -1,12 +1,12 @@
 # HANDOFF — NeoFin
 
-Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-22** (v0.4.0, reliz hali chiqarilmagan).
+Keyingi sessiya (inson yoki AI) shu fayldan boshlasin. Oxirgi yangilanish: **2026-12-24** (v0.4.0, reliz hali chiqarilmagan).
 
 ## 0. Shu yerdan boshlang
 
 **Tayyor (2026-12-22, hammasi `main` da va saytda):** ko'rgazma, darslik, doim ochiq Izoh oynasi, lug'at. Foydalanuvchi ko'rib chiqdi: "hozircha hammasi yaxshi". O'zi so'ramaguncha ko'rinish va matnlarni qayta qurmang.
 
-**Keyingi ish: OVOZ.** Tafsiloti 5.1-bo'limda. Undan keyin: Android imzo kaliti va v0.4.0 relizi.
+**Ovoz qo'shildi (2026-12-24):** ko'rgazmani Edge jonli o'qiydi, tafsiloti 5.1-bo'limda. Keyingi ish: talaffuz bo'yicha foydalanuvchi fikri, keyin Android imzo kaliti va v0.4.0 relizi.
 
 ## 1. Loyiha maqsadi
 
@@ -41,7 +41,7 @@ Tarix: v0.1 kuryer o'yini va v0.3 "Fintech quruvchi" sinovda tushunarsiz deb top
 | Darslik: 9 modul, 45 dars, 198 slayd + 127 savol, 16 laboratoriya (`src/content/`) | ✅ hamma slayd avtomatik o'tkazildi: 1360×820, 1080×680, 375×760 |
 | Doim ochiq Izoh oynasi: 107 qadam va 198 slaydga to'liq izoh | ✅ foydalanuvchi ma'qulladi |
 | Jonli sayt https://neofin-uz.netlify.app | ✅ v0.4.0 kodi (`main` ga push qilinsa, o'zi yangilanadi) |
-| Ovoz | ⏳ ravon matn tayyor (`src/guide/ovoz.js`), namuna yozuvi kutilmoqda (5.1) |
+| Ovoz (`src/guide/speech.js`) | ✅ Edge'da ishlaydi. ⚠️ Chrome va Tauri ilovada o'zbekcha ovoz yo'q, u yerda ovozsiz (5.1) |
 | Lug'at, sozlamalar, katta yozuv | ✅ |
 | Yangilanish paneli (`#banner`, sahifa almashsa ham qoladi, xatoda "Qayta urinish") | ⚠️ kod yozilgan, haqiqiy yangilanishda sinalmagan |
 | Tauri ilova va Android APK (v0.4.0) | ⚠️ hali yig'ilmagan (Rust kodi o'zgarmagan, faqat versiya) |
@@ -120,23 +120,30 @@ Apple Developer ID bo'lmasa `.dmg` imzosiz chiqadi: foydalanuvchi o'ng tugma →
    Teg push qilib bo'lmasa (masalan, cheklangan muhitdan): GitHub → Actions → Release → "Run workflow" (main) —
    teg `v` + `package.json` versiyasidan olinadi va reliz shu commitga bog'lanadi. v0.2.0 aynan shunday chiqarildi (run 50346411070).
 
-## 5.1 Keyingi ish: ovoz
+## 5.1 Ovoz: brauzer jonli o'qiydi (2026-12-24)
 
-**Kelishilgan (2026-12-22, avvalgi "sun'iy ovoz emas" qarori o'rniga):** bitta odamning bitta yozuvidan ovoz namunasi olinadi, hamma matn shu ovozda sun'iy o'qitiladi (ovoz klonlash). Ovoz egasi foydalanuvchining hamkasbi. U yozuv boshida roziligini aytadi; rozilik eshitilmaguncha klonlamang.
-**Matn tayyor:** `src/guide/ovoz.js`, 15 bekat, 152 bo'lak, taxminan 20 600 belgi. Har bekat: kirish, har qadamga bitta bo'lak (savolda faqat savol), xulosa. Ekrandagi qisqa `say` gaplari ovozga yaramadi: foydalanuvchi "ma'nolari bir-biriga mos kelmayapti" dedi. Raqamlar so'z bilan yozilgan. `npm run check` bo'laklar sonini tekshiradi.
-O'qish uchun nusxa: `docs/ovoz-matni.md` (`node scripts/voice-script.mjs`).
-**Hozirgi holat:** hamkasbning yozuvi kutilmoqda. Klonlash hali sinalmagan.
+**Qaror (foydalanuvchi, 2026-12-24):** ovoz klonlash ham, tayyor audio fayllar ham bekor qilindi. Ko'rgazma `src/guide/ovoz.js` matnini brauzerning `speechSynthesis` i orqali jonli o'qiydi, Edge'dagi Sardor yoki Madina ovozida (uz-UZ). Audio fayl yasamang va repoga qo'shmang.
 
-Reja:
-1. Yozuvdan toza namuna kesish. Nomzod modellar: `aisha-org/navoiy-tts`, `Tohirju/chatterbox-mtl-uzbek` (Hugging Face). Litsenziyasini tekshiring; shu kompyuterda GTX 1650, 4 GB, sig'masligi mumkin.
-2. 3-4 bo'lak sinov, foydalanuvchi tinglab tasdiqlaydi. SMS, PIN, SWIFT, API Gateway, Redis, Kafka talaffuzini alohida tekshirish.
-3. Hamma bo'lakni yasash, balandligini tenglashtirish, `.mp3`/`.m4a`: `public/ovoz/<bekat>/<raqam>`.
-4. `guide/Player.js`: ovozni yoqish/o'chirish tugmasi, tanlov `store.settings` da. "O'zi yursin" rejimi (`wait()`) ovoz tugashini kutsin. Brauzer ovozni faqat foydalanuvchi bosgandan keyin chiqaradi.
-5. Fayl yo'q bo'lsa, ko'rgazma ovozsiz ishlayversin. `npm run check` ga ovoz fayllari soni tekshiruvini qo'shish.
-6. `tauri.conf.json` CSP: `media-src` yozilmagan, `default-src 'self'` ishlaydi; ilovada albatta sinab ko'rish.
-7. Saytda ovoz sun'iy ekani va egasining roziligi bilan yaratilgani yozilsin.
+**Qayerda ishlaydi** (2026-12-24, shu kompyuterda, Windows 11, hammasi 159-versiya, `getVoices()` bilan tekshirildi):
 
-Xom yozuvlarni va rozilik yozuvini repoga qo'shmang, faqat tayyor bo'laklarni.
+| Muhit | O'zbekcha ovoz |
+|---|---|
+| Edge | ✅ Sardor va Madina (onlayn, internet kerak) |
+| Chrome | ❌ yo'q |
+| Tauri ilova (WebView2) | ❌ yo'q: Edge dvigateli bo'lsa ham, onlayn ovozlar berilmaydi. Foydalanuvchi aylanma yo'l qurmaslikni so'ragan |
+
+Ovoz topilmasa yoki internet bo'lmasa, ko'rgazma ovozsiz yuradi va «Ovoz uchun Edge'da oching» yozuvi chiqadi. Telefon va macOS'da sinalmagan.
+
+**Tuzilishi:**
+- `src/guide/speech.js`: ovozni topish, `speak()`/`stop()`, `TALAFFUZ` ro'yxati (SMS, API Gateway, SWIFT, Visa, Uzcard). Atama xato eshitilsa, shu ro'yxatga qator qo'shing, `ovoz.js` va ekran matnini o'zgartirmang. `npm run check` ro'yxatda yo'q qisqartmani (PIN dan tashqari) xato deb ko'rsatadi.
+- `src/guide/Player.js`: `say()` har slaydda o'z bo'lagini boshlaydi, slayd almashsa eskisi to'xtaydi. "O'zi yursin" harakat ham, gap ham tugashini kutadi (`wait()`, `talk`), ovoz bo'lmasa avvalgidek matn uzunligiga qarab yuradi. To'xtatilgan gap davom ettirilganda boshidan o'qiladi.
+- Tanlov `store.settings` da: `voice` (boshida yoqiq), `speaker` (boshida `sardor`).
+- Brauzer ovozni faqat birinchi bosishdan keyin chiqaradi: sahifa to'g'ridan-to'g'ri havola bilan ochilsa, birinchi slayd jim turadi.
+- Savolning javob izohi o'qilmaydi, faqat savol o'qiladi. Darslik (`content/Deck.js`) ovozsiz.
+
+**Matn:** `src/guide/ovoz.js`, 15 bekat, 152 bo'lak. Har bekat: kirish, har qadamga bitta bo'lak (savolda faqat savol), xulosa. Ekrandagi qisqa `say` gaplari ovozga yaramadi. Raqamlar so'z bilan yoziladi. O'qish uchun nusxa: `docs/ovoz-matni.md` (`node scripts/voice-script.mjs`).
+
+**Qolgani:** foydalanuvchi atamalar talaffuzini tinglab baholashi kerak (ular faqat uzunligi bo'yicha solishtirilgan, quloq bilan tekshirilmagan).
 
 ## 6. Tekshirish usuli
 
@@ -160,7 +167,7 @@ Xom yozuvlarni va rozilik yozuvini repoga qo'shmang, faqat tayyor bo'laklarni.
 0. Android imzo secretlarini qo'shish (README → "Android kaliti") — keyingi APK eski ustidan o'rnatilishi uchun.
 
 1. Keyingi relizlar: versiyani oshirib (`package.json`, `tauri.conf.json`, `Cargo.toml`) yangi teg — o'rnatilgan ilovalar avtomatik yangilanishni taklif qiladi.
-2. **Ovoz** (navbatdagi ish, 5.1).
+2. Ovoz: atamalar talaffuzini tinglab, `TALAFFUZ` ro'yxatini to'g'rilash (5.1).
 3. Sinfda sinab ko'rish: qaysi qadamda savol ko'p tug'ilsa, o'sha gapni soddalashtirish.
 4. O'qituvchi bilan kontentni ko'rib chiqish (atamalar, mahalliy amaliyot, misollar).
 5. Yangi bekatlar: refund/chargeback, QR-to'lov, Open Banking, kredit karta va imtiyozli davr, sug'urta, soliqlar.
